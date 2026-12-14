@@ -1,0 +1,7 @@
+{
+  "name": "ningkko-site-prerender",
+  "private": true,
+  "type": "module",
+  "scripts": { "prerender": "node prerender.mjs" },
+  "dependencies": { "jsdom": "^24.1.3" }
+}
