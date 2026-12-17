@@ -6,218 +6,183 @@
 <title>What the big AI leaderboards measure</title>
 <meta name="description" content="How the 69 benchmarks behind three widely used AI model indexes are scored, and whether anyone checked their scores against actual work.">
 <style>
-  :root { --ink:#090C27; --muted:#5B5D6B; --faint:#9A9CB0; --line:#ECEBF2; --acc:#6658E8;
-          --c-train:#6658E8; --c-mixed:#C4BEF5; --c-non:#454754; --c-unclear:#fff; --c-never:#E4E4EC; }
+  :root { --ink:#090C27; --muted:#5B5D6B; --faint:#9A9CB0; --line:#ECEBF2; --acc:#6658E8; }
   * { box-sizing:border-box; }
-  body { margin:0; background:#fff; color:var(--ink); font:17px/1.7 -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing:antialiased; }
-  .page { max-width:1160px; margin:0 auto; padding:56px 40px 0; }
-  .hero { display:grid; grid-template-columns:minmax(0, 1fr) 420px; gap:72px; align-items:center; min-height:calc(100vh - 56px); padding-bottom:40px; }
-  .lead p { max-width:560px; }
-  .stance { border-left:2px solid var(--acc); padding-left:16px; margin-top:24px; color:var(--ink); }
-  .method { max-width:720px; margin-top:96px; }
-  .method h2 { margin-top:0; }
-  details.lim { border-top:1px solid var(--line); padding:16px 0; margin:0; }
-  details.lim:last-of-type { border-bottom:1px solid var(--line); }
-  details.lim > summary { cursor:pointer; font-weight:600; font-size:16px; list-style:none; display:flex; justify-content:space-between; }
-  details.lim > summary::-webkit-details-marker { display:none; }
-  details.lim > summary::after { content:"+"; color:var(--faint); font-weight:400; }
-  details.lim[open] > summary::after { content:"−"; }
-  details.lim p { margin-top:12px; color:var(--muted); }
-  footer { max-width:720px; }  a { color:inherit; text-decoration-color:#C9C6F5; text-underline-offset:3px; }
+  body { margin:0; background:#fff; color:var(--ink); font:16px/1.7 -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing:antialiased; }
+  .wrap { max-width:760px; margin:0 auto; padding:56px 24px 0; }
+  a { color:inherit; text-decoration-color:#C9C6F5; text-underline-offset:3px; }
   a:hover { color:var(--acc); }
   .back { font-size:14px; color:var(--muted); text-decoration:none; }
-  h1 { font-size:40px; line-height:1.15; letter-spacing:-0.025em; font-weight:700; margin:28px 0 10px; }
-  .meta { color:var(--faint); font-size:14px; margin:0 0 32px; }
-  h2 { font-size:19px; font-weight:700; letter-spacing:-0.01em; margin:64px 0 12px; }
-  p { margin:0 0 14px; }
-  .nums { display:grid; grid-template-columns:repeat(3, 1fr); gap:24px 32px; margin:36px 0 36px; max-width:560px; }
-  .num b { display:block; font-size:44px; font-weight:700; letter-spacing:-0.02em; line-height:1.1; font-variant-numeric:tabular-nums; }
-  .num span { color:var(--muted); font-size:14px; line-height:1.4; display:block; margin-top:4px; }
+  h1 { font-size:36px; line-height:1.18; letter-spacing:-0.025em; font-weight:700; margin:28px 0 10px; }
+  .meta { color:var(--faint); font-size:14px; margin:0 0 36px; }
+  h2 { font-size:20px; font-weight:700; letter-spacing:-0.01em; margin:88px 0 14px; }
+  p { margin:0 0 16px; }
+  .nums { display:grid; grid-template-columns:repeat(3, 1fr); gap:28px 32px; padding:28px 0; margin:0 0 44px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .num b { display:block; font-size:36px; font-weight:700; letter-spacing:-0.02em; line-height:1.1; font-variant-numeric:tabular-nums; }
+  .num span { color:var(--muted); font-size:14px; line-height:1.4; display:block; margin-top:6px; }
   .num.acc b { color:var(--acc); }
-  video { width:100%; display:block; margin:0 0 10px; border-radius:10px; border:1px solid var(--line); }
-  .cap { color:var(--muted); font-size:14px; }
-  .cap ol { margin:6px 0 0; padding-left:20px; }
-  .cap li { margin:4px 0; }
+  .stance { border-left:2px solid var(--acc); padding-left:16px; margin-top:28px; }
+  video { width:100%; max-width:560px; display:block; margin:56px auto 8px; border-radius:10px; border:1px solid var(--line); }
+  details.cap { max-width:560px; margin:0 auto; color:var(--muted); font-size:14px; }
+  details.cap > summary { cursor:pointer; font-size:13px; color:var(--faint); list-style:none; }
+  details.cap > summary::-webkit-details-marker { display:none; }
+  details.cap > summary::after { content:" +"; }
+  details.cap[open] > summary::after { content:" −"; }
+  details.cap ol { margin:6px 0 0; padding-left:20px; }
 
-  #explore { margin-top:48px; }
-  #explore h2 { margin-top:0; }
-  #explore .hint { margin:-4px 0 24px; }
-  .ex { --pw:340px; display:grid; grid-template-columns:var(--pw) 24px minmax(0, 1fr); gap:0 12px; align-items:stretch; }
-  .ex > .panel, .ex > .tbl { align-self:start; }
-  .split { cursor:col-resize; position:relative; touch-action:none; }
-  .split::before { content:""; position:absolute; top:0; bottom:0; left:50%; width:1px; background:var(--line); }
-  .split::after { content:""; position:sticky; top:45vh; display:block; margin:0 auto; width:6px; height:40px; border-radius:3px; background:#D6D5E2; }
-  .split:hover::before, .split.drag::before { background:var(--acc); }
-  .split:hover::after, .split.drag::after { background:var(--acc); }
-  .panel { position:sticky; top:20px; max-height:calc(100vh - 40px); overflow:auto; padding-right:4px; }
-  .panel .legend { font-size:12px; gap:4px 12px; }
-  .pt { font-weight:600; font-size:13px; margin:18px 0 8px; }
-  .fam { display:block; }
-  .frow { display:block; cursor:pointer; margin:0 0 6px; transition:opacity .15s; }
-  .frow .top { display:flex; justify-content:space-between; font-size:13px; margin-bottom:2px; line-height:1.5; }
-  .frow .top span:last-child { color:var(--muted); font-variant-numeric:tabular-nums; }
-  .frow .fill { height:8px; border-radius:0 4px 4px 0; min-width:6px; }
-  .panel.sel .frow, .panel.sel .part { opacity:.3; }
-  .panel.sel .frow.on, .panel.sel .part.on { opacity:1; }
-  .frow.on .top span:first-child { font-weight:600; }
-  .part.on { outline:2px solid var(--ink); outline-offset:1px; }
-  .fig-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:10px; margin-bottom:14px; }
+  figure { margin:40px 0 0; }
+  .fig-head { display:flex; justify-content:space-between; align-items:baseline; gap:12px; margin-bottom:16px; }
   .fig-title { font-weight:600; font-size:15px; }
   .hint { color:var(--faint); font-size:13px; }
-  figcaption { color:var(--muted); font-size:14px; margin-top:12px; }
-  .seg { display:inline-flex; border-bottom:1px solid var(--line); }
-  .seg button { font:inherit; font-size:13px; color:var(--muted); background:none; border:0; padding:4px 0; margin-right:16px; cursor:pointer; border-bottom:2px solid transparent; margin-bottom:-1px; }
-  .seg button[aria-pressed="true"] { color:var(--ink); border-bottom-color:var(--ink); }
   .legend { display:flex; flex-wrap:wrap; gap:6px 18px; font-size:13px; color:var(--muted); margin:0 0 14px; }
-  .legend b { color:var(--ink); font-weight:600; font-variant-numeric:tabular-nums; }
-  .sw { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; vertical-align:0; }
+  .sw { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; }
   .sw.unclear { box-shadow:inset 0 0 0 1.5px #B9BACB; }
 
-  .dotgroup { margin:0 0 16px; }
-  .dotgroup .lab { font-size:13px; color:var(--muted); margin-bottom:6px; }
-  .dots { display:flex; flex-wrap:wrap; gap:5px; }
-  .dot { width:15px; height:15px; border-radius:50%; cursor:pointer; transition:background-color .45s ease, box-shadow .45s ease, transform .15s ease; padding:0; border:0; }
-  .dot:hover, .dot:focus-visible { transform:scale(1.35); outline:none; }
-
-  .bars { display:grid; grid-template-columns:1fr; gap:3px 0; }
-  .bars .track { margin-bottom:6px; }
-  .bars .rl { font-size:13px; white-space:nowrap; }
-  .bars .rl small { color:var(--faint); font-size:12px; margin-left:4px; }
-  .track { display:flex; gap:2px; height:20px; }
+  .frow { display:grid; grid-template-columns:220px 1fr 28px; align-items:center; gap:14px; padding:5px 0; cursor:pointer; font-size:14px; border-radius:4px; transition:opacity .15s; }
+  .frow .fill { height:14px; border-radius:0 4px 4px 0; min-width:6px; }
+  .frow .n { color:var(--muted); font-size:13px; text-align:right; font-variant-numeric:tabular-nums; }
+  .brow { display:grid; grid-template-columns:220px 1fr; align-items:center; gap:14px; padding:6px 0; font-size:14px; }
+  .brow small { display:block; color:var(--faint); font-size:12px; line-height:1.3; }
+  .track { display:flex; gap:2px; height:24px; }
   .part { height:100%; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:600; font-variant-numeric:tabular-nums; cursor:pointer; min-width:6px; transition:opacity .15s; }
   .part:first-child { border-top-left-radius:4px; border-bottom-left-radius:4px; }
   .part:last-child { border-top-right-radius:4px; border-bottom-right-radius:4px; }
-  .part:hover { filter:brightness(.92); }
-  .bnote { font-size:12px; color:var(--muted); margin:-6px 0 10px; line-height:1.45; }
+  figure.sel .frow, figure.sel .part { opacity:.3; }
+  figure.sel .frow.on, figure.sel .part.on { opacity:1; }
+  .frow:hover .fill, .part:hover { filter:brightness(.93); }
+  .frow.on { font-weight:600; }
+
+  .picked { display:grid; grid-template-rows:0fr; transition:grid-template-rows .3s ease; }
+  .picked.open { grid-template-rows:1fr; }
+  .picked > div { overflow:hidden; }
+  .pk { margin-top:18px; padding:16px 18px; background:#F8F8FC; border-radius:8px; }
+  .pk-head { display:flex; justify-content:space-between; align-items:baseline; font-size:13px; color:var(--muted); margin-bottom:8px; }
+  .pk-head b { color:var(--ink); }
+  .pk-head button { font:inherit; font-size:18px; line-height:1; color:var(--faint); background:none; border:0; cursor:pointer; padding:0 2px; }
+  .pk-list { max-height:340px; overflow:auto; }
+  .pk-row { display:grid; grid-template-columns:minmax(0, 2fr) minmax(0, 3fr); gap:16px; padding:7px 0; border-top:1px solid var(--line); font-size:14px; }
+  .pk-row:first-child { border-top:0; }
+  .pk-row a { font-weight:600; }
+  .pk-row .s { color:var(--muted); }
+  .pk-row .y { color:var(--acc); font-weight:600; }
 
   #tip { position:fixed; z-index:10; pointer-events:none; max-width:280px; background:#fff; border:1px solid var(--line); border-radius:8px; box-shadow:0 6px 24px rgba(9,12,39,.10); padding:10px 12px; font-size:13px; line-height:1.45; opacity:0; transition:opacity .12s; }
   #tip b { display:block; font-size:14px; margin-bottom:2px; }
   #tip .m { color:var(--muted); }
 
-  .filters { display:flex; flex-wrap:wrap; gap:16px; margin:8px 0 14px; }
-  .filters select, .filters input { font:inherit; font-size:14px; color:var(--ink); border:0; border-bottom:1px solid var(--line); padding:6px 2px; background:transparent; outline:none; max-width:100%; }
-  .filters input { flex:1; min-width:180px; }
-  .filters select:focus, .filters input:focus { border-bottom-color:var(--acc); }
-  .count { color:var(--faint); font-size:13px; margin:0 0 6px; }
-  .count button { font:inherit; color:var(--acc); background:none; border:0; padding:0; margin-left:8px; cursor:pointer; }
+  .filters input { font:inherit; font-size:14px; color:var(--ink); border:0; border-bottom:1px solid var(--line); padding:6px 2px; background:transparent; outline:none; width:100%; }
+  .filters input:focus { border-bottom-color:var(--acc); }
+  .count { color:var(--faint); font-size:13px; margin:10px 0 6px; }
   .tablewrap { overflow-x:auto; }
-  table { width:100%; min-width:620px; table-layout:fixed; border-collapse:collapse; font-size:14.5px; }
-  th { text-align:left; font-weight:600; color:var(--muted); font-size:12px; padding:10px 14px 10px 0; border-bottom:1px solid var(--ink); cursor:pointer; white-space:nowrap; }
-  td { padding:14px 14px 14px 0; border-bottom:1px solid var(--line); vertical-align:top; }
-  td { overflow-wrap:anywhere; }
+  table { width:100%; min-width:600px; table-layout:fixed; border-collapse:collapse; font-size:14px; }
+  th { text-align:left; font-weight:600; color:var(--muted); font-size:12px; padding:10px 12px 10px 0; border-bottom:1px solid var(--ink); cursor:pointer; white-space:nowrap; }
+  td { padding:12px 12px 12px 0; border-bottom:1px solid var(--line); vertical-align:top; overflow-wrap:anywhere; }
   td.b a, td.b .nm { font-weight:600; }
   td.b .nt { display:none; color:var(--muted); font-size:13px; margin-top:6px; line-height:1.5; }
   tr.open td.b .nt { display:block; }
   tr.has-note { cursor:pointer; }
-  tr.has-note td.b a::after, tr.has-note td.b .nm::after { content:""; }
   tr.has-note:hover td { background:#FAFAFD; }
   td.nw { white-space:nowrap; }
   .yes { color:var(--acc); font-weight:600; }
-  tr.hl td { background:#F6F5FE; }
-  details.cap { margin-top:4px; }
-  details.cap > summary { cursor:pointer; font-size:13px; color:var(--faint); list-style:none; }
-  details.cap > summary::-webkit-details-marker { display:none; }
-  details.cap > summary::after { content:" +"; }
-  details.cap[open] > summary::after { content:" −"; }
-  details p { margin-top:14px; }
-  footer { color:var(--faint); font-size:13px; margin:56px 0 80px; padding-top:20px; border-top:1px solid var(--line); }
-  @media (max-width:1000px) {
-    .hero { grid-template-columns:minmax(0, 1fr); gap:0; min-height:0; }
-    .media { max-width:520px; margin:32px 0 0; }
-    .ex { grid-template-columns:minmax(0, 1fr); gap:8px; } .split { display:none; } .panel { position:static; max-height:none; }
-  }
+  details.lim { margin-top:72px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:16px 0; }
+  details.lim > summary { cursor:pointer; font-weight:700; font-size:18px; list-style:none; display:flex; justify-content:space-between; }
+  details.lim > summary::-webkit-details-marker { display:none; }
+  details.lim > summary::after { content:"+"; color:var(--faint); font-weight:400; }
+  details.lim[open] > summary::after { content:"−"; }
+  details.lim p { margin-top:12px; color:var(--muted); }
+  footer { color:var(--faint); font-size:13px; margin:40px 0 80px; }
   @media (max-width:600px) {
-    .page { padding:32px 20px 0; } h1 { font-size:28px; }
-    .num b { font-size:34px; }
+    .wrap { padding-top:32px; } h1 { font-size:28px; } .num b { font-size:28px; }
+    .frow { grid-template-columns:1fr 28px; gap:2px 10px; } .frow .lab { grid-column:1 / -1; }
+    .brow { grid-template-columns:1fr; gap:4px; }
+    .pk-row { grid-template-columns:1fr; gap:2px; }
   }
 </style>
 </head>
 <body>
-<div class="page">
-  <div class="hero">
-    <div class="lead">
-      <a class="back" href="../#Notes">&larr; Yining Hua</a>
-      <h1>What the big AI leaderboards measure</h1>
-      <p class="meta">Artificial Analysis, Epoch and LMArena, as of Dec 15, 2026</p>
-      <div class="nums">
-        <div class="num acc"><b>78%</b><span>of 69 benchmarks are trainable</span></div>
-        <div class="num acc"><b>1</b><span>compared its scores with actual work</span></div>
-        <div class="num"><b>0</b><span>of 15 LLM judges report agreement with people</span></div>
-      </div>
-      <p>I looked at all 69 benchmarks behind three widely used model indexes and sorted them by how they are scored. 54 (78%) are scored by a fixed answer, a reference match, automated tests or a state check, so the score can be used directly as a training reward.</p>
-      <p>Only 1 of 69 compared its scores with how models do on actual work: METR, where agents did worse on real pull requests than the benchmark predicted.</p>
-      <p class="stance">I think it is wrong to favor benchmarks whose scores can be used as training signals. I don't have a solution, and I don't know if every kind of work can be turned into a good training signal or rubric. From what I see now, not really.</p>
-    </div>
-    <div class="media">
-    <video src="leaderboard-two-findings.mp4" controls muted playsinline loop preload="metadata" poster="leaderboard-two-findings.jpg"></video>
+<div class="wrap">
+  <a class="back" href="../#Notes">&larr; Yining Hua</a>
+  <h1>What the big AI leaderboards measure</h1>
+  <p class="meta">Artificial Analysis Intelligence Index v5.0.2, Epoch Capabilities Index and LMArena, as of Dec 15, 2026</p>
+  <div class="nums">
+    <div class="num"><b>69</b><span>benchmarks behind 3 indexes</span></div>
+    <div class="num acc"><b>78%</b><span>trainable (54 of 69)</span></div>
+    <div class="num acc"><b>65%</b><span>of the AA index weight is trainable</span></div>
+    <div class="num"><b>3</b><span>graded by people on every run</span></div>
+    <div class="num acc"><b>1</b><span>compared its scores with actual work</span></div>
+    <div class="num"><b>0 of 15</b><span>LLM judges report agreement with people</span></div>
+  </div>
+
+  <p>I looked at all 69 benchmarks behind three widely used model indexes: 9 in the Artificial Analysis Intelligence Index, 59 in the Epoch Capabilities Index, and LMArena counted as 1. For each one I read its own page, paper or repo, noted how it is scored, and sorted it with fixed rules.</p>
+  <p>54 (78%) are scored by a fixed answer, a reference match, automated tests or a state check, so the score can be used directly as a training reward. Of these, 19 check a fixed answer, 30 use automated tests or checks, and 5 use an LLM to match a reference answer. By index, 6 of the 9 in AA are like this (65% of its weight), and 48 of the 59 in Epoch.</p>
+  <p>Another 10 are mixed, scored by an LLM against a rubric or by a mix of methods. Only 3 need people to grade each run: LMArena, GDPval and Remote Labor Index. For 2 I could not find how they are scored.</p>
+  <p>I also checked whether each benchmark's own paper or page compares its scores with how models do on actual work. Only 1 of 69 does: METR tested agents on its own internal pull requests and found they did worse than the benchmark predicted, and worse still on messier tasks. GDPval and Remote Labor Index have people grade the deliverables directly. The other 66 have no such check, and none of the 15 that use an LLM judge report how often the judge agrees with people.</p>
+  <p class="stance">I think it is wrong to favor benchmarks whose scores can be used as training signals. I don't have a solution, and I don't know if every kind of work can be turned into a good training signal or rubric. From what I see now, not really.</p>
+
+  <video src="leaderboard-two-findings.mp4" controls muted playsinline loop preload="metadata" poster="leaderboard-two-findings.jpg"></video>
     <details class="cap">
-      <summary>What the video shows</summary>
-      The video has four steps. One cube is one benchmark.
-      <ol>
-        <li>Collect: the 69 benchmarks in the AA Intelligence Index, Epoch Capabilities Index and LMArena go into three piles of 9, 59 and 1.</li>
-        <li>Read how each one is scored: the cubes change color. Purple is trainable (fixed answer, reference match, test or state check), light purple is mixed (LLM judge or a mix), grey is human-dependent (people grade or vote), and white is unclear.</li>
-        <li>Sort by how they are scored: the cubes land in four towers, 54 trainable (78%), 10 mixed, 3 human-dependent and 2 unclear.</li>
-        <li>Check whether anyone compared the scores with how models do on actual work: the cubes never checked turn white. Only METR stays purple. It did the comparison, and agents did worse on real pull requests than the benchmark predicted. GDPval and Remote Labor Index are graded by people looking at the deliverables, so they turn light purple.</li>
-      </ol>
+    <summary>What the video shows</summary>
+    The video has four steps. One cube is one benchmark.
+    <ol>
+    <li>Collect: the 69 benchmarks in the AA Intelligence Index, Epoch Capabilities Index and LMArena go into three piles of 9, 59 and 1.</li>
+    <li>Read how each one is scored: the cubes change color. Purple is trainable (fixed answer, reference match, test or state check), light purple is mixed (LLM judge or a mix), grey is human-dependent (people grade or vote), and white is unclear.</li>
+    <li>Sort by how they are scored: the cubes land in four towers, 54 trainable (78%), 10 mixed, 3 human-dependent and 2 unclear.</li>
+    <li>Check whether anyone compared the scores with how models do on actual work: the cubes never checked turn white. Only METR stays purple. It did the comparison, and agents did worse on real pull requests than the benchmark predicted. GDPval and Remote Labor Index are graded by people looking at the deliverables, so they turn light purple.</li>
+    </ol>
     </details>
-    </div>
-  </div>
 
-<section id="explore">
+  <h2>Trainability rules, v0.1</h2>
+  <p>These are toy rules, happy to be corrected.</p>
+  <p>I define trainability as whether a benchmark's scoring can be used directly as a training reward. I only look at how it is scored, not at whether any lab actually trains on it.</p>
+  <p>There are four classes. A benchmark is trainable if its score comes from a fixed answer, an LLM matching a reference answer, automated tests, or a program checking the final state. It is mixed if an LLM grades against a rubric, compares outputs pairwise, or several methods are combined; these scores can also be used as rewards. It is human-dependent if people have to grade or vote on every run. It is unclear if I could not find how it is scored.</p>
+  <p>I did not use runtime to classify. I define runtime as the time a model actually takes for one run, but only AA-Briefcase and FrontierSWE report it. Human completion time, time limits and turn limits are not runtime, so I keep them in the notes.</p>
+
+  <figure id="fig-fam">
+    <div class="fig-head"><span class="fig-title">How the 69 are scored</span><span class="hint">Click a bar to list them</span></div>
+    <div class="legend" id="leg1"></div>
+    <div id="fam"></div>
+    <div class="picked"><div></div></div>
+  </figure>
+
+  <figure id="fig-idx">
+    <div class="fig-head"><span class="fig-title">By index</span><span class="hint">Click a segment to list them</span></div>
+    <div id="idx"></div>
+    <div class="picked"><div></div></div>
+  </figure>
+
+  <h2>Checked against actual work</h2>
+  <p>I also checked one more thing: whether anyone compared these scores with actual work. I define a benchmark as checked against actual work when its own paper or page compares its scores with how models do on actual work outside the benchmark. For benchmarks with an LLM judge, I also looked for a reported agreement rate between the judge and people.</p>
+  <p>Only 1 of 69 did this: METR. They tested agents on their own internal pull requests, and agents did worse than the benchmark predicted, more so the messier the task. GDPval and Remote Labor Index are graded by people looking at the deliverables. None of the rest did, and none of the 15 with an LLM judge report how often the judge agrees with people.</p>
+
+  <figure id="fig-chk">
+    <div class="fig-head"><span class="fig-title">What was checked</span><span class="hint">Click a segment to list them</span></div>
+    <div id="chk"></div>
+    <div class="picked"><div></div></div>
+  </figure>
+
   <h2>All 69 benchmarks</h2>
-  <p class="hint">Click a bar to filter the table.</p>
-  <div class="ex">
-    <aside class="panel" id="panel">
-      <div class="legend" id="cls-legend"></div>
-      <div class="pt">How they are scored</div>
-      <div class="fam" id="fam"></div>
-      <div class="pt">By index</div>
-      <div class="bars" id="idx"></div>
-      <div class="pt">Checked against actual work</div>
-      <div class="bars" id="chk"></div>
-    </aside>
-    <div class="split" id="split" role="separator" aria-orientation="vertical" aria-label="Drag to resize" tabindex="0"></div>
-    <div class="tbl">
-      <div class="filters"><input id="f-q" type="search" placeholder="Search" aria-label="Search"></div>
-      <p class="count" id="count"></p>
-      <div class="tablewrap">
-        <table>
-          <colgroup><col style="width:31%"><col style="width:9%"><col style="width:17%"><col style="width:26%"><col style="width:17%"></colgroup>
-          <thead><tr>
-            <th data-k="benchmark">Benchmark</th><th data-k="board">Index</th><th data-k="class">Class</th>
-            <th data-k="scoring">How it is scored</th><th data-k="realwork">Actual work</th>
-          </tr></thead>
-          <tbody id="rows"></tbody>
-        </table>
-      </div>
-    </div>
+  <div class="filters"><input id="f-q" type="search" placeholder="Search by name, index or scoring" aria-label="Search"></div>
+  <p class="count" id="count"></p>
+  <div class="tablewrap">
+    <table>
+      <colgroup><col style="width:30%"><col style="width:10%"><col style="width:17%"><col style="width:26%"><col style="width:17%"></colgroup>
+      <thead><tr>
+        <th data-k="benchmark">Benchmark</th><th data-k="board">Index</th><th data-k="class">Class</th>
+        <th data-k="scoring">How it is scored</th><th data-k="realwork">Actual work</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
   </div>
-</section>
 
-  <section class="method">
-    <h2>Method</h2>
-    <details class="lim">
-      <summary>Trainability rules, v0.1</summary>
-    <p>These are toy rules, happy to be corrected.</p>
-    <p>I define trainability as whether a benchmark's scoring can be used directly as a training reward. I only look at how it is scored, not at whether any lab actually trains on it.</p>
-    <p>There are four classes. A benchmark is trainable if its score comes from a fixed answer, an LLM matching a reference answer, automated tests, or a program checking the final state. It is mixed if an LLM grades against a rubric, compares outputs pairwise, or several methods are combined; these scores can also be used as rewards. It is human-dependent if people have to grade or vote on every run. It is unclear if I could not find how it is scored.</p>
-    <p>I did not use runtime to classify. I define runtime as the time a model actually takes for one run, but only AA-Briefcase and FrontierSWE report it. Human completion time, time limits and turn limits are not runtime, so I keep them in the notes.</p>
-    </details>
-    <details class="lim">
-      <summary>How I checked against actual work</summary>
-    <p>I also checked one more thing: whether anyone compared these scores with actual work. I define a benchmark as checked against actual work when its own paper or page compares its scores with how models do on actual work outside the benchmark. For benchmarks with an LLM judge, I also looked for a reported agreement rate between the judge and people.</p>
-    <p>Only 1 of 69 did this: METR. They tested agents on their own internal pull requests, and agents did worse than the benchmark predicted, more so the messier the task. GDPval and Remote Labor Index are graded by people looking at the deliverables. None of the rest did, and none of the 15 with an LLM judge report how often the judge agrees with people.</p>
-    </details>
-    <details class="lim">
-      <summary>Limitations</summary>
+  <details class="lim">
+    <summary>Limitations</summary>
     <p>These numbers only describe what is in these three indexes. I have not counted the share of trainable benchmarks across all benchmarks, so I cannot say the indexes pick trainable ones on purpose.</p>
     <p>59 of the 69 come from Epoch, including many older benchmarks (MMLU, PIQA, WinoGrande and so on) kept to track progress over time. Epoch also combines them with a statistical model rather than adding them with equal weights. I count LMArena as one. It is a ranking from people's votes, but the votes it collects can also be used for training.</p>
     <p>The figures count every benchmark equally. AA is weighted, and by its weights trainable benchmarks make up 65%.</p>
     <p>Trainable only means the scoring can be used as a reward, not that the reward is cheap. Some runs take a long time: MirrorCode allows up to 7 days per attempt, and FrontierSWE 20 hours per task.</p>
     <p>The groups by scoring method in the figure use labels I set by hand for hybrid cases and fixed keyword rules for the rest.</p>
     <p>For the check against actual work, I only read the dataset card or repo for 10 older datasets, and only the page or abstract for GDPval, HLE, CritPt and SimpleQA Verified. The full papers may report a judge agreement rate I missed.</p>
-    </details>
-  </section>
+  </details>
   <footer>Sources: each benchmark's linked page, paper or repo, and the Artificial Analysis and Epoch methodology pages. Snapshot Dec 15, 2026; check against actual work Dec 16, 2026.</footer>
 </div>
 <div id="tip" role="tooltip"></div>
@@ -261,82 +226,87 @@ function legend(el, items) {
     sp.append(w, label); return sp;
   }));
 }
-legend($('cls-legend'), CL.map((c) => [NAME[c], COL[c]]));
+legend($('leg1'), CL.map((c) => [NAME[c], COL[c]]));
 
-/* selection: one active filter at a time */
-let sel = null; // {el, label, test}
-const panel = $('panel');
-function select(el, label, test) {
-  if (sel && sel.el === el) { sel = null; } else { sel = { el, label, test }; }
-  document.querySelectorAll('.on').forEach((e) => e.classList.remove('on'));
-  if (sel) sel.el.classList.add('on');
-  panel.classList.toggle('sel', !!sel);
-  render();
-  if (window.innerWidth <= 900) document.querySelector('.tbl').scrollIntoView({ behavior: 'smooth', block: 'start' });
+/* inline list under each figure */
+function pick(fig, el, title, rs) {
+  const box = fig.querySelector('.picked'), inner = box.firstElementChild;
+  const same = el && el.classList.contains('on');
+  fig.querySelectorAll('.on').forEach((e) => e.classList.remove('on'));
+  if (!el || same) { fig.classList.remove('sel'); box.classList.remove('open'); return; }
+  el.classList.add('on'); fig.classList.add('sel');
+  const pk = mk('div', 'pk');
+  const head = mk('div', 'pk-head'); const h = mk('span'); h.append(mk('b', '', title), ` · ${rs.length}`);
+  const x = mk('button', '', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Close'); x.onclick = () => pick(fig, null);
+  head.append(h, x); const list = mk('div', 'pk-list'); pk.append(head, list);
+  rs.forEach((r) => {
+    const row = mk('div', 'pk-row'); const nm = mk('div');
+    if (/^https?:\/\//.test(r.source_url)) { const a = mk('a', '', r.benchmark); a.href = r.source_url; a.target = '_blank'; a.rel = 'noopener noreferrer'; nm.append(a); } else nm.append(mk('b', '', r.benchmark));
+    nm.append(mk('span', 's', ` · ${r.board === 'Artificial Analysis' ? 'AA' : r.board}`));
+    const sc = mk('div', 's', r.scoring);
+    if (r.check !== 'no') sc.append(mk('div', 'y', r.realwork));
+    row.append(nm, sc); list.append(row);
+  });
+  inner.replaceChildren(pk); box.classList.add('open');
 }
 
 /* scoring methods */
+const figFam = $('fig-fam');
 const fmax = Math.max(...FAMS.map((f) => ROWS.filter((r) => r.family === f).length));
 FAMS.forEach((f) => {
-  const rs = ROWS.filter((r) => r.family === f);
-  const c = rs[0].class;
+  const rs = ROWS.filter((r) => r.family === f); const c = rs[0].class;
   const row = mk('div', 'frow'); row.setAttribute('role', 'button'); row.tabIndex = 0;
-  const top = mk('div', 'top'); top.append(mk('span', '', f), mk('span', '', rs.length));
   const fill = mk('div', 'fill'); fill.style.width = (100 * rs.length / fmax) + '%'; fill.style.background = COL[c]; fill.style.boxShadow = ring(COL[c]);
-  row.append(top, fill);
-  const go = () => select(row, f, (r) => r.family === f);
+  row.append(mk('span', 'lab', f), fill, mk('span', 'n', rs.length));
+  const go = () => pick(figFam, row, f, rs);
   row.addEventListener('click', go); row.addEventListener('keydown', (e) => { if (e.key === 'Enter') go(); });
   $('fam').append(row);
 });
 
 /* stacked bars */
-function stacked(host, label, parts, note) {
-  host.append(mk('div', 'rl', label));
+function stacked(fig, host, label, sub, parts) {
+  const row = mk('div', 'brow'); const l = mk('div', '', label); if (sub) l.append(mk('small', '', sub));
   const tr = mk('div', 'track');
   const total = parts.reduce((a, p) => a + p.rows.length, 0);
   parts.filter((p) => p.rows.length).forEach((p) => {
     const el = mk('div', 'part', p.rows.length / total < 0.05 ? '' : p.rows.length);
     el.style.flex = `${p.rows.length} 1 0`; el.style.background = p.col; el.style.color = p.ink; el.style.boxShadow = ring(p.col);
     el.setAttribute('role', 'button'); el.tabIndex = 0;
-    hover(el, () => [`${p.name} · ${p.rows.length}`, [names(p.rows)]]);
-    const ids = new Set(p.rows.map((r) => r.i));
-    el.addEventListener('click', () => { hideTip(); select(el, `${label}: ${p.name}`, (r) => ids.has(r.i)); });
+    hover(el, () => [`${p.name} · ${p.rows.length}`, ['Click to list them']]);
+    el.addEventListener('click', () => { hideTip(); pick(fig, el, `${label}: ${p.name}`, p.rows); });
     tr.append(el);
   });
-  host.append(tr);
-  if (note) host.append(mk('div', 'bnote', note));
+  row.append(l, tr); host.append(row);
 }
+const figIdx = $('fig-idx');
 BOARDS.forEach((b) => {
   const rs = ROWS.filter((r) => r.board === b);
-  stacked($('idx'), b === 'Epoch' ? 'Epoch Capabilities Index' : b === 'Artificial Analysis' ? 'Artificial Analysis Intelligence Index' : b,
-    CL.map((c) => ({ name: NAME[c], col: COL[c], ink: INK[c], rows: rs.filter((r) => r.class === c) })),
-    b === 'Artificial Analysis' ? '65% trainable by index weight' : '');
+  const tr = rs.filter((r) => r.class === 'TRAINABLE').length;
+  stacked(figIdx, $('idx'), b === 'Epoch' ? 'Epoch Capabilities Index' : b === 'Artificial Analysis' ? 'Artificial Analysis' : b,
+    b === 'Artificial Analysis' ? `${tr} of ${rs.length} trainable, 65% by weight` : `${tr} of ${rs.length} trainable`,
+    CL.map((c) => ({ name: NAME[c], col: COL[c], ink: INK[c], rows: rs.filter((r) => r.class === c) })));
 });
-stacked($('chk'), 'All 69', CK.map((c) => ({ name: CKNAME[c], col: CKCOL[c], ink: c === 'checked' ? '#fff' : '#090C27', rows: ROWS.filter((r) => r.check === c) })),
-  '1 checked (METR) · 2 graded by people');
+const figChk = $('fig-chk');
+stacked(figChk, $('chk'), 'All 69', '1 checked, 2 graded by people', CK.map((c) => ({ name: CKNAME[c], col: CKCOL[c], ink: c === 'checked' ? '#fff' : '#090C27', rows: ROWS.filter((r) => r.check === c) })));
 const J = ROWS.filter((r) => r.judge);
-stacked($('chk'), '15 that use an LLM judge', [
+stacked(figChk, $('chk'), '15 with an LLM judge', 'none report judge–human agreement', [
   { name: 'Partial, no agreement rate', col: '#C4BEF5', ink: '#090C27', rows: J.filter((r) => r.judge === 'partial') },
-  { name: 'No judge–human agreement reported', col: '#E4E4EC', ink: '#090C27', rows: J.filter((r) => r.judge === 'none') },
-], 'None report a judge–human agreement rate');
+  { name: 'No agreement reported', col: '#E4E4EC', ink: '#090C27', rows: J.filter((r) => r.judge === 'none') },
+]);
 
 /* table */
-const fQ = $('f-q');
-let sortK = '', sortDir = 1;
-const tbody = $('rows');
+const fQ = $('f-q'); let sortK = '', sortDir = 1; const tbody = $('rows');
 function render() {
   const q = fQ.value.trim().toLowerCase();
-  let rs = ROWS.filter((r) => (!sel || sel.test(r)) &&
-    (!q || [r.benchmark, r.scoring, r.realwork, r.note, r.board, r.family].join(' ').toLowerCase().includes(q)));
+  let rs = ROWS.filter((r) => !q || [r.benchmark, r.scoring, r.realwork, r.note, r.board, r.family, NAME[r.class]].join(' ').toLowerCase().includes(q));
   if (sortK) rs = [...rs].sort((a, b) => String(a[sortK]).localeCompare(String(b[sortK])) * sortDir);
-  const cnt = $('count'); cnt.replaceChildren(`${rs.length} of ${ROWS.length}` + (sel ? ` · ${sel.label}` : ''));
-  if (sel || q) { const c = mk('button', '', 'Clear'); c.type = 'button'; c.onclick = () => { fQ.value = ''; if (sel) select(sel.el); else render(); }; cnt.append(c); }
+  $('count').textContent = `${rs.length} of ${ROWS.length} · click a row for notes`;
   tbody.replaceChildren();
   rs.forEach((r) => {
     const tr = tbody.insertRow();
     const b = tr.insertCell(); b.className = 'b';
     if (/^https?:\/\//.test(r.source_url)) { const a = mk('a', '', r.benchmark); a.href = r.source_url; a.target = '_blank'; a.rel = 'noopener noreferrer'; b.append(a); } else b.append(mk('span', 'nm', r.benchmark));
-    if (r.note) { const nt = mk('div', 'nt', r.note); b.append(nt); tr.classList.add('has-note'); tr.onclick = (e) => { if (e.target.tagName !== 'A') tr.classList.toggle('open'); }; }
+    if (r.note) { b.append(mk('div', 'nt', r.note)); tr.classList.add('has-note'); tr.onclick = (e) => { if (e.target.tagName !== 'A') tr.classList.toggle('open'); }; }
     const bd = tr.insertCell(); bd.className = 'nw'; bd.textContent = r.board === 'Artificial Analysis' ? 'AA' : r.board;
     const c = tr.insertCell(); c.className = 'nw'; const d = mk('span', 'sw' + (r.class === 'UNCLEAR' ? ' unclear' : '')); d.style.background = COL[r.class]; c.append(d, NAME[r.class]);
     tr.insertCell().textContent = r.scoring;
@@ -344,20 +314,6 @@ function render() {
   });
 }
 fQ.addEventListener('input', render);
-
-/* resizable panel */
-const ex = document.querySelector('.ex'), split = $('split');
-const setW = (w) => { w = Math.max(280, Math.min(w, ex.clientWidth - 360)); ex.style.setProperty('--pw', w + 'px'); return w; };
-try { const w = +localStorage.getItem('lb-panel-w'); if (w) setW(w); } catch (e) {}
-split.addEventListener('pointerdown', (e) => {
-  split.setPointerCapture(e.pointerId); split.classList.add('drag');
-  const left = ex.getBoundingClientRect().left;
-  const move = (ev) => setW(ev.clientX - left - 6);
-  const up = (ev) => { split.classList.remove('drag'); split.removeEventListener('pointermove', move); split.removeEventListener('pointerup', up);
-    try { localStorage.setItem('lb-panel-w', parseInt(getComputedStyle(ex).getPropertyValue('--pw'))); } catch (e) {} };
-  split.addEventListener('pointermove', move); split.addEventListener('pointerup', up);
-});
-split.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { setW(parseInt(getComputedStyle(ex).getPropertyValue('--pw')) + (e.key === 'ArrowRight' ? 20 : -20)); } });
 document.querySelectorAll('th').forEach((th) => th.addEventListener('click', () => { const k = th.dataset.k; sortDir = sortK === k ? -sortDir : 1; sortK = k; render(); }));
 window.addEventListener('scroll', hideTip, { passive: true });
 render();
