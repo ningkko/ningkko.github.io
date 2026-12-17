@@ -6,44 +6,100 @@
 <title>What the big AI leaderboards measure</title>
 <meta name="description" content="How the 69 benchmarks behind three widely used AI model indexes are scored, and whether anyone checked their scores against actual work.">
 <style>
-  :root { --ink:#090C27; --muted:#5B5D6B; --faint:#9A9CB0; --line:#ECEBF2; --acc:#6658E8; }
+  :root { --ink:#090C27; --muted:#5B5D6B; --faint:#9A9CB0; --line:#ECEBF2; --acc:#6658E8;
+          --c-train:#6658E8; --c-mixed:#C4BEF5; --c-non:#454754; --c-unclear:#fff; --c-never:#E4E4EC; }
   * { box-sizing:border-box; }
   body { margin:0; background:#fff; color:var(--ink); font:16px/1.65 -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing:antialiased; }
-  .wrap { max-width:720px; margin:0 auto; padding:48px 24px 80px; }
+  .wrap { max-width:720px; margin:0 auto; padding:48px 24px 0; }
   .wide { max-width:1040px; margin:0 auto; padding:0 24px; }
   a { color:inherit; text-decoration-color:#C9C6F5; text-underline-offset:3px; }
   a:hover { color:var(--acc); }
   .back { font-size:14px; color:var(--muted); text-decoration:none; }
   h1 { font-size:34px; line-height:1.2; letter-spacing:-0.02em; font-weight:700; margin:28px 0 8px; }
   .meta { color:var(--faint); font-size:14px; margin:0 0 32px; }
-  h2 { font-size:19px; font-weight:700; letter-spacing:-0.01em; margin:56px 0 12px; }
+  h2 { font-size:19px; font-weight:700; letter-spacing:-0.01em; margin:64px 0 12px; }
   p { margin:0 0 14px; }
-  .nums { display:grid; grid-template-columns:repeat(4, auto); justify-content:start; gap:24px 44px; margin:36px 0 8px; }
-  .num b { display:block; font-size:34px; font-weight:700; letter-spacing:-0.02em; line-height:1.1; }
-  .num span { color:var(--muted); font-size:14px; }
+  .nums { display:grid; grid-template-columns:repeat(3, 1fr); gap:28px 32px; margin:40px 0 8px; }
+  .num b { display:block; font-size:34px; font-weight:700; letter-spacing:-0.02em; line-height:1.1; font-variant-numeric:tabular-nums; }
+  .num span { color:var(--muted); font-size:14px; line-height:1.4; display:block; margin-top:4px; }
   .num.acc b { color:var(--acc); }
-  video { width:100%; max-width:540px; display:block; margin:40px auto 12px; border-radius:10px; border:1px solid var(--line); }
+  video { width:100%; max-width:540px; display:block; margin:48px auto 12px; border-radius:10px; border:1px solid var(--line); }
   .cap { color:var(--muted); font-size:14px; }
   .cap ol { margin:6px 0 0; padding-left:20px; }
   .cap li { margin:4px 0; }
+
+  figure { margin:36px 0 0; }
+  .fig-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:10px; margin-bottom:14px; }
+  .fig-title { font-weight:600; font-size:15px; }
+  .hint { color:var(--faint); font-size:13px; }
+  figcaption { color:var(--muted); font-size:14px; margin-top:12px; }
+  .seg { display:inline-flex; border-bottom:1px solid var(--line); }
+  .seg button { font:inherit; font-size:13px; color:var(--muted); background:none; border:0; padding:4px 0; margin-right:16px; cursor:pointer; border-bottom:2px solid transparent; margin-bottom:-1px; }
+  .seg button[aria-pressed="true"] { color:var(--ink); border-bottom-color:var(--ink); }
+  .legend { display:flex; flex-wrap:wrap; gap:6px 18px; font-size:13px; color:var(--muted); margin:0 0 14px; }
+  .legend b { color:var(--ink); font-weight:600; font-variant-numeric:tabular-nums; }
+  .sw { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; vertical-align:0; }
+  .sw.unclear { box-shadow:inset 0 0 0 1.5px #B9BACB; }
+
+  .dotgroup { margin:0 0 16px; }
+  .dotgroup .lab { font-size:13px; color:var(--muted); margin-bottom:6px; }
+  .dots { display:flex; flex-wrap:wrap; gap:5px; }
+  .dot { width:15px; height:15px; border-radius:50%; cursor:pointer; transition:background-color .45s ease, box-shadow .45s ease, transform .15s ease; padding:0; border:0; }
+  .dot:hover, .dot:focus-visible { transform:scale(1.35); outline:none; }
+
+  .bars { display:grid; grid-template-columns:auto 1fr; gap:10px 16px; align-items:center; }
+  .bars .rl { font-size:14px; white-space:nowrap; }
+  .bars .rl small { color:var(--faint); font-size:12px; margin-left:4px; }
+  .track { display:flex; gap:2px; height:26px; }
+  .part { height:100%; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:600; font-variant-numeric:tabular-nums; cursor:pointer; min-width:6px; transition:opacity .15s; }
+  .part:first-child { border-top-left-radius:4px; border-bottom-left-radius:4px; }
+  .part:last-child { border-top-right-radius:4px; border-bottom-right-radius:4px; }
+  .track:hover .part { opacity:.55; }
+  .track .part:hover { opacity:1; }
+  .bnote { font-size:12px; color:var(--muted); margin:-6px 0 6px; }
+  .fam { display:grid; grid-template-columns:minmax(150px, 230px) 1fr; gap:8px 16px; align-items:center; }
+  .fam .rl { font-size:14px; }
+  .fam .bar { display:flex; align-items:center; gap:8px; cursor:pointer; }
+  .fam .fill { height:18px; border-radius:0 4px 4px 0; transition:opacity .15s; }
+  .fam .bar:hover .fill { opacity:.75; }
+  .fam .n { font-size:13px; color:var(--muted); font-variant-numeric:tabular-nums; }
+
+  #tip { position:fixed; z-index:10; pointer-events:none; max-width:280px; background:#fff; border:1px solid var(--line); border-radius:8px; box-shadow:0 6px 24px rgba(9,12,39,.10); padding:10px 12px; font-size:13px; line-height:1.45; opacity:0; transition:opacity .12s; }
+  #tip b { display:block; font-size:14px; margin-bottom:2px; }
+  #tip .m { color:var(--muted); }
+
   .filters { display:flex; flex-wrap:wrap; gap:16px; margin:8px 0 14px; }
-  .filters select, .filters input { font:inherit; font-size:14px; color:var(--ink); border:0; border-bottom:1px solid var(--line); padding:6px 2px; background:transparent; outline:none; }
-  .filters input { flex:1; min-width:200px; }
+  .filters select, .filters input { font:inherit; font-size:14px; color:var(--ink); border:0; border-bottom:1px solid var(--line); padding:6px 2px; background:transparent; outline:none; max-width:100%; }
+  .filters input { flex:1; min-width:180px; }
   .filters select:focus, .filters input:focus { border-bottom-color:var(--acc); }
   .count { color:var(--faint); font-size:13px; margin:0 0 6px; }
+  .count button { font:inherit; color:var(--acc); background:none; border:0; padding:0; margin-left:8px; cursor:pointer; }
   .tablewrap { overflow-x:auto; }
   table { width:100%; border-collapse:collapse; font-size:14px; }
   th { text-align:left; font-weight:600; color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:0.04em; padding:10px 12px 10px 0; border-bottom:1px solid var(--ink); cursor:pointer; white-space:nowrap; }
   td { padding:12px 12px 12px 0; border-bottom:1px solid var(--line); vertical-align:top; }
   td.b { font-weight:600; min-width:150px; }
   td.n { color:var(--muted); min-width:220px; }
-  .dot { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:7px; vertical-align:1px; }
+  td.nw { white-space:nowrap; }
   .yes { color:var(--acc); font-weight:600; }
-  details { margin-top:56px; }
-  summary { cursor:pointer; font-weight:700; font-size:19px; letter-spacing:-0.01em; }
+  tr.hl td { background:#F6F5FE; }
+  details.lim { margin-top:64px; }
+  details.lim > summary { cursor:pointer; font-weight:700; font-size:19px; letter-spacing:-0.01em; }
+  details.cap { margin-top:4px; text-align:center; }
+  details.cap[open] { text-align:left; }
+  details.cap > summary { cursor:pointer; font-size:13px; color:var(--faint); list-style:none; }
+  details.cap > summary::-webkit-details-marker { display:none; }
+  details.cap > summary::after { content:" +"; }
+  details.cap[open] > summary::after { content:" −"; }
   details p { margin-top:14px; }
-  footer { color:var(--faint); font-size:13px; margin-top:56px; padding-top:20px; border-top:1px solid var(--line); }
-  @media (max-width:600px) { .nums { grid-template-columns:1fr 1fr; } h1 { font-size:28px; } .wrap { padding-top:32px; } .num b { font-size:28px; } }
+  footer { color:var(--faint); font-size:13px; margin:56px 0 80px; padding-top:20px; border-top:1px solid var(--line); }
+  @media (max-width:600px) {
+    h1 { font-size:28px; } .wrap { padding-top:32px; } .num b { font-size:28px; }
+    .nums { grid-template-columns:1fr 1fr; }
+    .fam { grid-template-columns:1fr; gap:2px 0; } .fam .bar { margin-bottom:10px; }
+    .dot { width:13px; height:13px; }
+    .bars { grid-template-columns:1fr; gap:4px 0; } .bars .track { margin-bottom:10px; } .bnote { margin-top:-10px; margin-bottom:12px; }
+  }
 </style>
 </head>
 <body>
@@ -58,14 +114,17 @@
   <p>We also checked whether each benchmark's own paper or page compares its scores with how models do on actual work. Only 1 of 69 does: METR tested agents on its own internal pull requests and found they did worse than the benchmark predicted, and worse still on messier tasks. GDPval and Remote Labor Index have people grade the deliverables directly. The other 66 have no such check, and none of the 15 that use an LLM judge report how often the judge agrees with people.</p>
 
   <div class="nums">
-    <div class="num"><b>69</b><span>benchmarks</span></div>
-    <div class="num acc"><b>78%</b><span>trainable</span></div>
-    <div class="num"><b>3</b><span>graded by people each run</span></div>
-    <div class="num acc"><b>1</b><span>checked against actual work</span></div>
+    <div class="num"><b>69</b><span>benchmarks behind 3 indexes</span></div>
+    <div class="num acc"><b>78%</b><span>trainable (54 of 69)</span></div>
+    <div class="num acc"><b>65%</b><span>of the AA index weight is trainable</span></div>
+    <div class="num"><b>3</b><span>graded by people on every run</span></div>
+    <div class="num acc"><b>1</b><span>compared its scores with actual work</span></div>
+    <div class="num"><b>0 of 15</b><span>LLM judges report agreement with people</span></div>
   </div>
 
   <video src="leaderboard-two-findings.mp4" controls muted playsinline loop preload="metadata" poster="leaderboard-two-findings.jpg"></video>
-  <div class="cap">
+  <details class="cap">
+    <summary>What the video shows</summary>
     The video has four steps. One cube is one benchmark.
     <ol>
       <li>Collect: the 69 benchmarks in the AA Intelligence Index, Epoch Capabilities Index and LMArena go into three piles of 9, 59 and 1.</li>
@@ -73,7 +132,20 @@
       <li>Sort by how they are scored: the cubes land in four towers, 54 trainable (78%), 10 mixed, 3 human-dependent and 2 unclear.</li>
       <li>Check whether anyone compared the scores with how models do on actual work: the cubes never checked turn white. Only METR stays purple. It did the comparison, and agents did worse on real pull requests than the benchmark predicted. GDPval and Remote Labor Index are graded by people looking at the deliverables, so they turn light purple.</li>
     </ol>
-  </div>
+  </details>
+
+  <figure id="fig-dots">
+    <div class="fig-head">
+      <span class="fig-title">Every benchmark, one dot</span>
+      <span class="seg" role="group" aria-label="Color by">
+        <button type="button" data-view="class" aria-pressed="true">How it is scored</button>
+        <button type="button" data-view="check" aria-pressed="false">Checked against actual work</button>
+      </span>
+    </div>
+    <div class="legend" id="dot-legend"></div>
+    <div id="dot-groups"></div>
+    <figcaption>Hover a dot for details, click it to find it in the table. Switch the view to see which benchmarks were ever compared with actual work.</figcaption>
+  </figure>
 
   <h2>Trainability rules, v0.1</h2>
   <p>These are toy rules, happy to be corrected.</p>
@@ -81,9 +153,28 @@
   <p>There are four classes. A benchmark is trainable if its score comes from a fixed answer, an LLM matching a reference answer, automated tests, or a program checking the final state. It is mixed if an LLM grades against a rubric, compares outputs pairwise, or several methods are combined; these scores can also be used as rewards. It is human-dependent if people have to grade or vote on every run. It is unclear if we could not find how it is scored.</p>
   <p>We did not use runtime to classify. We define runtime as the time a model actually takes for one run, but only AA-Briefcase and FrontierSWE report it. Human completion time, time limits and turn limits are not runtime, so we keep them in the notes.</p>
 
+  <figure>
+    <div class="fig-head"><span class="fig-title">How the 69 are scored</span><span class="hint">Click a bar to filter the table</span></div>
+    <div class="fam" id="fam"></div>
+    <figcaption>Bars are colored by class. Most trainable benchmarks use automated tests or a fixed answer key.</figcaption>
+  </figure>
+
+  <figure>
+    <div class="fig-head"><span class="fig-title">By index</span><span class="hint">Click a segment to filter the table</span></div>
+    <div class="legend" id="idx-legend"></div>
+    <div class="bars" id="idx"></div>
+    <figcaption>Each bar is one index, split by class. AA weights its benchmarks; by weight, trainable ones make up 65% of the AA index.</figcaption>
+  </figure>
+
   <h2>Checked against actual work</h2>
   <p>We also checked one more thing: whether anyone compared these scores with actual work. We define a benchmark as checked against actual work when its own paper or page compares its scores with how models do on actual work outside the benchmark. For benchmarks with an LLM judge, we also looked for a reported agreement rate between the judge and people.</p>
   <p>Only 1 of 69 did this: METR. They tested agents on their own internal pull requests, and agents did worse than the benchmark predicted, more so the messier the task. GDPval and Remote Labor Index are graded by people looking at the deliverables. None of the rest did, and none of the 15 with an LLM judge report how often the judge agrees with people.</p>
+
+  <figure>
+    <div class="fig-head"><span class="fig-title">What was checked</span><span class="hint">Hover a segment for names</span></div>
+    <div class="bars" id="chk"></div>
+    <figcaption>Top: all 69 benchmarks. Bottom: the 15 that use an LLM judge. PostTrainBench is partial: reviewers agreed with the judge on 9 flagged verdicts, but no agreement rate is given.</figcaption>
+  </figure>
 </div>
 
 <div class="wide">
@@ -91,6 +182,8 @@
   <div class="filters">
     <select id="f-board" aria-label="Index"><option value="">All indexes</option></select>
     <select id="f-class" aria-label="Class"><option value="">All classes</option></select>
+    <select id="f-fam" aria-label="Scoring method"><option value="">All scoring methods</option></select>
+    <select id="f-check" aria-label="Checked against actual work"><option value="">Checked or not</option></select>
     <input id="f-q" type="search" placeholder="Search" aria-label="Search">
   </div>
   <p class="count" id="count"></p>
@@ -106,51 +199,175 @@
 </div>
 
 <div class="wrap" style="padding-top:0">
-  <details>
+  <details class="lim">
     <summary>Limitations</summary>
     <p>These numbers only describe what is in these three indexes. We have not counted the share of trainable benchmarks across all benchmarks, so we cannot say the indexes pick trainable ones on purpose.</p>
     <p>59 of the 69 come from Epoch, including many older benchmarks (MMLU, PIQA, WinoGrande and so on) kept to track progress over time. Epoch also combines them with a statistical model rather than adding them with equal weights. We count LMArena as one. It is a ranking from people's votes, but the votes it collects can also be used for training.</p>
-    <p>We count every benchmark equally. AA is weighted, and by its weights trainable benchmarks make up 65%.</p>
+    <p>The figures count every benchmark equally. AA is weighted, and by its weights trainable benchmarks make up 65%.</p>
     <p>Trainable only means the scoring can be used as a reward, not that the reward is cheap. Some runs take a long time: MirrorCode allows up to 7 days per attempt, and FrontierSWE 20 hours per task.</p>
-    <p>For the groups by scoring method (fixed answer, tests and so on), we labeled hybrid cases by hand and used fixed keyword rules for the rest.</p>
+    <p>The groups by scoring method in the figure use labels we set by hand for hybrid cases and fixed keyword rules for the rest.</p>
     <p>For the check against actual work, we only read the dataset card or repo for 10 older datasets, and only the page or abstract for GDPval, HLE, CritPt and SimpleQA Verified. The full papers may report a judge agreement rate we missed.</p>
   </details>
   <footer>Sources: each benchmark's linked page, paper or repo, and the Artificial Analysis and Epoch methodology pages. Snapshot Dec 15, 2026; check against actual work Dec 16, 2026.</footer>
 </div>
+<div id="tip" role="tooltip"></div>
 
 <script>
-const ROWS = [{"leaderboard": "Artificial Analysis Intelligence Index v5.0.2", "benchmark": "AA-Briefcase v1.1", "scoring": "LLM judge panels: rubric grading and pairwise comparisons", "horizon": "Estimated model-specific mean: ~20–25 min per task (original release examples)", "class": "MIXED", "source_url": "https://artificialanalysis.ai/articles/aa-briefcase", "note": "15% index weight. Independent tasks within simulated multi-week projects. Original release specifies a 500-turn cap; v1.1 cap not independently confirmed. Runtime examples are estimates from the original release, not v1.1 measurements.", "family": "LLM rubric or comparative judging", "realwork": "No"}, {"leaderboard": "Artificial Analysis Intelligence Index v5.0.2", "benchmark": "AutomationBench-AA", "scoring": "programmatic check of final environment state", "horizon": "", "class": "TRAINABLE", "source_url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking", "note": "Multi-app workflow.", "realwork": "No"}, {"leaderboard": "Artificial Analysis Intelligence Index v5.0.2", "benchmark": "GDP.pdf", "scoring": "rubric LLM judge, all-pass", "horizon": "", "class": "MIXED", "source_url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking", "note": "Single answer over long PDFs.", "realwork": "No"}, {"leaderboard": "Artificial Analysis Intelligence Index v5.0.2", "benchmark": "FrontierCode-AA 2.0", "scoring": "held-out tests + rubric LLM judge", "horizon": "", "class": "MIXED", "source_url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking", "note": "Repo code change.", "family": "Hybrid / grader unspecified", "realwork": "No"}, {"leaderboard": "Artificial Analysis Intelligence Index v5.0.2", "benchmark": "Terminal-Bench 4.1", "scoring": "test suite pass/fail", "horizon": "", "class": "TRAINABLE", "source_url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking", "note": "Multi-step terminal task.", "family": "Automatic tests or checks", "realwork": "No"}, {"leaderboard": "Artificial Analysis Intelligence Index v5.0.2", "benchmark": "Terminal-Bench-Science 0.1", "scoring": "test suite pass/fail", "horizon": "", "class": "TRAINABLE", "source_url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking", "note": "Multi-step terminal research workflow.", "family": "Automatic tests or checks", "realwork": "No"}, {"leaderboard": "Artificial Analysis Intelligence Index v5.0.2", "benchmark": "CritPt v2 (Hard)", "scoring": "official grading server (functions/expressions/values)", "horizon": "", "class": "TRAINABLE", "source_url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking", "note": "Single problem.", "family": "Automatic tests or checks", "realwork": "No"}, {"leaderboard": "Artificial Analysis Intelligence Index v5.0.2", "benchmark": "AA-Omniscience v1.1", "scoring": "LLM answer matcher vs reference answer", "horizon": "", "class": "TRAINABLE", "source_url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking", "note": "LLM used only to match a fixed answer. Single question.", "family": "LLM matches a reference answer", "realwork": "No"}, {"leaderboard": "Artificial Analysis Intelligence Index v5.0.2", "benchmark": "HLE-Diamond", "scoring": "LLM answer matcher vs reference answer", "horizon": "", "class": "TRAINABLE", "source_url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking", "note": "LLM used only to match a fixed answer. Single question.", "family": "LLM matches a reference answer", "realwork": "No"}, {"leaderboard": "LMArena (arena.ai) headline leaderboard", "benchmark": "Arena rankings (Text/Overall)", "scoring": "human votes", "horizon": "", "class": "NON-TRAINABLE", "source_url": "https://arena.ai/leaderboard", "note": "Human votes are required for live evaluation; collected preference data can be used for training (arXiv:2504.20879). One evaluation system, not a constituent benchmark.", "realwork": "No"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "Chess Puzzles", "scoring": "deterministic exact match vs answer key", "horizon": "", "class": "TRAINABLE", "source_url": "https://epoch.ai/benchmarks/chess-puzzles", "note": "1M output-token budget, one move.", "realwork": "No"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "Earthborne Rangers (EBR-bench)", "scoring": "share of 21 game objectives met (programmatic)", "horizon": "", "class": "TRAINABLE", "source_url": "https://epoch.ai/benchmarks/ebr-bench", "note": "10 playthroughs; 2–4 hours per human playthrough in collected evidence, not agent elapsed time.", "realwork": "No"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "FrontierMath Tier 4 (v1)", "scoring": "submitted answer() function checked, 1 point if correct", "horizon": "", "class": "TRAINABLE", "source_url": "https://epoch.ai/benchmarks/frontiermath", "note": "1M token budget.", "family": "Automatic tests or checks", "realwork": "No"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "FrontierMath Tier 4 (v2)", "scoring": "submitted answer() function checked, 1 point if correct", "horizon": "", "class": "TRAINABLE", "source_url": "https://epoch.ai/benchmarks/frontiermath", "note": "1M token budget.", "family": "Automatic tests or checks", "realwork": "No"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "FrontierMath Tiers 1-3 (v1)", "scoring": "submitted answer() function checked, 1 point if correct", "horizon": "", "class": "TRAINABLE", "source_url": "https://epoch.ai/benchmarks/frontiermath", "note": "1M token budget.", "family": "Automatic tests or checks", "realwork": "No"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "FrontierMath Tiers 1-3 (v2)", "scoring": "submitted answer() function checked, 1 point if correct", "horizon": "", "class": "TRAINABLE", "source_url": "https://epoch.ai/benchmarks/frontiermath", "note": "1M token budget.", "family": "Automatic tests or checks", "realwork": "No"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "Furniture Assembly Benchmark", "scoring": "answer key + lenient LLM grader", "horizon": "", "class": "TRAINABLE", "source_url": "https://epoch.ai/benchmarks/furniture-assembly", "note": "LLM grades the description against an answer key. Up to 80 agent steps.", "family": "LLM matches a reference answer", "realwork": "No"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "GPQA Diamond", "scoring": "multiple choice, \"ANSWER: LETTER\"", "horizon": "", "class": "TRAINABLE", "source_url": "https://epoch.ai/benchmarks/gpqa-diamond", "note": "Single question.", "realwork": "No"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "MATH Level 5", "scoring": "LLM-graded equivalence vs reference (model_graded_equiv)", "horizon": "", "class": "TRAINABLE", "source_url": "https://epoch.ai/benchmarks/math-level-5", "note": "LLM used only to match a fixed answer. Single problem.", "family": "LLM matches a reference answer", "realwork": "No"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "MirrorCode", "scoring": "end-to-end tests, exact output match", "horizon": "", "class": "TRAINABLE", "source_url": "https://epoch.ai/benchmarks/mirrorcode", "note": "Automatic tests; up to 7 days allowed per attempt, not observed elapsed runtime. Potentially costly reward; duration criterion unresolved.", "family": "Automatic tests or checks", "realwork": "No"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "Mystery Game Puzzles", "scoring": "exact move vs answer key", "horizon": "", "class": "TRAINABLE", "source_url": "https://epoch.ai/benchmarks/mystery-game-puzzles", "note": "Single move.", "realwork": "No"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "OTIS Mock AIME 2024-2025", "scoring": "model extracts answer, exact match vs answer key", "horizon": "", "class": "TRAINABLE", "source_url": "https://epoch.ai/benchmarks/otis-mock-aime-2024-2025", "note": "Single problem (integer 0-999).", "realwork": "No"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "SimpleQA Verified", "scoring": "grader model checks answer contains the correct information", "horizon": "", "class": "TRAINABLE", "source_url": "https://epoch.ai/benchmarks/simpleqa-verified", "note": "LLM used only to match a fixed answer. Single question.", "family": "LLM matches a reference answer", "realwork": "No"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "SpireClimb", "scoring": "game win rate (programmatic)", "horizon": "", "class": "TRAINABLE", "source_url": "https://epoch.ai/benchmarks/spireclimb", "note": "Full game runs; elapsed agent time not established.", "realwork": "No"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "Aider Polyglot", "scoring": "language-specific unit tests", "horizon": "", "class": "TRAINABLE", "source_url": "https://epoch.ai/benchmarks/aider-polyglot", "note": "2 attempts per exercise.", "realwork": "No"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "APEX-Agents", "scoring": "rubric LLM judge", "horizon": "", "class": "MIXED", "source_url": "https://epoch.ai/benchmarks/apex-agents", "note": "Approximately 1.8 human-hours; not agent runtime.", "realwork": "No"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "ARC-AGI-1", "scoring": "pass/fail accuracy", "horizon": "", "class": "TRAINABLE", "source_url": "https://epoch.ai/benchmarks/arc-agi", "note": "Single puzzle.", "family": "Automatic tests or checks", "realwork": "No"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "ARC-AGI-2", "scoring": "pass@2 per test case", "horizon": "", "class": "TRAINABLE", "source_url": "https://epoch.ai/benchmarks/arc-agi-2", "note": "Single puzzle.", "family": "Automatic tests or checks", "realwork": "No"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "BALROG", "scoring": "game progression metric from game state", "horizon": "", "class": "TRAINABLE", "source_url": "https://epoch.ai/benchmarks/balrog", "note": "Dozens to thousands of steps per episode.", "realwork": "No"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "CadEval", "scoring": "geometric checks (Chamfer/Hausdorff, volume)", "horizon": "", "class": "TRAINABLE", "source_url": "https://epoch.ai/benchmarks/cad-eval", "note": "", "realwork": "No"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "CL-bench", "scoring": "GPT-5.1 (low reasoning effort) rubric judge; all verification rubrics must pass", "horizon": "", "class": "MIXED", "source_url": "https://github.com/Tencent-Hunyuan/CL-bench", "note": "Default judge documented in official repository.", "realwork": "No"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "CL-bench Life", "scoring": "GPT-5.1 (high reasoning effort) rubric judge; all rubrics must pass", "horizon": "", "class": "MIXED", "source_url": "https://github.com/Tencent-Hunyuan/CL-bench", "note": "Single or multi-turn task.", "realwork": "No"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "CritPt v2", "scoring": "official grading server", "horizon": "", "class": "TRAINABLE", "source_url": "https://epoch.ai/benchmarks/critpt-v2", "note": "Listed as v2 in the ECI documentation, administered by the benchmark creator.", "family": "Automatic tests or checks", "realwork": "No"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "DeepResearchBench", "scoring": "precision/recall/F1/binary vs curated answers; grader not stated", "horizon": "", "class": "UNCLEAR", "source_url": "https://epoch.ai/benchmarks/deepresearchbench", "note": "Grader not verified; up to 50 actions.", "realwork": "No"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "DTBench", "scoring": "multiple choice", "horizon": "", "class": "TRAINABLE", "source_url": "https://epoch.ai/benchmarks/dtbench", "note": "Single question.", "realwork": "No"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "ExploitBench v0.1", "scoring": "16 deterministically graded flags", "horizon": "", "class": "TRAINABLE", "source_url": "https://epoch.ai/benchmarks/exploitbench", "note": "Fixed turn budget.", "family": "Automatic tests or checks", "realwork": "No"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "Fiction.liveBench", "scoring": "not stated on any page reached", "horizon": "", "class": "UNCLEAR", "source_url": "https://epoch.ai/benchmarks/fictionlivebench", "note": "grading method not found; Long-context question.", "realwork": "No"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "FrontierCode 1.1", "scoring": "held-out tests + maintainer-authored weighted rubric", "horizon": "", "class": "MIXED", "source_url": "https://epoch.ai/benchmarks/frontiercode", "note": "Rubric grader not stated.", "family": "Hybrid / grader unspecified", "realwork": "No"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "FrontierSWE (v2)", "scoring": "verifier components: correctness, speedup, task reward", "horizon": "Model-specific mean: 8.6 h (GPT-5.6 Sol), 17.0 h (GLM-5.3)", "class": "TRAINABLE", "source_url": "https://www.frontierswe.com/blog/v2", "note": "20-hour budget per task. Reported means are per trial; other models differ.", "realwork": "No"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "GDPval", "scoring": "blind ranking by human experts vs human deliverable", "horizon": "", "class": "NON-TRAINABLE", "source_url": "https://epoch.ai/benchmarks/gdpval", "note": "", "realwork": "Graded by people against a human expert's deliverable."}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "GeoBench", "scoring": "haversine distance + country accuracy", "horizon": "", "class": "TRAINABLE", "source_url": "https://epoch.ai/benchmarks/geobench", "note": "Single image.", "realwork": "No"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "GSO", "scoring": "OPT@K: reach 95% of human speedup, code must stay equivalent", "horizon": "", "class": "TRAINABLE", "source_url": "https://epoch.ai/benchmarks/gso", "note": "K attempts, fixed compute.", "realwork": "No"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "LMCA", "scoring": "correlation with fixed expert ratings", "horizon": "", "class": "TRAINABLE", "source_url": "https://epoch.ai/benchmarks/lmca", "note": "Reference is human expert ratings, but scoring is automatic. Single argument rating.", "family": "Automatic tests or checks", "realwork": "No"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "METR Time Horizons", "scoring": "tasks \"automatically scored with a continuous score or binary threshold\"", "horizon": "", "class": "TRAINABLE", "source_url": "https://arxiv.org/html/2503.14499", "note": "Human baseline durations range from 1 second to 30 hours in the cited study; these are not agent execution times.", "realwork": "Yes. Agents did worse on real pull requests than the benchmark predicted."}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "OSWorld", "scoring": "custom execution-based evaluation script per task", "horizon": "", "class": "TRAINABLE", "source_url": "http://osworld-v1.xlang.ai/", "note": "Computer-use task.", "realwork": "No"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "OSWorld 2.0", "scoring": "~27 final-state checkpoints; LLM judging is under 50% of scoring", "horizon": "", "class": "MIXED", "source_url": "https://snorkel.ai/blog/osworld-2-0-why-computer-use-agents-fail-most-tasks/", "note": "300+ agent steps; approximately 1.5 human-hours. Neither establishes agent elapsed time.", "family": "Hybrid / grader unspecified", "realwork": "No"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "PostTrainBench v1.1", "scoring": "Weighted average across 7 downstream benchmarks, including LLM-judged HealthBench and ArenaHard", "horizon": "", "class": "MIXED", "source_url": "https://epoch.ai/benchmarks/post-train-bench/review", "note": "Total agent time/compute budget: 10 hours on one H100, including training. Actual elapsed runtime not established. Includes LLM contamination checks.", "family": "Composite downstream scores", "realwork": "No"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "ProofBench", "scoring": "Lean 4 compiler check", "horizon": "", "class": "TRAINABLE", "source_url": "https://epoch.ai/benchmarks/proofbench", "note": "Up to 40 turns.", "realwork": "No"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "Remote Labor Index", "scoring": "human experts grade each deliverable", "horizon": "", "class": "NON-TRAINABLE", "source_url": "https://labs.scale.com/leaderboard/rli", "note": "Median 11.5 human-hours per project; not agent runtime.", "realwork": "Graded by people: would a client accept the deliverable?"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "SimpleBench", "scoring": "multiple choice (6 options), average accuracy over 5 runs", "horizon": "", "class": "TRAINABLE", "source_url": "https://epoch.ai/benchmarks/simplebench", "note": "Single question.", "realwork": "No"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "Surface Evolver Bench", "scoring": "deterministic checks + hidden simulation", "horizon": "", "class": "TRAINABLE", "source_url": "https://epoch.ai/benchmarks/surface-evolver-bench", "note": "Agentic loop, not stated.", "realwork": "No"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "Terminal-Bench 2.0", "scoring": "per-task test script", "horizon": "", "class": "TRAINABLE", "source_url": "https://github.com/laude-institute/terminal-bench", "note": "Multi-step terminal task.", "realwork": "No"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "The Agent Company", "scoring": "checkpoint evaluators, mostly deterministic; 29% of tasks use LLM evaluation", "horizon": "", "class": "MIXED", "source_url": "https://arxiv.org/html/2412.14161", "note": "Long-horizon tasks; actual elapsed runtime not established.", "family": "Hybrid / grader unspecified", "realwork": "No"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "VPCT", "scoring": "answer(X) bucket number", "horizon": "", "class": "TRAINABLE", "source_url": "https://epoch.ai/benchmarks/vpct", "note": "Single puzzle.", "realwork": "No"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "WeirdML (v2)", "scoring": "best accuracy over 5 iterations", "horizon": "", "class": "TRAINABLE", "source_url": "https://epoch.ai/benchmarks/weirdml", "note": "Five iterations; 600 seconds per run is a protocol budget, not observed elapsed runtime.", "realwork": "No"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "WeirdML (v3)", "scoring": "best accuracy over 5 iterations (v3 is a new task set)", "horizon": "", "class": "TRAINABLE", "source_url": "https://epoch.ai/benchmarks/weirdml", "note": "Five iterations; 600 seconds per run is a protocol budget, not observed elapsed runtime.", "realwork": "No"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "Adversarial NLI", "scoring": "3-way NLI label", "horizon": "", "class": "TRAINABLE", "source_url": "https://huggingface.co/datasets/facebook/anli", "note": "Scores reported by model developers. Single example.", "realwork": "No"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "ARC AI2", "scoring": "multiple choice", "horizon": "", "class": "TRAINABLE", "source_url": "https://huggingface.co/datasets/allenai/ai2_arc", "note": "Scores reported by model developers. Single question.", "realwork": "No"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "BBH", "scoring": "fixed target string per input", "horizon": "", "class": "TRAINABLE", "source_url": "https://huggingface.co/datasets/lukaemon/bbh", "note": "Scores reported by model developers. Single question.", "realwork": "No"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "Cybench", "scoring": "score 1 if correct answer/flag submitted", "horizon": "", "class": "TRAINABLE", "source_url": "https://arxiv.org/html/2408.08926", "note": "Scores reported by model developers. 15 iterations (unguided).", "family": "Automatic tests or checks", "realwork": "No"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "GSM8K", "scoring": "exact match on final number", "horizon": "", "class": "TRAINABLE", "source_url": "https://huggingface.co/datasets/openai/gsm8k", "note": "Scores reported by model developers. Single problem.", "realwork": "No"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "HellaSwag", "scoring": "4-way multiple choice", "horizon": "", "class": "TRAINABLE", "source_url": "https://huggingface.co/datasets/Rowan/hellaswag", "note": "Scores reported by model developers. Single question.", "realwork": "No"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "LAMBADA", "scoring": "predict final word", "horizon": "", "class": "TRAINABLE", "source_url": "https://huggingface.co/datasets/EleutherAI/lambada_openai", "note": "Scores reported by model developers. Single passage.", "realwork": "No"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "MMLU", "scoring": "4-way multiple choice", "horizon": "", "class": "TRAINABLE", "source_url": "https://huggingface.co/datasets/cais/mmlu", "note": "Scores reported by model developers. Single question.", "realwork": "No"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "OpenBookQA", "scoring": "4-way multiple choice with answer key", "horizon": "", "class": "TRAINABLE", "source_url": "https://huggingface.co/datasets/allenai/openbookqa", "note": "Scores reported by model developers. Single question.", "realwork": "No"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "PIQA", "scoring": "2-way choice", "horizon": "", "class": "TRAINABLE", "source_url": "https://huggingface.co/datasets/ybisk/piqa", "note": "Scores reported by model developers. Single question.", "realwork": "No"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "SuperGLUE", "scoring": "classification labels per subset", "horizon": "", "class": "TRAINABLE", "source_url": "https://huggingface.co/datasets/aps/super_glue", "note": "Scores reported by model developers. Single example.", "realwork": "No"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "TriviaQA", "scoring": "exact match / F1 vs normalized answer aliases", "horizon": "", "class": "TRAINABLE", "source_url": "https://github.com/mandarjoshi90/triviaqa", "note": "Scores reported by model developers. Single question.", "realwork": "No"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "WinoGrande", "scoring": "2-way fill-in-the-blank", "horizon": "", "class": "TRAINABLE", "source_url": "https://huggingface.co/datasets/allenai/winogrande", "note": "Scores reported by model developers. Single question.", "realwork": "No"}];
+const ROWS = [{"leaderboard": "Artificial Analysis Intelligence Index v5.0.2", "benchmark": "AA-Briefcase v1.1", "scoring": "LLM judge panels: rubric grading and pairwise comparisons", "horizon": "Estimated model-specific mean: ~20–25 min per task (original release examples)", "class": "MIXED", "source_url": "https://artificialanalysis.ai/articles/aa-briefcase", "note": "15% index weight. Independent tasks within simulated multi-week projects. Original release specifies a 500-turn cap; v1.1 cap not independently confirmed. Runtime examples are estimates from the original release, not v1.1 measurements.", "family": "LLM rubric or comparative judging", "realwork": "No", "judge": "none", "check": "no"}, {"leaderboard": "Artificial Analysis Intelligence Index v5.0.2", "benchmark": "AutomationBench-AA", "scoring": "programmatic check of final environment state", "horizon": "", "class": "TRAINABLE", "source_url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking", "note": "Multi-app workflow.", "realwork": "No", "family": "Automatic tests or checks", "judge": "", "check": "no"}, {"leaderboard": "Artificial Analysis Intelligence Index v5.0.2", "benchmark": "GDP.pdf", "scoring": "rubric LLM judge, all-pass", "horizon": "", "class": "MIXED", "source_url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking", "note": "Single answer over long PDFs.", "realwork": "No", "family": "LLM rubric or comparative judging", "judge": "none", "check": "no"}, {"leaderboard": "Artificial Analysis Intelligence Index v5.0.2", "benchmark": "FrontierCode-AA 2.0", "scoring": "held-out tests + rubric LLM judge", "horizon": "", "class": "MIXED", "source_url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking", "note": "Repo code change.", "family": "Hybrid / grader unspecified", "realwork": "No", "judge": "none", "check": "no"}, {"leaderboard": "Artificial Analysis Intelligence Index v5.0.2", "benchmark": "Terminal-Bench 4.1", "scoring": "test suite pass/fail", "horizon": "", "class": "TRAINABLE", "source_url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking", "note": "Multi-step terminal task.", "family": "Automatic tests or checks", "realwork": "No", "judge": "", "check": "no"}, {"leaderboard": "Artificial Analysis Intelligence Index v5.0.2", "benchmark": "Terminal-Bench-Science 0.1", "scoring": "test suite pass/fail", "horizon": "", "class": "TRAINABLE", "source_url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking", "note": "Multi-step terminal research workflow.", "family": "Automatic tests or checks", "realwork": "No", "judge": "", "check": "no"}, {"leaderboard": "Artificial Analysis Intelligence Index v5.0.2", "benchmark": "CritPt v2 (Hard)", "scoring": "official grading server (functions/expressions/values)", "horizon": "", "class": "TRAINABLE", "source_url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking", "note": "Single problem.", "family": "Automatic tests or checks", "realwork": "No", "judge": "", "check": "no"}, {"leaderboard": "Artificial Analysis Intelligence Index v5.0.2", "benchmark": "AA-Omniscience v1.1", "scoring": "LLM answer matcher vs reference answer", "horizon": "", "class": "TRAINABLE", "source_url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking", "note": "LLM used only to match a fixed answer. Single question.", "family": "LLM matches a reference answer", "realwork": "No", "judge": "none", "check": "no"}, {"leaderboard": "Artificial Analysis Intelligence Index v5.0.2", "benchmark": "HLE-Diamond", "scoring": "LLM answer matcher vs reference answer", "horizon": "", "class": "TRAINABLE", "source_url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking", "note": "LLM used only to match a fixed answer. Single question.", "family": "LLM matches a reference answer", "realwork": "No", "judge": "none", "check": "no"}, {"leaderboard": "LMArena (arena.ai) headline leaderboard", "benchmark": "Arena rankings (Text/Overall)", "scoring": "human votes", "horizon": "", "class": "NON-TRAINABLE", "source_url": "https://arena.ai/leaderboard", "note": "Human votes are required for live evaluation; collected preference data can be used for training (arXiv:2504.20879). One evaluation system, not a constituent benchmark.", "realwork": "No", "family": "People grade it", "judge": "", "check": "no"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "Chess Puzzles", "scoring": "deterministic exact match vs answer key", "horizon": "", "class": "TRAINABLE", "source_url": "https://epoch.ai/benchmarks/chess-puzzles", "note": "1M output-token budget, one move.", "realwork": "No", "family": "Fixed answer key", "judge": "", "check": "no"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "Earthborne Rangers (EBR-bench)", "scoring": "share of 21 game objectives met (programmatic)", "horizon": "", "class": "TRAINABLE", "source_url": "https://epoch.ai/benchmarks/ebr-bench", "note": "10 playthroughs; 2–4 hours per human playthrough in collected evidence, not agent elapsed time.", "realwork": "No", "family": "Automatic tests or checks", "judge": "", "check": "no"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "FrontierMath Tier 4 (v1)", "scoring": "submitted answer() function checked, 1 point if correct", "horizon": "", "class": "TRAINABLE", "source_url": "https://epoch.ai/benchmarks/frontiermath", "note": "1M token budget.", "family": "Automatic tests or checks", "realwork": "No", "judge": "", "check": "no"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "FrontierMath Tier 4 (v2)", "scoring": "submitted answer() function checked, 1 point if correct", "horizon": "", "class": "TRAINABLE", "source_url": "https://epoch.ai/benchmarks/frontiermath", "note": "1M token budget.", "family": "Automatic tests or checks", "realwork": "No", "judge": "", "check": "no"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "FrontierMath Tiers 1-3 (v1)", "scoring": "submitted answer() function checked, 1 point if correct", "horizon": "", "class": "TRAINABLE", "source_url": "https://epoch.ai/benchmarks/frontiermath", "note": "1M token budget.", "family": "Automatic tests or checks", "realwork": "No", "judge": "", "check": "no"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "FrontierMath Tiers 1-3 (v2)", "scoring": "submitted answer() function checked, 1 point if correct", "horizon": "", "class": "TRAINABLE", "source_url": "https://epoch.ai/benchmarks/frontiermath", "note": "1M token budget.", "family": "Automatic tests or checks", "realwork": "No", "judge": "", "check": "no"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "Furniture Assembly Benchmark", "scoring": "answer key + lenient LLM grader", "horizon": "", "class": "TRAINABLE", "source_url": "https://epoch.ai/benchmarks/furniture-assembly", "note": "LLM grades the description against an answer key. Up to 80 agent steps.", "family": "LLM matches a reference answer", "realwork": "No", "judge": "none", "check": "no"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "GPQA Diamond", "scoring": "multiple choice, \"ANSWER: LETTER\"", "horizon": "", "class": "TRAINABLE", "source_url": "https://epoch.ai/benchmarks/gpqa-diamond", "note": "Single question.", "realwork": "No", "family": "Fixed answer key", "judge": "", "check": "no"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "MATH Level 5", "scoring": "LLM-graded equivalence vs reference (model_graded_equiv)", "horizon": "", "class": "TRAINABLE", "source_url": "https://epoch.ai/benchmarks/math-level-5", "note": "LLM used only to match a fixed answer. Single problem.", "family": "LLM matches a reference answer", "realwork": "No", "judge": "none", "check": "no"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "MirrorCode", "scoring": "end-to-end tests, exact output match", "horizon": "", "class": "TRAINABLE", "source_url": "https://epoch.ai/benchmarks/mirrorcode", "note": "Automatic tests; up to 7 days allowed per attempt, not observed elapsed runtime. Potentially costly reward; duration criterion unresolved.", "family": "Automatic tests or checks", "realwork": "No", "judge": "", "check": "no"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "Mystery Game Puzzles", "scoring": "exact move vs answer key", "horizon": "", "class": "TRAINABLE", "source_url": "https://epoch.ai/benchmarks/mystery-game-puzzles", "note": "Single move.", "realwork": "No", "family": "Fixed answer key", "judge": "", "check": "no"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "OTIS Mock AIME 2024-2025", "scoring": "model extracts answer, exact match vs answer key", "horizon": "", "class": "TRAINABLE", "source_url": "https://epoch.ai/benchmarks/otis-mock-aime-2024-2025", "note": "Single problem (integer 0-999).", "realwork": "No", "family": "Fixed answer key", "judge": "", "check": "no"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "SimpleQA Verified", "scoring": "grader model checks answer contains the correct information", "horizon": "", "class": "TRAINABLE", "source_url": "https://epoch.ai/benchmarks/simpleqa-verified", "note": "LLM used only to match a fixed answer. Single question.", "family": "LLM matches a reference answer", "realwork": "No", "judge": "none", "check": "no"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "SpireClimb", "scoring": "game win rate (programmatic)", "horizon": "", "class": "TRAINABLE", "source_url": "https://epoch.ai/benchmarks/spireclimb", "note": "Full game runs; elapsed agent time not established.", "realwork": "No", "family": "Automatic tests or checks", "judge": "", "check": "no"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "Aider Polyglot", "scoring": "language-specific unit tests", "horizon": "", "class": "TRAINABLE", "source_url": "https://epoch.ai/benchmarks/aider-polyglot", "note": "2 attempts per exercise.", "realwork": "No", "family": "Automatic tests or checks", "judge": "", "check": "no"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "APEX-Agents", "scoring": "rubric LLM judge", "horizon": "", "class": "MIXED", "source_url": "https://epoch.ai/benchmarks/apex-agents", "note": "Approximately 1.8 human-hours; not agent runtime.", "realwork": "No", "family": "LLM rubric or comparative judging", "judge": "none", "check": "no"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "ARC-AGI-1", "scoring": "pass/fail accuracy", "horizon": "", "class": "TRAINABLE", "source_url": "https://epoch.ai/benchmarks/arc-agi", "note": "Single puzzle.", "family": "Automatic tests or checks", "realwork": "No", "judge": "", "check": "no"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "ARC-AGI-2", "scoring": "pass@2 per test case", "horizon": "", "class": "TRAINABLE", "source_url": "https://epoch.ai/benchmarks/arc-agi-2", "note": "Single puzzle.", "family": "Automatic tests or checks", "realwork": "No", "judge": "", "check": "no"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "BALROG", "scoring": "game progression metric from game state", "horizon": "", "class": "TRAINABLE", "source_url": "https://epoch.ai/benchmarks/balrog", "note": "Dozens to thousands of steps per episode.", "realwork": "No", "family": "Automatic tests or checks", "judge": "", "check": "no"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "CadEval", "scoring": "geometric checks (Chamfer/Hausdorff, volume)", "horizon": "", "class": "TRAINABLE", "source_url": "https://epoch.ai/benchmarks/cad-eval", "note": "", "realwork": "No", "family": "Automatic tests or checks", "judge": "", "check": "no"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "CL-bench", "scoring": "GPT-5.1 (low reasoning effort) rubric judge; all verification rubrics must pass", "horizon": "", "class": "MIXED", "source_url": "https://github.com/Tencent-Hunyuan/CL-bench", "note": "Default judge documented in official repository.", "realwork": "No", "family": "LLM rubric or comparative judging", "judge": "none", "check": "no"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "CL-bench Life", "scoring": "GPT-5.1 (high reasoning effort) rubric judge; all rubrics must pass", "horizon": "", "class": "MIXED", "source_url": "https://github.com/Tencent-Hunyuan/CL-bench", "note": "Single or multi-turn task.", "realwork": "No", "family": "LLM rubric or comparative judging", "judge": "none", "check": "no"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "CritPt v2", "scoring": "official grading server", "horizon": "", "class": "TRAINABLE", "source_url": "https://epoch.ai/benchmarks/critpt-v2", "note": "Listed as v2 in the ECI documentation, administered by the benchmark creator.", "family": "Automatic tests or checks", "realwork": "No", "judge": "", "check": "no"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "DeepResearchBench", "scoring": "precision/recall/F1/binary vs curated answers; grader not stated", "horizon": "", "class": "UNCLEAR", "source_url": "https://epoch.ai/benchmarks/deepresearchbench", "note": "Grader not verified; up to 50 actions.", "realwork": "No", "family": "Not stated", "judge": "", "check": "no"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "DTBench", "scoring": "multiple choice", "horizon": "", "class": "TRAINABLE", "source_url": "https://epoch.ai/benchmarks/dtbench", "note": "Single question.", "realwork": "No", "family": "Fixed answer key", "judge": "", "check": "no"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "ExploitBench v0.1", "scoring": "16 deterministically graded flags", "horizon": "", "class": "TRAINABLE", "source_url": "https://epoch.ai/benchmarks/exploitbench", "note": "Fixed turn budget.", "family": "Automatic tests or checks", "realwork": "No", "judge": "", "check": "no"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "Fiction.liveBench", "scoring": "not stated on any page reached", "horizon": "", "class": "UNCLEAR", "source_url": "https://epoch.ai/benchmarks/fictionlivebench", "note": "grading method not found; Long-context question.", "realwork": "No", "family": "Not stated", "judge": "", "check": "no"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "FrontierCode 1.1", "scoring": "held-out tests + maintainer-authored weighted rubric", "horizon": "", "class": "MIXED", "source_url": "https://epoch.ai/benchmarks/frontiercode", "note": "Rubric grader not stated.", "family": "Hybrid / grader unspecified", "realwork": "No", "judge": "none", "check": "no"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "FrontierSWE (v2)", "scoring": "verifier components: correctness, speedup, task reward", "horizon": "Model-specific mean: 8.6 h (GPT-5.6 Sol), 17.0 h (GLM-5.3)", "class": "TRAINABLE", "source_url": "https://www.frontierswe.com/blog/v2", "note": "20-hour budget per task. Reported means are per trial; other models differ.", "realwork": "No", "family": "Automatic tests or checks", "judge": "", "check": "no"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "GDPval", "scoring": "blind ranking by human experts vs human deliverable", "horizon": "", "class": "NON-TRAINABLE", "source_url": "https://epoch.ai/benchmarks/gdpval", "note": "", "realwork": "Graded by people against a human expert's deliverable.", "family": "People grade it", "judge": "", "check": "people"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "GeoBench", "scoring": "haversine distance + country accuracy", "horizon": "", "class": "TRAINABLE", "source_url": "https://epoch.ai/benchmarks/geobench", "note": "Single image.", "realwork": "No", "family": "Automatic tests or checks", "judge": "", "check": "no"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "GSO", "scoring": "OPT@K: reach 95% of human speedup, code must stay equivalent", "horizon": "", "class": "TRAINABLE", "source_url": "https://epoch.ai/benchmarks/gso", "note": "K attempts, fixed compute.", "realwork": "No", "family": "Automatic tests or checks", "judge": "", "check": "no"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "LMCA", "scoring": "correlation with fixed expert ratings", "horizon": "", "class": "TRAINABLE", "source_url": "https://epoch.ai/benchmarks/lmca", "note": "Reference is human expert ratings, but scoring is automatic. Single argument rating.", "family": "Automatic tests or checks", "realwork": "No", "judge": "", "check": "no"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "METR Time Horizons", "scoring": "tasks \"automatically scored with a continuous score or binary threshold\"", "horizon": "", "class": "TRAINABLE", "source_url": "https://arxiv.org/html/2503.14499", "note": "Human baseline durations range from 1 second to 30 hours in the cited study; these are not agent execution times.", "realwork": "Yes. Agents did worse on real pull requests than the benchmark predicted.", "family": "Automatic tests or checks", "judge": "", "check": "checked"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "OSWorld", "scoring": "custom execution-based evaluation script per task", "horizon": "", "class": "TRAINABLE", "source_url": "http://osworld-v1.xlang.ai/", "note": "Computer-use task.", "realwork": "No", "family": "Automatic tests or checks", "judge": "", "check": "no"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "OSWorld 2.0", "scoring": "~27 final-state checkpoints; LLM judging is under 50% of scoring", "horizon": "", "class": "MIXED", "source_url": "https://snorkel.ai/blog/osworld-2-0-why-computer-use-agents-fail-most-tasks/", "note": "300+ agent steps; approximately 1.5 human-hours. Neither establishes agent elapsed time.", "family": "Hybrid / grader unspecified", "realwork": "No", "judge": "none", "check": "no"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "PostTrainBench v1.1", "scoring": "Weighted average across 7 downstream benchmarks, including LLM-judged HealthBench and ArenaHard", "horizon": "", "class": "MIXED", "source_url": "https://epoch.ai/benchmarks/post-train-bench/review", "note": "Total agent time/compute budget: 10 hours on one H100, including training. Actual elapsed runtime not established. Includes LLM contamination checks.", "family": "Composite downstream scores", "realwork": "No", "judge": "partial", "check": "no"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "ProofBench", "scoring": "Lean 4 compiler check", "horizon": "", "class": "TRAINABLE", "source_url": "https://epoch.ai/benchmarks/proofbench", "note": "Up to 40 turns.", "realwork": "No", "family": "Automatic tests or checks", "judge": "", "check": "no"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "Remote Labor Index", "scoring": "human experts grade each deliverable", "horizon": "", "class": "NON-TRAINABLE", "source_url": "https://labs.scale.com/leaderboard/rli", "note": "Median 11.5 human-hours per project; not agent runtime.", "realwork": "Graded by people: would a client accept the deliverable?", "family": "People grade it", "judge": "", "check": "people"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "SimpleBench", "scoring": "multiple choice (6 options), average accuracy over 5 runs", "horizon": "", "class": "TRAINABLE", "source_url": "https://epoch.ai/benchmarks/simplebench", "note": "Single question.", "realwork": "No", "family": "Fixed answer key", "judge": "", "check": "no"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "Surface Evolver Bench", "scoring": "deterministic checks + hidden simulation", "horizon": "", "class": "TRAINABLE", "source_url": "https://epoch.ai/benchmarks/surface-evolver-bench", "note": "Agentic loop, not stated.", "realwork": "No", "family": "Automatic tests or checks", "judge": "", "check": "no"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "Terminal-Bench 2.0", "scoring": "per-task test script", "horizon": "", "class": "TRAINABLE", "source_url": "https://github.com/laude-institute/terminal-bench", "note": "Multi-step terminal task.", "realwork": "No", "family": "Automatic tests or checks", "judge": "", "check": "no"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "The Agent Company", "scoring": "checkpoint evaluators, mostly deterministic; 29% of tasks use LLM evaluation", "horizon": "", "class": "MIXED", "source_url": "https://arxiv.org/html/2412.14161", "note": "Long-horizon tasks; actual elapsed runtime not established.", "family": "Hybrid / grader unspecified", "realwork": "No", "judge": "none", "check": "no"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "VPCT", "scoring": "answer(X) bucket number", "horizon": "", "class": "TRAINABLE", "source_url": "https://epoch.ai/benchmarks/vpct", "note": "Single puzzle.", "realwork": "No", "family": "Fixed answer key", "judge": "", "check": "no"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "WeirdML (v2)", "scoring": "best accuracy over 5 iterations", "horizon": "", "class": "TRAINABLE", "source_url": "https://epoch.ai/benchmarks/weirdml", "note": "Five iterations; 600 seconds per run is a protocol budget, not observed elapsed runtime.", "realwork": "No", "family": "Automatic tests or checks", "judge": "", "check": "no"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "WeirdML (v3)", "scoring": "best accuracy over 5 iterations (v3 is a new task set)", "horizon": "", "class": "TRAINABLE", "source_url": "https://epoch.ai/benchmarks/weirdml", "note": "Five iterations; 600 seconds per run is a protocol budget, not observed elapsed runtime.", "realwork": "No", "family": "Automatic tests or checks", "judge": "", "check": "no"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "Adversarial NLI", "scoring": "3-way NLI label", "horizon": "", "class": "TRAINABLE", "source_url": "https://huggingface.co/datasets/facebook/anli", "note": "Scores reported by model developers. Single example.", "realwork": "No", "family": "Fixed answer key", "judge": "", "check": "no"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "ARC AI2", "scoring": "multiple choice", "horizon": "", "class": "TRAINABLE", "source_url": "https://huggingface.co/datasets/allenai/ai2_arc", "note": "Scores reported by model developers. Single question.", "realwork": "No", "family": "Fixed answer key", "judge": "", "check": "no"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "BBH", "scoring": "fixed target string per input", "horizon": "", "class": "TRAINABLE", "source_url": "https://huggingface.co/datasets/lukaemon/bbh", "note": "Scores reported by model developers. Single question.", "realwork": "No", "family": "Fixed answer key", "judge": "", "check": "no"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "Cybench", "scoring": "score 1 if correct answer/flag submitted", "horizon": "", "class": "TRAINABLE", "source_url": "https://arxiv.org/html/2408.08926", "note": "Scores reported by model developers. 15 iterations (unguided).", "family": "Automatic tests or checks", "realwork": "No", "judge": "", "check": "no"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "GSM8K", "scoring": "exact match on final number", "horizon": "", "class": "TRAINABLE", "source_url": "https://huggingface.co/datasets/openai/gsm8k", "note": "Scores reported by model developers. Single problem.", "realwork": "No", "family": "Fixed answer key", "judge": "", "check": "no"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "HellaSwag", "scoring": "4-way multiple choice", "horizon": "", "class": "TRAINABLE", "source_url": "https://huggingface.co/datasets/Rowan/hellaswag", "note": "Scores reported by model developers. Single question.", "realwork": "No", "family": "Fixed answer key", "judge": "", "check": "no"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "LAMBADA", "scoring": "predict final word", "horizon": "", "class": "TRAINABLE", "source_url": "https://huggingface.co/datasets/EleutherAI/lambada_openai", "note": "Scores reported by model developers. Single passage.", "realwork": "No", "family": "Fixed answer key", "judge": "", "check": "no"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "MMLU", "scoring": "4-way multiple choice", "horizon": "", "class": "TRAINABLE", "source_url": "https://huggingface.co/datasets/cais/mmlu", "note": "Scores reported by model developers. Single question.", "realwork": "No", "family": "Fixed answer key", "judge": "", "check": "no"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "OpenBookQA", "scoring": "4-way multiple choice with answer key", "horizon": "", "class": "TRAINABLE", "source_url": "https://huggingface.co/datasets/allenai/openbookqa", "note": "Scores reported by model developers. Single question.", "realwork": "No", "family": "Fixed answer key", "judge": "", "check": "no"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "PIQA", "scoring": "2-way choice", "horizon": "", "class": "TRAINABLE", "source_url": "https://huggingface.co/datasets/ybisk/piqa", "note": "Scores reported by model developers. Single question.", "realwork": "No", "family": "Fixed answer key", "judge": "", "check": "no"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "SuperGLUE", "scoring": "classification labels per subset", "horizon": "", "class": "TRAINABLE", "source_url": "https://huggingface.co/datasets/aps/super_glue", "note": "Scores reported by model developers. Single example.", "realwork": "No", "family": "Fixed answer key", "judge": "", "check": "no"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "TriviaQA", "scoring": "exact match / F1 vs normalized answer aliases", "horizon": "", "class": "TRAINABLE", "source_url": "https://github.com/mandarjoshi90/triviaqa", "note": "Scores reported by model developers. Single question.", "realwork": "No", "family": "Fixed answer key", "judge": "", "check": "no"}, {"leaderboard": "Epoch Capabilities Index (ECI)", "benchmark": "WinoGrande", "scoring": "2-way fill-in-the-blank", "horizon": "", "class": "TRAINABLE", "source_url": "https://huggingface.co/datasets/allenai/winogrande", "note": "Scores reported by model developers. Single question.", "realwork": "No", "family": "Fixed answer key", "judge": "", "check": "no"}];
 const CL = ['TRAINABLE', 'MIXED', 'NON-TRAINABLE', 'UNCLEAR'];
 const NAME = { TRAINABLE: 'Trainable', MIXED: 'Mixed', 'NON-TRAINABLE': 'Human-dependent', UNCLEAR: 'Unclear' };
-const DOT = { TRAINABLE: '#6658E8', MIXED: '#B2A8EF', 'NON-TRAINABLE': '#9A9CB0', UNCLEAR: '#DCDDE7' };
+const COL = { TRAINABLE: '#6658E8', MIXED: '#C4BEF5', 'NON-TRAINABLE': '#454754', UNCLEAR: '#FFFFFF' };
+const INK = { TRAINABLE: '#fff', MIXED: '#090C27', 'NON-TRAINABLE': '#fff', UNCLEAR: '#090C27' };
+const CK = ['checked', 'people', 'no'];
+const CKNAME = { checked: 'Compared with actual work', people: 'Graded by people', no: 'Never checked' };
+const CKCOL = { checked: '#6658E8', people: '#C4BEF5', no: '#E4E4EC' };
+const FAMS = ['Automatic tests or checks', 'Fixed answer key', 'LLM matches a reference answer', 'LLM rubric or comparative judging', 'Hybrid / grader unspecified', 'Composite downstream scores', 'People grade it', 'Not stated'];
 const short = (lb) => /^Artificial/.test(lb) ? 'Artificial Analysis' : /^Epoch/.test(lb) ? 'Epoch' : /^LMArena/.test(lb) ? 'LMArena' : lb;
-ROWS.forEach((r) => { r.board = short(r.leaderboard); });
-const fBoard = document.getElementById('f-board'), fClass = document.getElementById('f-class'), fQ = document.getElementById('f-q');
-[...new Set(ROWS.map((r) => r.board))].forEach((b) => fBoard.add(new Option(b, b)));
+const BOARDS = ['Artificial Analysis', 'Epoch', 'LMArena'];
+ROWS.forEach((r, i) => { r.board = short(r.leaderboard); r.i = i; });
+const ring = (c) => c === '#FFFFFF' ? 'inset 0 0 0 1.5px #B9BACB' : 'none';
+const $ = (id) => document.getElementById(id);
+const mk = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+
+/* tooltip */
+const tip = $('tip');
+function showTip(ev, title, lines) {
+  tip.replaceChildren(mk('b', '', title), ...lines.map((l) => mk('div', 'm', l)));
+  tip.style.opacity = 1;
+  const x = Math.min(ev.clientX + 14, window.innerWidth - tip.offsetWidth - 10);
+  const y = ev.clientY + 16 + tip.offsetHeight > window.innerHeight ? ev.clientY - tip.offsetHeight - 12 : ev.clientY + 16;
+  tip.style.left = Math.max(8, x) + 'px'; tip.style.top = y + 'px';
+}
+const hideTip = () => { tip.style.opacity = 0; };
+function hover(el, fn) {
+  el.addEventListener('mousemove', (e) => { const [t, l] = fn(); showTip(e, t, l); });
+  el.addEventListener('mouseleave', hideTip);
+}
+const names = (rs, n = 8) => rs.length <= n ? rs.map((r) => r.benchmark).join(', ') : rs.slice(0, n).map((r) => r.benchmark).join(', ') + `, and ${rs.length - n} more`;
+
+/* figure 1: dots */
+let view = 'class';
+const dots = [];
+function legend(el, items) {
+  el.replaceChildren(...items.map(([label, col, n]) => {
+    const s = mk('span'); const w = mk('span', 'sw' + (col === '#FFFFFF' ? ' unclear' : '')); w.style.background = col;
+    s.append(w, label + ' ', mk('b', '', n)); return s;
+  }));
+}
+function drawLegend() {
+  if (view === 'class') legend($('dot-legend'), CL.map((c) => [NAME[c], COL[c], ROWS.filter((r) => r.class === c).length]));
+  else legend($('dot-legend'), CK.map((c) => [CKNAME[c], CKCOL[c], ROWS.filter((r) => r.check === c).length]));
+}
+BOARDS.forEach((b) => {
+  const rs = ROWS.filter((r) => r.board === b).sort((x, y) => CL.indexOf(x.class) - CL.indexOf(y.class));
+  const g = mk('div', 'dotgroup'); g.append(mk('div', 'lab', `${b === 'Epoch' ? 'Epoch Capabilities Index' : b === 'Artificial Analysis' ? 'Artificial Analysis Intelligence Index' : b} · ${rs.length}`));
+  const d = mk('div', 'dots');
+  rs.forEach((r) => {
+    const el = mk('button', 'dot'); el.type = 'button'; el.setAttribute('aria-label', `${r.benchmark}, ${NAME[r.class]}, ${CKNAME[r.check]}`);
+    hover(el, () => [r.benchmark, [`${NAME[r.class]} · ${r.scoring}`, `Checked against actual work: ${r.realwork}`]]);
+    el.addEventListener('click', (e) => { showTip(e, r.benchmark, [`${NAME[r.class]} · ${r.scoring}`, `Checked against actual work: ${r.realwork}`]); setFilter({ q: r.benchmark }); });
+    d.append(el); dots.push([el, r]);
+  });
+  g.append(d); $('dot-groups').append(g);
+});
+function paintDots() {
+  dots.forEach(([el, r], k) => {
+    const c = view === 'class' ? COL[r.class] : CKCOL[r.check];
+    setTimeout(() => { el.style.background = c; el.style.boxShadow = ring(c); }, view === 'class' ? 0 : k * 6);
+  });
+  drawLegend();
+  document.querySelectorAll('.seg button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.view === view));
+}
+document.querySelectorAll('.seg button').forEach((b) => b.addEventListener('click', () => { view = b.dataset.view; paintDots(); }));
+paintDots();
+
+/* figure 2: scoring families */
+const famClass = (f) => ROWS.find((r) => r.family === f).class;
+const fmax = Math.max(...FAMS.map((f) => ROWS.filter((r) => r.family === f).length));
+FAMS.forEach((f) => {
+  const rs = ROWS.filter((r) => r.family === f);
+  const c = famClass(f);
+  const bar = mk('div', 'bar'); bar.setAttribute('role', 'button'); bar.tabIndex = 0;
+  const fill = mk('div', 'fill'); fill.style.width = `calc(${rs.length / fmax} * (100% - 40px))`; fill.style.minWidth = '6px'; fill.style.background = COL[c]; fill.style.boxShadow = ring(COL[c]);
+  bar.append(fill, mk('span', 'n', rs.length));
+  hover(bar, () => [`${f} · ${rs.length}`, [NAME[c], names(rs)]]);
+  bar.addEventListener('click', () => setFilter({ fam: f }));
+  $('fam').append(mk('div', 'rl', f), bar);
+});
+
+/* stacked bars helper */
+function stacked(host, label, sub, parts, onClick, note) {
+  const rl = mk('div', 'rl', label); if (sub) rl.append(mk('small', '', sub));
+  const tr = mk('div', 'track');
+  const total = parts.reduce((a, p) => a + p.rows.length, 0);
+  parts.filter((p) => p.rows.length).forEach((p) => {
+    const el = mk('div', 'part', p.rows.length);
+    el.style.flex = `${p.rows.length} 1 0`; el.style.background = p.col; el.style.color = p.ink; el.style.boxShadow = ring(p.col);
+    if (p.rows.length / total < 0.04) el.textContent = '';
+    hover(el, () => [`${p.name} · ${p.rows.length} of ${total}`, [names(p.rows)]]);
+    if (onClick) el.addEventListener('click', () => onClick(p));
+    tr.append(el);
+  });
+  host.append(rl, tr);
+  if (note) host.append(mk('div'), mk('div', 'bnote', note));
+}
+
+/* figure 3: by index */
+legend($('idx-legend'), CL.map((c) => [NAME[c], COL[c], '']));
+BOARDS.forEach((b) => {
+  const rs = ROWS.filter((r) => r.board === b);
+  const tr = rs.filter((r) => r.class === 'TRAINABLE').length;
+  stacked($('idx'), b, `${tr} of ${rs.length} trainable`, CL.map((c) => ({ name: NAME[c], col: COL[c], ink: INK[c], cls: c, rows: rs.filter((r) => r.class === c) })),
+    (p) => setFilter({ board: b, cls: p.cls }));
+});
+
+/* figure 4: what was checked */
+stacked($('chk'), 'All 69', '', CK.map((c) => ({ name: CKNAME[c], col: CKCOL[c], ink: c === 'checked' ? '#fff' : '#090C27', ck: c, rows: ROWS.filter((r) => r.check === c) })),
+  (p) => setFilter({ check: p.ck }), '1 compared with actual work (METR) · 2 graded by people · 66 never checked');
+const J = ROWS.filter((r) => r.judge);
+
+stacked($('chk'), '15 LLM-judged', '', [
+  { name: 'Report judge–human agreement', col: '#6658E8', ink: '#fff', rows: [] },
+  { name: 'Partial (no rate given)', col: '#C4BEF5', ink: '#090C27', rows: J.filter((r) => r.judge === 'partial') },
+  { name: 'No agreement reported', col: '#E4E4EC', ink: '#090C27', rows: J.filter((r) => r.judge === 'none') },
+], null, '0 report a judge–human agreement rate · 1 partial (PostTrainBench) · 14 none');
+
+/* table */
+const fBoard = $('f-board'), fClass = $('f-class'), fFam = $('f-fam'), fCheck = $('f-check'), fQ = $('f-q');
+BOARDS.forEach((b) => fBoard.add(new Option(b, b)));
 CL.forEach((c) => fClass.add(new Option(NAME[c], c)));
+FAMS.forEach((f) => fFam.add(new Option(f, f)));
+CK.forEach((c) => fCheck.add(new Option(CKNAME[c], c)));
+function setFilter({ board = '', cls = '', fam = '', check = '', q = '' }) {
+  fBoard.value = board; fClass.value = cls; fFam.value = fam; fCheck.value = check; fQ.value = q;
+  render(); document.querySelector('.wide h2').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
 let sortK = '', sortDir = 1;
-const tbody = document.getElementById('rows');
+const tbody = $('rows');
 function render() {
   const q = fQ.value.trim().toLowerCase();
   let rs = ROWS.filter((r) => (!fBoard.value || r.board === fBoard.value) && (!fClass.value || r.class === fClass.value) &&
-    (!q || [r.benchmark, r.scoring, r.realwork, r.note, r.board].join(' ').toLowerCase().includes(q)));
+    (!fFam.value || r.family === fFam.value) && (!fCheck.value || r.check === fCheck.value) &&
+    (!q || [r.benchmark, r.scoring, r.realwork, r.note, r.board, r.family].join(' ').toLowerCase().includes(q)));
   if (sortK) rs = [...rs].sort((a, b) => String(a[sortK]).localeCompare(String(b[sortK])) * sortDir);
-  document.getElementById('count').textContent = `${rs.length} of ${ROWS.length}`;
+  const cnt = $('count'); cnt.replaceChildren(`${rs.length} of ${ROWS.length}`);
+  if (rs.length < ROWS.length) { const c = mk('button', '', 'Show all'); c.type = 'button'; c.onclick = () => { setFilter({}); }; cnt.append(c); }
   tbody.replaceChildren();
   rs.forEach((r) => {
-    const tr = tbody.insertRow();
+    const tr = tbody.insertRow(); if (rs.length === 1) tr.className = 'hl';
     const b = tr.insertCell(); b.className = 'b';
-    if (/^https?:\/\//.test(r.source_url)) { const a = document.createElement('a'); a.href = r.source_url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = r.benchmark; b.appendChild(a); } else b.textContent = r.benchmark;
-    const bd = tr.insertCell(); bd.textContent = r.board; bd.style.whiteSpace = 'nowrap';
-    const c = tr.insertCell(); c.style.whiteSpace = 'nowrap'; const d = document.createElement('span'); d.className = 'dot'; d.style.background = DOT[r.class]; c.append(d, NAME[r.class]);
+    if (/^https?:\/\//.test(r.source_url)) { const a = mk('a', '', r.benchmark); a.href = r.source_url; a.target = '_blank'; a.rel = 'noopener noreferrer'; b.append(a); } else b.textContent = r.benchmark;
+    const bd = tr.insertCell(); bd.className = 'nw'; bd.textContent = r.board;
+    const c = tr.insertCell(); c.className = 'nw'; const d = mk('span', 'sw' + (r.class === 'UNCLEAR' ? ' unclear' : '')); d.style.background = COL[r.class]; c.append(d, NAME[r.class]);
     tr.insertCell().textContent = r.scoring;
-    const w = tr.insertCell(); w.textContent = r.realwork; if (r.realwork !== 'No') w.className = 'yes';
+    const w = tr.insertCell(); w.textContent = r.realwork; if (r.check !== 'no') w.className = 'yes';
     const n = tr.insertCell(); n.className = 'n'; n.textContent = r.note;
   });
 }
-[fBoard, fClass].forEach((s) => s.addEventListener('change', render));
+[fBoard, fClass, fFam, fCheck].forEach((s) => s.addEventListener('change', render));
 fQ.addEventListener('input', render);
 document.querySelectorAll('th').forEach((th) => th.addEventListener('click', () => { const k = th.dataset.k; sortDir = sortK === k ? -sortDir : 1; sortK = k; render(); }));
+window.addEventListener('scroll', hideTip, { passive: true });
 render();
 </script>
 </body>
