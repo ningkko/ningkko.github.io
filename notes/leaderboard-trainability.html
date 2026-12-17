@@ -19,7 +19,7 @@
   .meta { color:var(--faint); font-size:14px; margin:0 0 32px; }
   h2 { font-size:19px; font-weight:700; letter-spacing:-0.01em; margin:64px 0 12px; }
   p { margin:0 0 14px; }
-  .nums { display:grid; grid-template-columns:repeat(3, 1fr); gap:28px 32px; margin:40px 0 8px; }
+  .nums { display:grid; grid-template-columns:repeat(3, 1fr); gap:28px 32px; margin:8px 0 44px; }
   .num b { display:block; font-size:34px; font-weight:700; letter-spacing:-0.02em; line-height:1.1; font-variant-numeric:tabular-nums; }
   .num span { color:var(--muted); font-size:14px; line-height:1.4; display:block; margin-top:4px; }
   .num.acc b { color:var(--acc); }
@@ -107,12 +107,6 @@
   <a class="back" href="../#Notes">&larr; Yining Hua</a>
   <h1>What the big AI leaderboards measure</h1>
   <p class="meta">Artificial Analysis Intelligence Index v5.0.2, Epoch Capabilities Index and LMArena, as of Dec 15, 2026</p>
-
-  <p>We looked at all 69 benchmarks behind three widely used model indexes: 9 in the Artificial Analysis Intelligence Index, 59 in the Epoch Capabilities Index, and LMArena counted as 1. For each one we read its own page, paper or repo, noted how it is scored, and sorted it with fixed rules.</p>
-  <p>54 (78%) are scored by a fixed answer, a reference match, automated tests or a state check, so the score can be used directly as a training reward. Of these, 19 check a fixed answer, 30 use automated tests or checks, and 5 use an LLM to match a reference answer. By index, 6 of the 9 in AA are like this (65% of its weight), and 48 of the 59 in Epoch.</p>
-  <p>Another 10 are mixed, scored by an LLM against a rubric or by a mix of methods. Only 3 need people to grade each run: LMArena, GDPval and Remote Labor Index. For 2 we could not find how they are scored.</p>
-  <p>We also checked whether each benchmark's own paper or page compares its scores with how models do on actual work. Only 1 of 69 does: METR tested agents on its own internal pull requests and found they did worse than the benchmark predicted, and worse still on messier tasks. GDPval and Remote Labor Index have people grade the deliverables directly. The other 66 have no such check, and none of the 15 that use an LLM judge report how often the judge agrees with people.</p>
-
   <div class="nums">
     <div class="num"><b>69</b><span>benchmarks behind 3 indexes</span></div>
     <div class="num acc"><b>78%</b><span>trainable (54 of 69)</span></div>
@@ -121,6 +115,13 @@
     <div class="num acc"><b>1</b><span>compared its scores with actual work</span></div>
     <div class="num"><b>0 of 15</b><span>LLM judges report agreement with people</span></div>
   </div>
+
+
+  <p>We looked at all 69 benchmarks behind three widely used model indexes: 9 in the Artificial Analysis Intelligence Index, 59 in the Epoch Capabilities Index, and LMArena counted as 1. For each one we read its own page, paper or repo, noted how it is scored, and sorted it with fixed rules.</p>
+  <p>54 (78%) are scored by a fixed answer, a reference match, automated tests or a state check, so the score can be used directly as a training reward. Of these, 19 check a fixed answer, 30 use automated tests or checks, and 5 use an LLM to match a reference answer. By index, 6 of the 9 in AA are like this (65% of its weight), and 48 of the 59 in Epoch.</p>
+  <p>Another 10 are mixed, scored by an LLM against a rubric or by a mix of methods. Only 3 need people to grade each run: LMArena, GDPval and Remote Labor Index. For 2 we could not find how they are scored.</p>
+  <p>We also checked whether each benchmark's own paper or page compares its scores with how models do on actual work. Only 1 of 69 does: METR tested agents on its own internal pull requests and found they did worse than the benchmark predicted, and worse still on messier tasks. GDPval and Remote Labor Index have people grade the deliverables directly. The other 66 have no such check, and none of the 15 that use an LLM judge report how often the judge agrees with people.</p>
+
 
   <video src="leaderboard-two-findings.mp4" controls muted playsinline loop preload="metadata" poster="leaderboard-two-findings.jpg"></video>
   <details class="cap">
