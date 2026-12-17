@@ -28,9 +28,15 @@
   .cap ol { margin:6px 0 0; padding-left:20px; }
   .cap li { margin:4px 0; }
 
-  .wide { max-width:1240px; }
+  .wide { max-width:1440px; }
   .wide .hint { margin:-4px 0 20px; }
-  .ex { display:grid; grid-template-columns:330px minmax(0, 1fr); gap:40px; align-items:start; }
+  .ex { --pw:460px; display:grid; grid-template-columns:var(--pw) 24px minmax(0, 1fr); gap:0 12px; align-items:stretch; }
+  .ex > .panel, .ex > .tbl { align-self:start; }
+  .split { cursor:col-resize; position:relative; touch-action:none; }
+  .split::before { content:""; position:absolute; top:0; bottom:0; left:50%; width:1px; background:var(--line); }
+  .split::after { content:""; position:sticky; top:45vh; display:block; margin:0 auto; width:6px; height:40px; border-radius:3px; background:#D6D5E2; }
+  .split:hover::before, .split.drag::before { background:var(--acc); }
+  .split:hover::after, .split.drag::after { background:var(--acc); }
   .panel { position:sticky; top:20px; max-height:calc(100vh - 40px); overflow:auto; padding-right:4px; }
   .panel .legend { font-size:12px; gap:4px 12px; }
   .pt { font-weight:600; font-size:13px; margin:22px 0 10px; }
@@ -103,7 +109,7 @@
   details.cap[open] > summary::after { content:" −"; }
   details p { margin-top:14px; }
   footer { color:var(--faint); font-size:13px; margin:56px 0 80px; padding-top:20px; border-top:1px solid var(--line); }
-  @media (max-width:900px) { .ex { grid-template-columns:minmax(0, 1fr); gap:8px; } .panel { position:static; max-height:none; } }
+  @media (max-width:900px) { .ex { grid-template-columns:minmax(0, 1fr); gap:8px; } .split { display:none; } .panel { position:static; max-height:none; } }
   @media (max-width:600px) {
     h1 { font-size:28px; } .wrap { padding-top:32px; } .num b { font-size:28px; }
     .nums { grid-template-columns:1fr 1fr; }
@@ -162,7 +168,7 @@
 
 <div class="wide" id="explore">
   <h2>All 69 benchmarks</h2>
-  <p class="hint">Click a bar to see those benchmarks in the table. Click it again to clear.</p>
+  <p class="hint">Click a bar to see those benchmarks in the table. Click it again to clear. Drag the line in the middle to resize.</p>
   <div class="ex">
     <aside class="panel" id="panel">
       <div class="legend" id="cls-legend"></div>
@@ -173,6 +179,7 @@
       <div class="pt">Checked against actual work</div>
       <div class="bars" id="chk"></div>
     </aside>
+    <div class="split" id="split" role="separator" aria-orientation="vertical" aria-label="Drag to resize" tabindex="0"></div>
     <div class="tbl">
       <div class="filters"><input id="f-q" type="search" placeholder="Search" aria-label="Search"></div>
       <p class="count" id="count"></p>
@@ -325,6 +332,20 @@ function render() {
   });
 }
 fQ.addEventListener('input', render);
+
+/* resizable panel */
+const ex = document.querySelector('.ex'), split = $('split');
+const setW = (w) => { w = Math.max(280, Math.min(w, ex.clientWidth - 360)); ex.style.setProperty('--pw', w + 'px'); return w; };
+try { const w = +localStorage.getItem('lb-panel-w'); if (w) setW(w); } catch (e) {}
+split.addEventListener('pointerdown', (e) => {
+  split.setPointerCapture(e.pointerId); split.classList.add('drag');
+  const left = ex.getBoundingClientRect().left;
+  const move = (ev) => setW(ev.clientX - left - 6);
+  const up = (ev) => { split.classList.remove('drag'); split.removeEventListener('pointermove', move); split.removeEventListener('pointerup', up);
+    try { localStorage.setItem('lb-panel-w', parseInt(getComputedStyle(ex).getPropertyValue('--pw'))); } catch (e) {} };
+  split.addEventListener('pointermove', move); split.addEventListener('pointerup', up);
+});
+split.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { setW(parseInt(getComputedStyle(ex).getPropertyValue('--pw')) + (e.key === 'ArrowRight' ? 20 : -20)); } });
 document.querySelectorAll('th').forEach((th) => th.addEventListener('click', () => { const k = th.dataset.k; sortDir = sortK === k ? -sortDir : 1; sortK = k; render(); }));
 window.addEventListener('scroll', hideTip, { passive: true });
 render();
