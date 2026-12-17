@@ -113,11 +113,11 @@
     <div class="num"><b>0 of 15</b><span>LLM judges report agreement with people</span></div>
   </div>
 
-  <p>Knowledge work benchmarks today are roughly a poorly designed SAT or GRE. Everyone is drilling past exams, and some people buy the questions before the test. Before a benchmark comes out, people go buy its questions, so the scores come out inflated. Then after admission, the performance is underwhelming.</p>
-  <p>And the main thing is that everyone is now writing their own SAT, and no one knows if these questions reflect real work.</p>
-  <p>I looked at the 69 benchmarks behind 3 major leaderboards (AA, Epoch, LMArena). First, can you drill these questions? 78% you can: they are scored by a fixed answer, a test or a state check, so the score can be used directly as a reward for training. 65% of the AA weight is on this kind of question.</p>
-  <p>Second, has anyone checked how the admitted ones do once they start working? Of the 69, only METR did. They tested agents on their own internal PRs, and the agents did worse than the benchmark predicted, and the messier the work, the worse. The other 66 never checked. And of the 15 that use an LLM as the grader, none reported whether the grader and people agree.</p>
-  <p class="stance">Of course, I don't know if all work can eventually be broken down into good exam questions. My gut says no, and knowledge work agents today don't feel like it either. I hope the major benchmarks at least do what METR did and check their scores against some real work. Those using an LLM judge can also report how often the judge agrees with people.</p>
+  <p>Knowledge work benchmarks right now are basically a badly designed SAT or GRE. Everyone is grinding through past papers, and some people just buy the questions before the exam. People go buy a benchmark's questions before it's even out, so the scores come out inflated. Then once admitted, the performance is meh.</p>
+  <p>And the bigger problem: everyone is writing their own SAT now, and nobody knows if any of these questions reflect real work.</p>
+  <p>I went through the 69 benchmarks behind 3 major leaderboards (AA, Epoch, LMArena). First, can you just drill these questions? 78% you can. They're scored by a fixed answer, a test or a state check, so the score is a ready-made training reward. 65% of AA's weight is on this kind of question.</p>
+  <p>Second, did anyone check how the admitted ones actually do on the job? Out of 69, only METR did. They tested agents on their own internal PRs, and the agents did worse than the benchmark predicted, and the messier the work, the worse it got. The other 66 never checked. And of the 15 that use an LLM as the grader, not one reported whether the grader agrees with people.</p>
+  <p class="stance">Of course, I don't know if all work can eventually be broken down into good exam questions. My gut says no, and using knowledge work agents right now, it doesn't really feel like it either. I'd hope the big benches at least do what METR did and check their scores against some real work. If you use an LLM judge, at least report how often it agrees with people.</p>
 
   <video src="leaderboard-two-findings.mp4" controls muted playsinline loop preload="metadata" poster="leaderboard-two-findings.jpg"></video>
     <details class="cap">
