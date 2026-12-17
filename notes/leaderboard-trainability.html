@@ -9,23 +9,29 @@
   :root { --ink:#090C27; --muted:#5B5D6B; --faint:#9A9CB0; --line:#ECEBF2; --acc:#6658E8;
           --c-train:#6658E8; --c-mixed:#C4BEF5; --c-non:#454754; --c-unclear:#fff; --c-never:#E4E4EC; }
   * { box-sizing:border-box; }
-  body { margin:0; background:#fff; color:var(--ink); font:16px/1.65 -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing:antialiased; }
+  body { margin:0; background:#fff; color:var(--ink); font:17px/1.7 -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing:antialiased; }
   .page { max-width:1160px; margin:0 auto; padding:56px 40px 0; }
-  .intro { display:grid; grid-template-columns:minmax(0, 1fr) 400px; gap:64px; align-items:start; }
-  .txt p:last-child { margin-bottom:0; }
-  .stance { border-left:2px solid var(--acc); padding-left:16px; }
-  .media { position:sticky; top:24px; }
-  .two { display:grid; grid-template-columns:1fr 1fr; gap:64px; }
-  .two h2 { margin-top:72px; }
-  details.lim, footer { max-width:720px; }  a { color:inherit; text-decoration-color:#C9C6F5; text-underline-offset:3px; }
+  .hero { display:grid; grid-template-columns:minmax(0, 1fr) 420px; gap:72px; align-items:center; min-height:calc(100vh - 56px); padding-bottom:40px; }
+  .lead p { max-width:560px; }
+  .stance { border-left:2px solid var(--acc); padding-left:16px; margin-top:24px; color:var(--ink); }
+  .method { max-width:720px; margin-top:96px; }
+  .method h2 { margin-top:0; }
+  details.lim { border-top:1px solid var(--line); padding:16px 0; margin:0; }
+  details.lim:last-of-type { border-bottom:1px solid var(--line); }
+  details.lim > summary { cursor:pointer; font-weight:600; font-size:16px; list-style:none; display:flex; justify-content:space-between; }
+  details.lim > summary::-webkit-details-marker { display:none; }
+  details.lim > summary::after { content:"+"; color:var(--faint); font-weight:400; }
+  details.lim[open] > summary::after { content:"−"; }
+  details.lim p { margin-top:12px; color:var(--muted); }
+  footer { max-width:720px; }  a { color:inherit; text-decoration-color:#C9C6F5; text-underline-offset:3px; }
   a:hover { color:var(--acc); }
   .back { font-size:14px; color:var(--muted); text-decoration:none; }
   h1 { font-size:40px; line-height:1.15; letter-spacing:-0.025em; font-weight:700; margin:28px 0 10px; }
   .meta { color:var(--faint); font-size:14px; margin:0 0 32px; }
   h2 { font-size:19px; font-weight:700; letter-spacing:-0.01em; margin:64px 0 12px; }
   p { margin:0 0 14px; }
-  .nums { display:grid; grid-template-columns:repeat(6, 1fr); gap:24px 28px; margin:8px 0 48px; padding:24px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
-  .num b { display:block; font-size:34px; font-weight:700; letter-spacing:-0.02em; line-height:1.1; font-variant-numeric:tabular-nums; }
+  .nums { display:grid; grid-template-columns:repeat(3, 1fr); gap:24px 32px; margin:36px 0 36px; max-width:560px; }
+  .num b { display:block; font-size:44px; font-weight:700; letter-spacing:-0.02em; line-height:1.1; font-variant-numeric:tabular-nums; }
   .num span { color:var(--muted); font-size:14px; line-height:1.4; display:block; margin-top:4px; }
   .num.acc b { color:var(--acc); }
   video { width:100%; display:block; margin:0 0 10px; border-radius:10px; border:1px solid var(--line); }
@@ -33,7 +39,8 @@
   .cap ol { margin:6px 0 0; padding-left:20px; }
   .cap li { margin:4px 0; }
 
-  #explore { margin-top:24px; }
+  #explore { margin-top:48px; }
+  #explore h2 { margin-top:0; }
   #explore .hint { margin:-4px 0 24px; }
   .ex { --pw:340px; display:grid; grid-template-columns:var(--pw) 24px minmax(0, 1fr); gap:0 12px; align-items:stretch; }
   .ex > .panel, .ex > .tbl { align-self:start; }
@@ -94,18 +101,19 @@
   .count { color:var(--faint); font-size:13px; margin:0 0 6px; }
   .count button { font:inherit; color:var(--acc); background:none; border:0; padding:0; margin-left:8px; cursor:pointer; }
   .tablewrap { overflow-x:auto; }
-  table { width:100%; min-width:620px; table-layout:fixed; border-collapse:collapse; font-size:14px; }
+  table { width:100%; min-width:620px; table-layout:fixed; border-collapse:collapse; font-size:14.5px; }
   th { text-align:left; font-weight:600; color:var(--muted); font-size:12px; padding:10px 14px 10px 0; border-bottom:1px solid var(--ink); cursor:pointer; white-space:nowrap; }
-  td { padding:11px 14px 11px 0; border-bottom:1px solid var(--line); vertical-align:top; }
+  td { padding:14px 14px 14px 0; border-bottom:1px solid var(--line); vertical-align:top; }
   td { overflow-wrap:anywhere; }
   td.b a, td.b .nm { font-weight:600; }
-  td.b .nt { color:var(--muted); font-size:12.5px; margin-top:3px; line-height:1.45; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; cursor:pointer; }
-  td.b .nt.open { display:block; }
+  td.b .nt { display:none; color:var(--muted); font-size:13px; margin-top:6px; line-height:1.5; }
+  tr.open td.b .nt { display:block; }
+  tr.has-note { cursor:pointer; }
+  tr.has-note td.b a::after, tr.has-note td.b .nm::after { content:""; }
+  tr.has-note:hover td { background:#FAFAFD; }
   td.nw { white-space:nowrap; }
   .yes { color:var(--acc); font-weight:600; }
   tr.hl td { background:#F6F5FE; }
-  details.lim { margin-top:64px; }
-  details.lim > summary { cursor:pointer; font-weight:700; font-size:19px; letter-spacing:-0.01em; }
   details.cap { margin-top:4px; }
   details.cap > summary { cursor:pointer; font-size:13px; color:var(--faint); list-style:none; }
   details.cap > summary::-webkit-details-marker { display:none; }
@@ -114,38 +122,31 @@
   details p { margin-top:14px; }
   footer { color:var(--faint); font-size:13px; margin:56px 0 80px; padding-top:20px; border-top:1px solid var(--line); }
   @media (max-width:1000px) {
-    .intro, .two { grid-template-columns:minmax(0, 1fr); gap:0; }
-    .media { position:static; max-width:520px; margin:40px auto 0; }
-    .nums { grid-template-columns:repeat(3, 1fr); }
+    .hero { grid-template-columns:minmax(0, 1fr); gap:0; min-height:0; }
+    .media { max-width:520px; margin:32px 0 0; }
     .ex { grid-template-columns:minmax(0, 1fr); gap:8px; } .split { display:none; } .panel { position:static; max-height:none; }
   }
   @media (max-width:600px) {
-    .page { padding:32px 20px 0; } h1 { font-size:28px; } .num b { font-size:28px; }
-    .nums { grid-template-columns:1fr 1fr; }
+    .page { padding:32px 20px 0; } h1 { font-size:28px; }
+    .num b { font-size:34px; }
   }
 </style>
 </head>
 <body>
 <div class="page">
-  <a class="back" href="../#Notes">&larr; Yining Hua</a>
-  <h1>What the big AI leaderboards measure</h1>
-  <p class="meta">Artificial Analysis Intelligence Index v5.0.2, Epoch Capabilities Index and LMArena, as of Dec 15, 2026</p>
-  <div class="nums">
-    <div class="num"><b>69</b><span>benchmarks behind 3 indexes</span></div>
-    <div class="num acc"><b>78%</b><span>trainable (54 of 69)</span></div>
-    <div class="num acc"><b>65%</b><span>of the AA index weight is trainable</span></div>
-    <div class="num"><b>3</b><span>graded by people on every run</span></div>
-    <div class="num acc"><b>1</b><span>compared its scores with actual work</span></div>
-    <div class="num"><b>0 of 15</b><span>LLM judges report agreement with people</span></div>
-  </div>
-
-  <div class="intro">
-    <div class="txt">
-    <p>I looked at all 69 benchmarks behind three widely used model indexes: 9 in the Artificial Analysis Intelligence Index, 59 in the Epoch Capabilities Index, and LMArena counted as 1. For each one I read its own page, paper or repo, noted how it is scored, and sorted it with fixed rules.</p>
-    <p>54 (78%) are scored by a fixed answer, a reference match, automated tests or a state check, so the score can be used directly as a training reward. Of these, 19 check a fixed answer, 30 use automated tests or checks, and 5 use an LLM to match a reference answer. By index, 6 of the 9 in AA are like this (65% of its weight), and 48 of the 59 in Epoch.</p>
-    <p>Another 10 are mixed, scored by an LLM against a rubric or by a mix of methods. Only 3 need people to grade each run: LMArena, GDPval and Remote Labor Index. For 2 I could not find how they are scored.</p>
-    <p>I also checked whether each benchmark's own paper or page compares its scores with how models do on actual work. Only 1 of 69 does: METR tested agents on its own internal pull requests and found they did worse than the benchmark predicted, and worse still on messier tasks. GDPval and Remote Labor Index have people grade the deliverables directly. The other 66 have no such check, and none of the 15 that use an LLM judge report how often the judge agrees with people.</p>
-    <p class="stance">I think it is wrong to favor benchmarks whose scores can be used as training signals. I don't have a solution, and I don't know if every kind of work can be turned into a good training signal or rubric. From what I see now, not really.</p>
+  <div class="hero">
+    <div class="lead">
+      <a class="back" href="../#Notes">&larr; Yining Hua</a>
+      <h1>What the big AI leaderboards measure</h1>
+      <p class="meta">Artificial Analysis, Epoch and LMArena, as of Dec 15, 2026</p>
+      <div class="nums">
+        <div class="num acc"><b>78%</b><span>of 69 benchmarks are trainable</span></div>
+        <div class="num acc"><b>1</b><span>compared its scores with actual work</span></div>
+        <div class="num"><b>0</b><span>of 15 LLM judges report agreement with people</span></div>
+      </div>
+      <p>I looked at all 69 benchmarks behind three widely used model indexes and sorted them by how they are scored. 54 (78%) are scored by a fixed answer, a reference match, automated tests or a state check, so the score can be used directly as a training reward.</p>
+      <p>Only 1 of 69 compared its scores with how models do on actual work: METR, where agents did worse on real pull requests than the benchmark predicted.</p>
+      <p class="stance">I think it is wrong to favor benchmarks whose scores can be used as training signals. I don't have a solution, and I don't know if every kind of work can be turned into a good training signal or rubric. From what I see now, not really.</p>
     </div>
     <div class="media">
     <video src="leaderboard-two-findings.mp4" controls muted playsinline loop preload="metadata" poster="leaderboard-two-findings.jpg"></video>
@@ -162,24 +163,9 @@
     </div>
   </div>
 
-  <div class="two">
-    <section>
-    <h2>Trainability rules, v0.1</h2>
-    <p>These are toy rules, happy to be corrected.</p>
-    <p>I define trainability as whether a benchmark's scoring can be used directly as a training reward. I only look at how it is scored, not at whether any lab actually trains on it.</p>
-    <p>There are four classes. A benchmark is trainable if its score comes from a fixed answer, an LLM matching a reference answer, automated tests, or a program checking the final state. It is mixed if an LLM grades against a rubric, compares outputs pairwise, or several methods are combined; these scores can also be used as rewards. It is human-dependent if people have to grade or vote on every run. It is unclear if I could not find how it is scored.</p>
-    <p>I did not use runtime to classify. I define runtime as the time a model actually takes for one run, but only AA-Briefcase and FrontierSWE report it. Human completion time, time limits and turn limits are not runtime, so I keep them in the notes.</p>
-    </section>
-    <section>
-    <h2>Checked against actual work</h2>
-    <p>I also checked one more thing: whether anyone compared these scores with actual work. I define a benchmark as checked against actual work when its own paper or page compares its scores with how models do on actual work outside the benchmark. For benchmarks with an LLM judge, I also looked for a reported agreement rate between the judge and people.</p>
-    <p>Only 1 of 69 did this: METR. They tested agents on their own internal pull requests, and agents did worse than the benchmark predicted, more so the messier the task. GDPval and Remote Labor Index are graded by people looking at the deliverables. None of the rest did, and none of the 15 with an LLM judge report how often the judge agrees with people.</p>
-    </section>
-  </div>
-
 <section id="explore">
   <h2>All 69 benchmarks</h2>
-  <p class="hint">Click a bar to see those benchmarks in the table. Click it again to clear. Drag the line in the middle to resize.</p>
+  <p class="hint">Click a bar to filter the table.</p>
   <div class="ex">
     <aside class="panel" id="panel">
       <div class="legend" id="cls-legend"></div>
@@ -208,15 +194,30 @@
   </div>
 </section>
 
-  <details class="lim">
-    <summary>Limitations</summary>
+  <section class="method">
+    <h2>Method</h2>
+    <details class="lim">
+      <summary>Trainability rules, v0.1</summary>
+    <p>These are toy rules, happy to be corrected.</p>
+    <p>I define trainability as whether a benchmark's scoring can be used directly as a training reward. I only look at how it is scored, not at whether any lab actually trains on it.</p>
+    <p>There are four classes. A benchmark is trainable if its score comes from a fixed answer, an LLM matching a reference answer, automated tests, or a program checking the final state. It is mixed if an LLM grades against a rubric, compares outputs pairwise, or several methods are combined; these scores can also be used as rewards. It is human-dependent if people have to grade or vote on every run. It is unclear if I could not find how it is scored.</p>
+    <p>I did not use runtime to classify. I define runtime as the time a model actually takes for one run, but only AA-Briefcase and FrontierSWE report it. Human completion time, time limits and turn limits are not runtime, so I keep them in the notes.</p>
+    </details>
+    <details class="lim">
+      <summary>How I checked against actual work</summary>
+    <p>I also checked one more thing: whether anyone compared these scores with actual work. I define a benchmark as checked against actual work when its own paper or page compares its scores with how models do on actual work outside the benchmark. For benchmarks with an LLM judge, I also looked for a reported agreement rate between the judge and people.</p>
+    <p>Only 1 of 69 did this: METR. They tested agents on their own internal pull requests, and agents did worse than the benchmark predicted, more so the messier the task. GDPval and Remote Labor Index are graded by people looking at the deliverables. None of the rest did, and none of the 15 with an LLM judge report how often the judge agrees with people.</p>
+    </details>
+    <details class="lim">
+      <summary>Limitations</summary>
     <p>These numbers only describe what is in these three indexes. I have not counted the share of trainable benchmarks across all benchmarks, so I cannot say the indexes pick trainable ones on purpose.</p>
     <p>59 of the 69 come from Epoch, including many older benchmarks (MMLU, PIQA, WinoGrande and so on) kept to track progress over time. Epoch also combines them with a statistical model rather than adding them with equal weights. I count LMArena as one. It is a ranking from people's votes, but the votes it collects can also be used for training.</p>
     <p>The figures count every benchmark equally. AA is weighted, and by its weights trainable benchmarks make up 65%.</p>
     <p>Trainable only means the scoring can be used as a reward, not that the reward is cheap. Some runs take a long time: MirrorCode allows up to 7 days per attempt, and FrontierSWE 20 hours per task.</p>
     <p>The groups by scoring method in the figure use labels I set by hand for hybrid cases and fixed keyword rules for the rest.</p>
     <p>For the check against actual work, I only read the dataset card or repo for 10 older datasets, and only the page or abstract for GDPval, HLE, CritPt and SimpleQA Verified. The full papers may report a judge agreement rate I missed.</p>
-  </details>
+    </details>
+  </section>
   <footer>Sources: each benchmark's linked page, paper or repo, and the Artificial Analysis and Epoch methodology pages. Snapshot Dec 15, 2026; check against actual work Dec 16, 2026.</footer>
 </div>
 <div id="tip" role="tooltip"></div>
@@ -309,15 +310,15 @@ BOARDS.forEach((b) => {
   const rs = ROWS.filter((r) => r.board === b);
   stacked($('idx'), b === 'Epoch' ? 'Epoch Capabilities Index' : b === 'Artificial Analysis' ? 'Artificial Analysis Intelligence Index' : b,
     CL.map((c) => ({ name: NAME[c], col: COL[c], ink: INK[c], rows: rs.filter((r) => r.class === c) })),
-    b === 'Artificial Analysis' ? '6 of 9 trainable, 65% by index weight' : b === 'Epoch' ? '48 of 59 trainable' : '');
+    b === 'Artificial Analysis' ? '65% trainable by index weight' : '');
 });
 stacked($('chk'), 'All 69', CK.map((c) => ({ name: CKNAME[c], col: CKCOL[c], ink: c === 'checked' ? '#fff' : '#090C27', rows: ROWS.filter((r) => r.check === c) })),
-  '1 compared with actual work (METR), 2 graded by people, 66 never checked');
+  '1 checked (METR) · 2 graded by people');
 const J = ROWS.filter((r) => r.judge);
 stacked($('chk'), '15 that use an LLM judge', [
   { name: 'Partial, no agreement rate', col: '#C4BEF5', ink: '#090C27', rows: J.filter((r) => r.judge === 'partial') },
   { name: 'No judge–human agreement reported', col: '#E4E4EC', ink: '#090C27', rows: J.filter((r) => r.judge === 'none') },
-], '0 report a judge–human agreement rate. PostTrainBench is partial: reviewers agreed with the judge on 9 flagged verdicts.');
+], 'None report a judge–human agreement rate');
 
 /* table */
 const fQ = $('f-q');
@@ -335,7 +336,7 @@ function render() {
     const tr = tbody.insertRow();
     const b = tr.insertCell(); b.className = 'b';
     if (/^https?:\/\//.test(r.source_url)) { const a = mk('a', '', r.benchmark); a.href = r.source_url; a.target = '_blank'; a.rel = 'noopener noreferrer'; b.append(a); } else b.append(mk('span', 'nm', r.benchmark));
-    if (r.note) { const nt = mk('div', 'nt', r.note); nt.title = 'Click to expand'; nt.onclick = () => nt.classList.toggle('open'); b.append(nt); }
+    if (r.note) { const nt = mk('div', 'nt', r.note); b.append(nt); tr.classList.add('has-note'); tr.onclick = (e) => { if (e.target.tagName !== 'A') tr.classList.toggle('open'); }; }
     const bd = tr.insertCell(); bd.className = 'nw'; bd.textContent = r.board === 'Artificial Analysis' ? 'AA' : r.board;
     const c = tr.insertCell(); c.className = 'nw'; const d = mk('span', 'sw' + (r.class === 'UNCLEAR' ? ' unclear' : '')); d.style.background = COL[r.class]; c.append(d, NAME[r.class]);
     tr.insertCell().textContent = r.scoring;
