@@ -28,7 +28,21 @@
   .cap ol { margin:6px 0 0; padding-left:20px; }
   .cap li { margin:4px 0; }
 
-  figure { margin:36px 0 0; }
+  .wide { max-width:1240px; }
+  .wide .hint { margin:-4px 0 20px; }
+  .ex { display:grid; grid-template-columns:330px minmax(0, 1fr); gap:40px; align-items:start; }
+  .panel { position:sticky; top:20px; max-height:calc(100vh - 40px); overflow:auto; padding-right:4px; }
+  .panel .legend { font-size:12px; gap:4px 12px; }
+  .pt { font-weight:600; font-size:13px; margin:22px 0 10px; }
+  .fam { display:block; }
+  .frow { display:block; cursor:pointer; margin:0 0 9px; transition:opacity .15s; }
+  .frow .top { display:flex; justify-content:space-between; font-size:13px; margin-bottom:3px; }
+  .frow .top span:last-child { color:var(--muted); font-variant-numeric:tabular-nums; }
+  .frow .fill { height:8px; border-radius:0 4px 4px 0; min-width:6px; }
+  .panel.sel .frow, .panel.sel .part { opacity:.3; }
+  .panel.sel .frow.on, .panel.sel .part.on { opacity:1; }
+  .frow.on .top span:first-child { font-weight:600; }
+  .part.on { outline:2px solid var(--ink); outline-offset:1px; }
   .fig-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:10px; margin-bottom:14px; }
   .fig-title { font-weight:600; font-size:15px; }
   .hint { color:var(--faint); font-size:13px; }
@@ -47,22 +61,16 @@
   .dot { width:15px; height:15px; border-radius:50%; cursor:pointer; transition:background-color .45s ease, box-shadow .45s ease, transform .15s ease; padding:0; border:0; }
   .dot:hover, .dot:focus-visible { transform:scale(1.35); outline:none; }
 
-  .bars { display:grid; grid-template-columns:auto 1fr; gap:10px 16px; align-items:center; }
-  .bars .rl { font-size:14px; white-space:nowrap; }
+  .bars { display:grid; grid-template-columns:1fr; gap:3px 0; }
+  .bars .track { margin-bottom:8px; }
+  .bars .rl { font-size:13px; white-space:nowrap; }
   .bars .rl small { color:var(--faint); font-size:12px; margin-left:4px; }
-  .track { display:flex; gap:2px; height:26px; }
+  .track { display:flex; gap:2px; height:22px; }
   .part { height:100%; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:600; font-variant-numeric:tabular-nums; cursor:pointer; min-width:6px; transition:opacity .15s; }
   .part:first-child { border-top-left-radius:4px; border-bottom-left-radius:4px; }
   .part:last-child { border-top-right-radius:4px; border-bottom-right-radius:4px; }
-  .track:hover .part { opacity:.55; }
-  .track .part:hover { opacity:1; }
-  .bnote { font-size:12px; color:var(--muted); margin:-6px 0 6px; }
-  .fam { display:grid; grid-template-columns:minmax(150px, 230px) 1fr; gap:8px 16px; align-items:center; }
-  .fam .rl { font-size:14px; }
-  .fam .bar { display:flex; align-items:center; gap:8px; cursor:pointer; }
-  .fam .fill { height:18px; border-radius:0 4px 4px 0; transition:opacity .15s; }
-  .fam .bar:hover .fill { opacity:.75; }
-  .fam .n { font-size:13px; color:var(--muted); font-variant-numeric:tabular-nums; }
+  .part:hover { filter:brightness(.92); }
+  .bnote { font-size:12px; color:var(--muted); margin:-6px 0 10px; line-height:1.45; }
 
   #tip { position:fixed; z-index:10; pointer-events:none; max-width:280px; background:#fff; border:1px solid var(--line); border-radius:8px; box-shadow:0 6px 24px rgba(9,12,39,.10); padding:10px 12px; font-size:13px; line-height:1.45; opacity:0; transition:opacity .12s; }
   #tip b { display:block; font-size:14px; margin-bottom:2px; }
@@ -78,7 +86,9 @@
   table { width:100%; border-collapse:collapse; font-size:14px; }
   th { text-align:left; font-weight:600; color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:0.04em; padding:10px 12px 10px 0; border-bottom:1px solid var(--ink); cursor:pointer; white-space:nowrap; }
   td { padding:12px 12px 12px 0; border-bottom:1px solid var(--line); vertical-align:top; }
-  td.b { font-weight:600; min-width:150px; }
+  td.b { min-width:180px; }
+  td.b a, td.b .nm { font-weight:600; }
+  td.b .nt { color:var(--muted); font-size:12.5px; margin-top:3px; line-height:1.45; }
   td.n { color:var(--muted); min-width:220px; }
   td.nw { white-space:nowrap; }
   .yes { color:var(--acc); font-weight:600; }
@@ -93,12 +103,11 @@
   details.cap[open] > summary::after { content:" −"; }
   details p { margin-top:14px; }
   footer { color:var(--faint); font-size:13px; margin:56px 0 80px; padding-top:20px; border-top:1px solid var(--line); }
+  @media (max-width:900px) { .ex { grid-template-columns:minmax(0, 1fr); gap:8px; } .panel { position:static; max-height:none; } }
   @media (max-width:600px) {
     h1 { font-size:28px; } .wrap { padding-top:32px; } .num b { font-size:28px; }
     .nums { grid-template-columns:1fr 1fr; }
-    .fam { grid-template-columns:1fr; gap:2px 0; } .fam .bar { margin-bottom:10px; }
     .dot { width:13px; height:13px; }
-    .bars { grid-template-columns:1fr; gap:4px 0; } .bars .track { margin-bottom:10px; } .bnote { margin-top:-10px; margin-bottom:12px; }
   }
 </style>
 </head>
@@ -117,10 +126,11 @@
   </div>
 
 
-  <p>We looked at all 69 benchmarks behind three widely used model indexes: 9 in the Artificial Analysis Intelligence Index, 59 in the Epoch Capabilities Index, and LMArena counted as 1. For each one we read its own page, paper or repo, noted how it is scored, and sorted it with fixed rules.</p>
+  <p>I looked at all 69 benchmarks behind three widely used model indexes: 9 in the Artificial Analysis Intelligence Index, 59 in the Epoch Capabilities Index, and LMArena counted as 1. For each one I read its own page, paper or repo, noted how it is scored, and sorted it with fixed rules.</p>
   <p>54 (78%) are scored by a fixed answer, a reference match, automated tests or a state check, so the score can be used directly as a training reward. Of these, 19 check a fixed answer, 30 use automated tests or checks, and 5 use an LLM to match a reference answer. By index, 6 of the 9 in AA are like this (65% of its weight), and 48 of the 59 in Epoch.</p>
-  <p>Another 10 are mixed, scored by an LLM against a rubric or by a mix of methods. Only 3 need people to grade each run: LMArena, GDPval and Remote Labor Index. For 2 we could not find how they are scored.</p>
-  <p>We also checked whether each benchmark's own paper or page compares its scores with how models do on actual work. Only 1 of 69 does: METR tested agents on its own internal pull requests and found they did worse than the benchmark predicted, and worse still on messier tasks. GDPval and Remote Labor Index have people grade the deliverables directly. The other 66 have no such check, and none of the 15 that use an LLM judge report how often the judge agrees with people.</p>
+  <p>Another 10 are mixed, scored by an LLM against a rubric or by a mix of methods. Only 3 need people to grade each run: LMArena, GDPval and Remote Labor Index. For 2 I could not find how they are scored.</p>
+  <p>I also checked whether each benchmark's own paper or page compares its scores with how models do on actual work. Only 1 of 69 does: METR tested agents on its own internal pull requests and found they did worse than the benchmark predicted, and worse still on messier tasks. GDPval and Remote Labor Index have people grade the deliverables directly. The other 66 have no such check, and none of the 15 that use an LLM judge report how often the judge agrees with people.</p>
+  <p>I think it is wrong to favor benchmarks whose scores can be used as training signals. I don't have a solution, and I don't know if every kind of work can be turned into a good training signal or rubric. From what I see now, not really.</p>
 
 
   <video src="leaderboard-two-findings.mp4" controls muted playsinline loop preload="metadata" poster="leaderboard-two-findings.jpg"></video>
@@ -135,79 +145,59 @@
     </ol>
   </details>
 
-  <figure id="fig-dots">
-    <div class="fig-head">
-      <span class="fig-title">Every benchmark, one dot</span>
-      <span class="seg" role="group" aria-label="Color by">
-        <button type="button" data-view="class" aria-pressed="true">How it is scored</button>
-        <button type="button" data-view="check" aria-pressed="false">Checked against actual work</button>
-      </span>
-    </div>
-    <div class="legend" id="dot-legend"></div>
-    <div id="dot-groups"></div>
-    <figcaption>Hover a dot for details, click it to find it in the table. Switch the view to see which benchmarks were ever compared with actual work.</figcaption>
-  </figure>
 
   <h2>Trainability rules, v0.1</h2>
   <p>These are toy rules, happy to be corrected.</p>
-  <p>We define trainability as whether a benchmark's scoring can be used directly as a training reward. We only look at how it is scored, not at whether any lab actually trains on it.</p>
-  <p>There are four classes. A benchmark is trainable if its score comes from a fixed answer, an LLM matching a reference answer, automated tests, or a program checking the final state. It is mixed if an LLM grades against a rubric, compares outputs pairwise, or several methods are combined; these scores can also be used as rewards. It is human-dependent if people have to grade or vote on every run. It is unclear if we could not find how it is scored.</p>
-  <p>We did not use runtime to classify. We define runtime as the time a model actually takes for one run, but only AA-Briefcase and FrontierSWE report it. Human completion time, time limits and turn limits are not runtime, so we keep them in the notes.</p>
+  <p>I define trainability as whether a benchmark's scoring can be used directly as a training reward. I only look at how it is scored, not at whether any lab actually trains on it.</p>
+  <p>There are four classes. A benchmark is trainable if its score comes from a fixed answer, an LLM matching a reference answer, automated tests, or a program checking the final state. It is mixed if an LLM grades against a rubric, compares outputs pairwise, or several methods are combined; these scores can also be used as rewards. It is human-dependent if people have to grade or vote on every run. It is unclear if I could not find how it is scored.</p>
+  <p>I did not use runtime to classify. I define runtime as the time a model actually takes for one run, but only AA-Briefcase and FrontierSWE report it. Human completion time, time limits and turn limits are not runtime, so I keep them in the notes.</p>
 
-  <figure>
-    <div class="fig-head"><span class="fig-title">How the 69 are scored</span><span class="hint">Click a bar to filter the table</span></div>
-    <div class="fam" id="fam"></div>
-    <figcaption>Bars are colored by class. Most trainable benchmarks use automated tests or a fixed answer key.</figcaption>
-  </figure>
 
-  <figure>
-    <div class="fig-head"><span class="fig-title">By index</span><span class="hint">Click a segment to filter the table</span></div>
-    <div class="legend" id="idx-legend"></div>
-    <div class="bars" id="idx"></div>
-    <figcaption>Each bar is one index, split by class. AA weights its benchmarks; by weight, trainable ones make up 65% of the AA index.</figcaption>
-  </figure>
 
   <h2>Checked against actual work</h2>
-  <p>We also checked one more thing: whether anyone compared these scores with actual work. We define a benchmark as checked against actual work when its own paper or page compares its scores with how models do on actual work outside the benchmark. For benchmarks with an LLM judge, we also looked for a reported agreement rate between the judge and people.</p>
+  <p>I also checked one more thing: whether anyone compared these scores with actual work. I define a benchmark as checked against actual work when its own paper or page compares its scores with how models do on actual work outside the benchmark. For benchmarks with an LLM judge, I also looked for a reported agreement rate between the judge and people.</p>
   <p>Only 1 of 69 did this: METR. They tested agents on their own internal pull requests, and agents did worse than the benchmark predicted, more so the messier the task. GDPval and Remote Labor Index are graded by people looking at the deliverables. None of the rest did, and none of the 15 with an LLM judge report how often the judge agrees with people.</p>
 
-  <figure>
-    <div class="fig-head"><span class="fig-title">What was checked</span><span class="hint">Hover a segment for names</span></div>
-    <div class="bars" id="chk"></div>
-    <figcaption>Top: all 69 benchmarks. Bottom: the 15 that use an LLM judge. PostTrainBench is partial: reviewers agreed with the judge on 9 flagged verdicts, but no agreement rate is given.</figcaption>
-  </figure>
 </div>
 
-<div class="wide">
+<div class="wide" id="explore">
   <h2>All 69 benchmarks</h2>
-  <div class="filters">
-    <select id="f-board" aria-label="Index"><option value="">All indexes</option></select>
-    <select id="f-class" aria-label="Class"><option value="">All classes</option></select>
-    <select id="f-fam" aria-label="Scoring method"><option value="">All scoring methods</option></select>
-    <select id="f-check" aria-label="Checked against actual work"><option value="">Checked or not</option></select>
-    <input id="f-q" type="search" placeholder="Search" aria-label="Search">
-  </div>
-  <p class="count" id="count"></p>
-  <div class="tablewrap">
-    <table>
-      <thead><tr>
-        <th data-k="benchmark">Benchmark</th><th data-k="board">Index</th><th data-k="class">Class</th>
-        <th data-k="scoring">How it is scored</th><th data-k="realwork">Checked against actual work</th><th data-k="note">Note</th>
-      </tr></thead>
-      <tbody id="rows"></tbody>
-    </table>
+  <p class="hint">Click a bar to see those benchmarks in the table. Click it again to clear.</p>
+  <div class="ex">
+    <aside class="panel" id="panel">
+      <div class="legend" id="cls-legend"></div>
+      <div class="pt">How they are scored</div>
+      <div class="fam" id="fam"></div>
+      <div class="pt">By index</div>
+      <div class="bars" id="idx"></div>
+      <div class="pt">Checked against actual work</div>
+      <div class="bars" id="chk"></div>
+    </aside>
+    <div class="tbl">
+      <div class="filters"><input id="f-q" type="search" placeholder="Search" aria-label="Search"></div>
+      <p class="count" id="count"></p>
+      <div class="tablewrap">
+        <table>
+          <thead><tr>
+            <th data-k="benchmark">Benchmark</th><th data-k="board">Index</th><th data-k="class">Class</th>
+            <th data-k="scoring">How it is scored</th><th data-k="realwork">Checked against actual work</th>
+          </tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </div>
   </div>
 </div>
 
 <div class="wrap" style="padding-top:0">
   <details class="lim">
     <summary>Limitations</summary>
-    <p>These numbers only describe what is in these three indexes. We have not counted the share of trainable benchmarks across all benchmarks, so we cannot say the indexes pick trainable ones on purpose.</p>
-    <p>59 of the 69 come from Epoch, including many older benchmarks (MMLU, PIQA, WinoGrande and so on) kept to track progress over time. Epoch also combines them with a statistical model rather than adding them with equal weights. We count LMArena as one. It is a ranking from people's votes, but the votes it collects can also be used for training.</p>
+    <p>These numbers only describe what is in these three indexes. I have not counted the share of trainable benchmarks across all benchmarks, so I cannot say the indexes pick trainable ones on purpose.</p>
+    <p>59 of the 69 come from Epoch, including many older benchmarks (MMLU, PIQA, WinoGrande and so on) kept to track progress over time. Epoch also combines them with a statistical model rather than adding them with equal weights. I count LMArena as one. It is a ranking from people's votes, but the votes it collects can also be used for training.</p>
     <p>The figures count every benchmark equally. AA is weighted, and by its weights trainable benchmarks make up 65%.</p>
     <p>Trainable only means the scoring can be used as a reward, not that the reward is cheap. Some runs take a long time: MirrorCode allows up to 7 days per attempt, and FrontierSWE 20 hours per task.</p>
-    <p>The groups by scoring method in the figure use labels we set by hand for hybrid cases and fixed keyword rules for the rest.</p>
-    <p>For the check against actual work, we only read the dataset card or repo for 10 older datasets, and only the page or abstract for GDPval, HLE, CritPt and SimpleQA Verified. The full papers may report a judge agreement rate we missed.</p>
+    <p>The groups by scoring method in the figure use labels I set by hand for hybrid cases and fixed keyword rules for the rest.</p>
+    <p>For the check against actual work, I only read the dataset card or repo for 10 older datasets, and only the page or abstract for GDPval, HLE, CritPt and SimpleQA Verified. The full papers may report a judge agreement rate I missed.</p>
   </details>
   <footer>Sources: each benchmark's linked page, paper or repo, and the Artificial Analysis and Epoch methodology pages. Snapshot Dec 15, 2026; check against actual work Dec 16, 2026.</footer>
 </div>
@@ -246,126 +236,94 @@ function hover(el, fn) {
 }
 const names = (rs, n = 8) => rs.length <= n ? rs.map((r) => r.benchmark).join(', ') : rs.slice(0, n).map((r) => r.benchmark).join(', ') + `, and ${rs.length - n} more`;
 
-/* figure 1: dots */
-let view = 'class';
-const dots = [];
 function legend(el, items) {
-  el.replaceChildren(...items.map(([label, col, n]) => {
-    const s = mk('span'); const w = mk('span', 'sw' + (col === '#FFFFFF' ? ' unclear' : '')); w.style.background = col;
-    s.append(w, label + ' ', mk('b', '', n)); return s;
+  el.replaceChildren(...items.map(([label, col]) => {
+    const sp = mk('span'); const w = mk('span', 'sw' + (col === '#FFFFFF' ? ' unclear' : '')); w.style.background = col;
+    sp.append(w, label); return sp;
   }));
 }
-function drawLegend() {
-  if (view === 'class') legend($('dot-legend'), CL.map((c) => [NAME[c], COL[c], ROWS.filter((r) => r.class === c).length]));
-  else legend($('dot-legend'), CK.map((c) => [CKNAME[c], CKCOL[c], ROWS.filter((r) => r.check === c).length]));
-}
-BOARDS.forEach((b) => {
-  const rs = ROWS.filter((r) => r.board === b).sort((x, y) => CL.indexOf(x.class) - CL.indexOf(y.class));
-  const g = mk('div', 'dotgroup'); g.append(mk('div', 'lab', `${b === 'Epoch' ? 'Epoch Capabilities Index' : b === 'Artificial Analysis' ? 'Artificial Analysis Intelligence Index' : b} · ${rs.length}`));
-  const d = mk('div', 'dots');
-  rs.forEach((r) => {
-    const el = mk('button', 'dot'); el.type = 'button'; el.setAttribute('aria-label', `${r.benchmark}, ${NAME[r.class]}, ${CKNAME[r.check]}`);
-    hover(el, () => [r.benchmark, [`${NAME[r.class]} · ${r.scoring}`, `Checked against actual work: ${r.realwork}`]]);
-    el.addEventListener('click', (e) => { showTip(e, r.benchmark, [`${NAME[r.class]} · ${r.scoring}`, `Checked against actual work: ${r.realwork}`]); setFilter({ q: r.benchmark }); });
-    d.append(el); dots.push([el, r]);
-  });
-  g.append(d); $('dot-groups').append(g);
-});
-function paintDots() {
-  dots.forEach(([el, r], k) => {
-    const c = view === 'class' ? COL[r.class] : CKCOL[r.check];
-    setTimeout(() => { el.style.background = c; el.style.boxShadow = ring(c); }, view === 'class' ? 0 : k * 6);
-  });
-  drawLegend();
-  document.querySelectorAll('.seg button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.view === view));
-}
-document.querySelectorAll('.seg button').forEach((b) => b.addEventListener('click', () => { view = b.dataset.view; paintDots(); }));
-paintDots();
+legend($('cls-legend'), CL.map((c) => [NAME[c], COL[c]]));
 
-/* figure 2: scoring families */
-const famClass = (f) => ROWS.find((r) => r.family === f).class;
+/* selection: one active filter at a time */
+let sel = null; // {el, label, test}
+const panel = $('panel');
+function select(el, label, test) {
+  if (sel && sel.el === el) { sel = null; } else { sel = { el, label, test }; }
+  document.querySelectorAll('.on').forEach((e) => e.classList.remove('on'));
+  if (sel) sel.el.classList.add('on');
+  panel.classList.toggle('sel', !!sel);
+  render();
+  if (window.innerWidth <= 900) document.querySelector('.tbl').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+/* scoring methods */
 const fmax = Math.max(...FAMS.map((f) => ROWS.filter((r) => r.family === f).length));
 FAMS.forEach((f) => {
   const rs = ROWS.filter((r) => r.family === f);
-  const c = famClass(f);
-  const bar = mk('div', 'bar'); bar.setAttribute('role', 'button'); bar.tabIndex = 0;
-  const fill = mk('div', 'fill'); fill.style.width = `calc(${rs.length / fmax} * (100% - 40px))`; fill.style.minWidth = '6px'; fill.style.background = COL[c]; fill.style.boxShadow = ring(COL[c]);
-  bar.append(fill, mk('span', 'n', rs.length));
-  hover(bar, () => [`${f} · ${rs.length}`, [NAME[c], names(rs)]]);
-  bar.addEventListener('click', () => setFilter({ fam: f }));
-  $('fam').append(mk('div', 'rl', f), bar);
+  const c = rs[0].class;
+  const row = mk('div', 'frow'); row.setAttribute('role', 'button'); row.tabIndex = 0;
+  const top = mk('div', 'top'); top.append(mk('span', '', f), mk('span', '', rs.length));
+  const fill = mk('div', 'fill'); fill.style.width = (100 * rs.length / fmax) + '%'; fill.style.background = COL[c]; fill.style.boxShadow = ring(COL[c]);
+  row.append(top, fill);
+  const go = () => select(row, f, (r) => r.family === f);
+  row.addEventListener('click', go); row.addEventListener('keydown', (e) => { if (e.key === 'Enter') go(); });
+  $('fam').append(row);
 });
 
-/* stacked bars helper */
-function stacked(host, label, sub, parts, onClick, note) {
-  const rl = mk('div', 'rl', label); if (sub) rl.append(mk('small', '', sub));
+/* stacked bars */
+function stacked(host, label, parts, note) {
+  host.append(mk('div', 'rl', label));
   const tr = mk('div', 'track');
   const total = parts.reduce((a, p) => a + p.rows.length, 0);
   parts.filter((p) => p.rows.length).forEach((p) => {
-    const el = mk('div', 'part', p.rows.length);
+    const el = mk('div', 'part', p.rows.length / total < 0.05 ? '' : p.rows.length);
     el.style.flex = `${p.rows.length} 1 0`; el.style.background = p.col; el.style.color = p.ink; el.style.boxShadow = ring(p.col);
-    if (p.rows.length / total < 0.04) el.textContent = '';
-    hover(el, () => [`${p.name} · ${p.rows.length} of ${total}`, [names(p.rows)]]);
-    if (onClick) el.addEventListener('click', () => onClick(p));
+    el.setAttribute('role', 'button'); el.tabIndex = 0;
+    hover(el, () => [`${p.name} · ${p.rows.length}`, [names(p.rows)]]);
+    const ids = new Set(p.rows.map((r) => r.i));
+    el.addEventListener('click', () => { hideTip(); select(el, `${label}: ${p.name}`, (r) => ids.has(r.i)); });
     tr.append(el);
   });
-  host.append(rl, tr);
-  if (note) host.append(mk('div'), mk('div', 'bnote', note));
+  host.append(tr);
+  if (note) host.append(mk('div', 'bnote', note));
 }
-
-/* figure 3: by index */
-legend($('idx-legend'), CL.map((c) => [NAME[c], COL[c], '']));
 BOARDS.forEach((b) => {
   const rs = ROWS.filter((r) => r.board === b);
-  const tr = rs.filter((r) => r.class === 'TRAINABLE').length;
-  stacked($('idx'), b, `${tr} of ${rs.length} trainable`, CL.map((c) => ({ name: NAME[c], col: COL[c], ink: INK[c], cls: c, rows: rs.filter((r) => r.class === c) })),
-    (p) => setFilter({ board: b, cls: p.cls }));
+  stacked($('idx'), b === 'Epoch' ? 'Epoch Capabilities Index' : b === 'Artificial Analysis' ? 'Artificial Analysis Intelligence Index' : b,
+    CL.map((c) => ({ name: NAME[c], col: COL[c], ink: INK[c], rows: rs.filter((r) => r.class === c) })),
+    b === 'Artificial Analysis' ? '6 of 9 trainable, 65% by index weight' : b === 'Epoch' ? '48 of 59 trainable' : '');
 });
-
-/* figure 4: what was checked */
-stacked($('chk'), 'All 69', '', CK.map((c) => ({ name: CKNAME[c], col: CKCOL[c], ink: c === 'checked' ? '#fff' : '#090C27', ck: c, rows: ROWS.filter((r) => r.check === c) })),
-  (p) => setFilter({ check: p.ck }), '1 compared with actual work (METR) · 2 graded by people · 66 never checked');
+stacked($('chk'), 'All 69', CK.map((c) => ({ name: CKNAME[c], col: CKCOL[c], ink: c === 'checked' ? '#fff' : '#090C27', rows: ROWS.filter((r) => r.check === c) })),
+  '1 compared with actual work (METR), 2 graded by people, 66 never checked');
 const J = ROWS.filter((r) => r.judge);
-
-stacked($('chk'), '15 LLM-judged', '', [
-  { name: 'Report judge–human agreement', col: '#6658E8', ink: '#fff', rows: [] },
-  { name: 'Partial (no rate given)', col: '#C4BEF5', ink: '#090C27', rows: J.filter((r) => r.judge === 'partial') },
-  { name: 'No agreement reported', col: '#E4E4EC', ink: '#090C27', rows: J.filter((r) => r.judge === 'none') },
-], null, '0 report a judge–human agreement rate · 1 partial (PostTrainBench) · 14 none');
+stacked($('chk'), '15 that use an LLM judge', [
+  { name: 'Partial, no agreement rate', col: '#C4BEF5', ink: '#090C27', rows: J.filter((r) => r.judge === 'partial') },
+  { name: 'No judge–human agreement reported', col: '#E4E4EC', ink: '#090C27', rows: J.filter((r) => r.judge === 'none') },
+], '0 report a judge–human agreement rate. PostTrainBench is partial: reviewers agreed with the judge on 9 flagged verdicts.');
 
 /* table */
-const fBoard = $('f-board'), fClass = $('f-class'), fFam = $('f-fam'), fCheck = $('f-check'), fQ = $('f-q');
-BOARDS.forEach((b) => fBoard.add(new Option(b, b)));
-CL.forEach((c) => fClass.add(new Option(NAME[c], c)));
-FAMS.forEach((f) => fFam.add(new Option(f, f)));
-CK.forEach((c) => fCheck.add(new Option(CKNAME[c], c)));
-function setFilter({ board = '', cls = '', fam = '', check = '', q = '' }) {
-  fBoard.value = board; fClass.value = cls; fFam.value = fam; fCheck.value = check; fQ.value = q;
-  render(); document.querySelector('.wide h2').scrollIntoView({ behavior: 'smooth', block: 'start' });
-}
+const fQ = $('f-q');
 let sortK = '', sortDir = 1;
 const tbody = $('rows');
 function render() {
   const q = fQ.value.trim().toLowerCase();
-  let rs = ROWS.filter((r) => (!fBoard.value || r.board === fBoard.value) && (!fClass.value || r.class === fClass.value) &&
-    (!fFam.value || r.family === fFam.value) && (!fCheck.value || r.check === fCheck.value) &&
+  let rs = ROWS.filter((r) => (!sel || sel.test(r)) &&
     (!q || [r.benchmark, r.scoring, r.realwork, r.note, r.board, r.family].join(' ').toLowerCase().includes(q)));
   if (sortK) rs = [...rs].sort((a, b) => String(a[sortK]).localeCompare(String(b[sortK])) * sortDir);
-  const cnt = $('count'); cnt.replaceChildren(`${rs.length} of ${ROWS.length}`);
-  if (rs.length < ROWS.length) { const c = mk('button', '', 'Show all'); c.type = 'button'; c.onclick = () => { setFilter({}); }; cnt.append(c); }
+  const cnt = $('count'); cnt.replaceChildren(`${rs.length} of ${ROWS.length}` + (sel ? ` · ${sel.label}` : ''));
+  if (sel || q) { const c = mk('button', '', 'Clear'); c.type = 'button'; c.onclick = () => { fQ.value = ''; if (sel) select(sel.el); else render(); }; cnt.append(c); }
   tbody.replaceChildren();
   rs.forEach((r) => {
-    const tr = tbody.insertRow(); if (rs.length === 1) tr.className = 'hl';
+    const tr = tbody.insertRow();
     const b = tr.insertCell(); b.className = 'b';
-    if (/^https?:\/\//.test(r.source_url)) { const a = mk('a', '', r.benchmark); a.href = r.source_url; a.target = '_blank'; a.rel = 'noopener noreferrer'; b.append(a); } else b.textContent = r.benchmark;
+    if (/^https?:\/\//.test(r.source_url)) { const a = mk('a', '', r.benchmark); a.href = r.source_url; a.target = '_blank'; a.rel = 'noopener noreferrer'; b.append(a); } else b.append(mk('span', 'nm', r.benchmark));
+    if (r.note) b.append(mk('div', 'nt', r.note));
     const bd = tr.insertCell(); bd.className = 'nw'; bd.textContent = r.board;
     const c = tr.insertCell(); c.className = 'nw'; const d = mk('span', 'sw' + (r.class === 'UNCLEAR' ? ' unclear' : '')); d.style.background = COL[r.class]; c.append(d, NAME[r.class]);
     tr.insertCell().textContent = r.scoring;
     const w = tr.insertCell(); w.textContent = r.realwork; if (r.check !== 'no') w.className = 'yes';
-    const n = tr.insertCell(); n.className = 'n'; n.textContent = r.note;
   });
 }
-[fBoard, fClass, fFam, fCheck].forEach((s) => s.addEventListener('change', render));
 fQ.addEventListener('input', render);
 document.querySelectorAll('th').forEach((th) => th.addEventListener('click', () => { const k = th.dataset.k; sortDir = sortK === k ? -sortDir : 1; sortK = k; render(); }));
 window.addEventListener('scroll', hideTip, { passive: true });
