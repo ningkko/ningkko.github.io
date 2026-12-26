@@ -15,6 +15,7 @@ const CONTAINER_IDS = [
   'credentials-content',
   'news-content',
   'projects-content',
+  'research-overview',
   'research-content',
   'talks-content',
   'impact-content',

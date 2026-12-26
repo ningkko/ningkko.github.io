@@ -995,6 +995,11 @@
 			border-bottom: 1px solid var(--klein, #0044FF);
 			text-decoration: none;
 		}
+		.publication-item.no-figure { grid-template-columns: minmax(0, 1fr); }
+		#Projects .project-card.no-metrics .project-body { align-self: start; }
+		#research-overview { margin-bottom: 2.5rem; }
+		#research-overview p { margin: 0 0 1rem; line-height: 1.7; }
+		#research-overview small, #introduction-content small { color: var(--muted); font-size: 0.85rem; }
 	</style>
 
 </head>
@@ -1053,7 +1058,7 @@
 			<div class="content-column">
 				<section class="section-block main-tab-panel" id="Introduction" role="tabpanel" aria-labelledby="main-tab-about">
 					<h3 class="section-title centered">Introduction</h3>
-					<div id="introduction-content"><!-- prerendered: edit the site-data JSON, then run scripts/prerender.mjs --><p>Hi, I'm Yining (Ning) Hua. I’m a PhD candidate at Harvard, trained in computer science, epidemiology, and biostatistics. I study how AI systems and agents should be evaluated for real-world work, including benchmark and evaluation environment design, controlled studies of agent behavior, and analysis of evaluation bias and reliability.</p><p>I am also the founder and executive director of <a href="https://evalscience.org/" target="_blank" rel="noopener"><img class="aes-inline-logo" src="files/img/aes-mark.svg" alt="" width="18" height="18">EvalScience</a>, an independent nonprofit initiative advancing the scientific design and evaluation of agentic systems.</p></div>
+					<div id="introduction-content"><!-- prerendered: edit the site-data JSON, then run scripts/prerender.mjs --><p>Hi, I'm Yining (Ning) Hua. I’m a PhD candidate at Harvard, trained in computer science, epidemiology, and biostatistics. I study how AI systems and agents should be evaluated for real-world work, including benchmark and evaluation environment design, controlled studies of agent behavior, and analysis of evaluation bias and reliability.</p><p>I am also the founder and executive director of <a href="https://evalscience.org/" target="_blank" rel="noopener"><img class="aes-inline-logo" src="files/img/aes-mark.svg" alt="" width="18" height="18">EvalScience</a>, an independent nonprofit initiative advancing the scientific design and evaluation of agentic systems.</p><p><small>I am not taking new review or book chapter invitations for now.</small></p></div>
 					<div id="credentials-content"><!-- prerendered: edit the site-data JSON, then run scripts/prerender.mjs --><div class="credential-group"><p><strong>Education:</strong></p><ul><li class="credential-emphasis"><strong>PhD, Epidemiology (Population Health Sciences)</strong>, Harvard T.H. Chan School of Public Health (Expected December 2027)</li></ul><ul class="is-folded is-hidden"><li><strong>MSc, Biomedical Informatics</strong>, Harvard Medical School (2021–2023)</li><li><strong>BA, Computer Science</strong>, Smith College (2017–2021; exchange at Harvard College 2020–2021)</li></ul><button class="fold-toggle" type="button" aria-expanded="false" data-label-show="more" data-label-hide="less"><span class="fold-label">more</span><svg class="fold-caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 3.6 L5 6.4 L7.8 3.6" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></div><div class="credential-group"><p><strong>Experience:</strong></p><ul><li class="credential-emphasis"><strong>EvalScience</strong> · Founder &amp; Executive Director · NYC · August 2026–Present</li><li class="credential-emphasis"><strong>Department of Neurology, Massachusetts General Hospital</strong> · Boston, MA · Oct 2025–Present</li></ul><ul class="is-folded is-hidden"><li><strong>Dandelion Health</strong> · PhD Intern · Boston, MA · July 2025–Jan 2026</li><li><strong>Harvard Medical School &amp; Other Affiliated Hospitals (BWH, BCH, BIDMC)</strong> · Boston, MA · 2021–2025</li></ul><button class="fold-toggle" type="button" aria-expanded="false" data-label-show="more" data-label-hide="less"><span class="fold-label">more</span><svg class="fold-caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 3.6 L5 6.4 L7.8 3.6" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></div>
 				<div class="about-me">
 					<button class="about-me-toggle" type="button" aria-expanded="false" aria-controls="about-me-panel">
@@ -1101,7 +1106,7 @@
 					<div id="projects-content"><!-- prerendered: edit the site-data JSON, then run scripts/prerender.mjs -->
 				<div class="intro">
 					<h1 class="section-title centered" id="projects-heading">Projects</h1>
-					<p>Two connected research programs in AI evaluation and real-world health data, and EvalScience, an independent nonprofit for the science of AI agent evaluation.</p>
+					<p>Connected research programs in AI evaluation, language models, and real-world health data, and EvalScience, an independent nonprofit for the science of AI agent evaluation.</p>
 				</div>
 			<div class="project-stack">
 					
@@ -1139,7 +1144,39 @@
 						
 							<div class="examples">
 								<h3>Examples</h3>
-								<ul><li><a href="https://www.raycaster.ai/blog/biopharma-bench-v02" target="_blank" rel="noopener"><span>Biopharma Bench v0.2</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://arxiv.org/abs/2609.23806" target="_blank" rel="noopener"><span>WorkWorlds</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://arxiv.org/abs/2608.03731" target="_blank" rel="noopener"><span>CARE-Bench</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://arxiv.org/abs/2608.18050" target="_blank" rel="noopener"><span>StagedWorkspace</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://arxiv.org/abs/2605.23262" target="_blank" rel="noopener"><span>Designing Benchmarks for Knowledge Work</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://arxiv.org/abs/2608.17330" target="_blank" rel="noopener"><span>The Preformulation Gap</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://ai.jmir.org/2025/1/e69006" target="_blank" rel="noopener"><span>HAICEF</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://arxiv.org/abs/2504.19314" target="_blank" rel="noopener"><span>BrowseComp-ZH</span><span class="arrow" aria-hidden="true">↗</span></a></li></ul>
+								<ul><li><a href="https://www.raycaster.ai/blog/biopharma-bench-v02" target="_blank" rel="noopener"><span>Biopharma Bench v0.2</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://arxiv.org/abs/2609.23806" target="_blank" rel="noopener"><span>WorkWorlds</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://arxiv.org/abs/2611.23216" target="_blank" rel="noopener"><span>Coding models and pull requests</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://aclanthology.org/2026.aacl-long.63/" target="_blank" rel="noopener"><span>CARE-Bench</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://arxiv.org/abs/2608.18050" target="_blank" rel="noopener"><span>StagedWorkspace</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://arxiv.org/abs/2605.23262" target="_blank" rel="noopener"><span>Designing Benchmarks for Knowledge Work</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://arxiv.org/abs/2608.17330" target="_blank" rel="noopener"><span>The Preformulation Gap</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://ai.jmir.org/2025/1/e69006" target="_blank" rel="noopener"><span>HAICEF</span><span class="arrow" aria-hidden="true">↗</span></a></li></ul>
+							</div>
+						
+					</article>
+				
+					
+					<article class="project-card blue no-metrics">
+						<div class="visual-box" aria-hidden="true"><svg class="hero-icon" viewBox="0 0 96 96" aria-hidden="true"><rect x="17" y="17" width="62" height="48" rx="4"></rect><path d="M29 52 40 41l9 7 16-18"></path><path d="M30 35v17M41 38v14M52 34v18M64 26v26"></path><path d="M39 65v11M57 65v11M29 78h38"></path></svg></div>
+						<div class="project-body">
+							<h2 class="project-title">Benchmarks and Datasets</h2>
+							<p class="project-description">Benchmarks and annotated datasets for medicine, finance, web browsing, psychology, and social media.</p>
+							
+						</div>
+						
+							<div class="examples">
+								<h3>Examples</h3>
+								<ul><li><a href="https://github.com/williamliujl/CMExam" target="_blank" rel="noopener"><span>CMExam</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://arxiv.org/abs/2504.19314" target="_blank" rel="noopener"><span>BrowseComp-ZH</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://aclanthology.org/2024.acl-long.328/" target="_blank" rel="noopener"><span>FinTextQA</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://aclanthology.org/2024.emnlp-main.759/" target="_blank" rel="noopener"><span>ClinicBench</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://aclanthology.org/2026.findings-acl.708/" target="_blank" rel="noopener"><span>PsyDefConv</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://arxiv.org/abs/2209.13773" target="_blank" rel="noopener"><span>METS-CoV</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://aclanthology.org/2022.lrec-1.780/" target="_blank" rel="noopener"><span>Tweebank-NER</span><span class="arrow" aria-hidden="true">↗</span></a></li></ul>
+							</div>
+						
+					</article>
+				
+					
+					<article class="project-card blue no-metrics">
+						<div class="visual-box" aria-hidden="true"><svg class="hero-icon" viewBox="0 0 96 96" aria-hidden="true"><rect x="17" y="17" width="62" height="48" rx="4"></rect><path d="M29 52 40 41l9 7 16-18"></path><path d="M30 35v17M41 38v14M52 34v18M64 26v26"></path><path d="M39 65v11M57 65v11M29 78h38"></path></svg></div>
+						<div class="project-body">
+							<h2 class="project-title">Language Model Training and Fine-Tuning</h2>
+							<p class="project-description">Continued pretraining, supervised fine-tuning, preference optimization, and cross-lingual transfer.</p>
+							
+						</div>
+						
+							<div class="examples">
+								<h3>Examples</h3>
+								<ul><li><a href="https://arxiv.org/abs/2310.09089" target="_blank" rel="noopener"><span>Qilin-Med</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://arxiv.org/abs/2310.17956" target="_blank" rel="noopener"><span>Qilin-Med-VL</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://arxiv.org/abs/2311.00204" target="_blank" rel="noopener"><span>Medical QA fine-tuning</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://doi.org/10.24963/ijcai.2023/698" target="_blank" rel="noopener"><span>GreenPLM</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://aclanthology.org/2025.findings-emnlp.1312/" target="_blank" rel="noopener"><span>DeKeyNLU</span><span class="arrow" aria-hidden="true">↗</span></a></li></ul>
 							</div>
 						
 					</article>
@@ -1217,6 +1254,8 @@
 				</section>
 
 				<section class="section-block main-tab-panel" id="Research" role="tabpanel" aria-labelledby="main-tab-research" hidden>
+					<h3 class="section-title centered">Research</h3>
+					<div id="research-overview"><!-- prerendered: edit the site-data JSON, then run scripts/prerender.mjs --><p>My research started with benchmarks and language models for medicine, clinical notes, and social media, including <a href="https://github.com/williamliujl/CMExam" target="_blank" rel="noopener">CMExam</a>, <a href="https://arxiv.org/abs/2504.19314" target="_blank" rel="noopener">BrowseComp-ZH</a>, and <a href="https://arxiv.org/abs/2310.09089" target="_blank" rel="noopener">Qilin-Med</a>. Strong benchmark results often said little about how a system would perform in practice, which led me to study how evaluations are designed and what claims they can support. In reviews of health care AI (<a href="https://pubmed.ncbi.nlm.nih.gov/40948070/" target="_blank" rel="noopener">World Psychiatry</a>, <a href="https://www.nature.com/articles/s41746-025-01611-4" target="_blank" rel="noopener">npj Digital Medicine</a>), we found that only 16% of studies on LLM-based mental health chatbots tested clinical efficacy. We then developed <a href="https://ai.jmir.org/2025/1/e69006" target="_blank" rel="noopener">HAICEF</a>, a framework that defines what to evaluate in health care chatbots.</p><p>My dissertation uses study design and causal inference from clinical research. It examines when existing data can stand in for a randomized comparison, using <a href="projects/real-world-medical-applications/#longitudinal-data">external controls and digital twins</a> in ALS trials. I apply the same methods to agentic systems. <a href="https://arxiv.org/abs/2609.23806" target="_blank" rel="noopener">WorkWorlds</a> and <a href="https://arxiv.org/abs/2605.23262" target="_blank" rel="noopener">Designing Benchmarks for Knowledge Work</a> examine how evaluation design changes the score, <a href="https://aclanthology.org/2026.aacl-long.63/" target="_blank" rel="noopener">CARE-Bench</a> tests if models ask for missing information before giving triage advice, and <a href="https://arxiv.org/abs/2611.23216" target="_blank" rel="noopener">a natural experiment on GitHub</a> tests if higher-scoring coding models get more work done.</p><p><small><a href="https://scholar.google.com/citations?user=1uaV0JEAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>: 3,900+ citations, h-index 29, i10-index 39 (Dec 2026)</small></p></div>
 					<h3 class="section-title centered">Selected Publications</h3>
 					<div id="research-content"><!-- prerendered: edit the site-data JSON, then run scripts/prerender.mjs -->
 				<div class="pub-subarea-tabs" role="tablist" aria-label="Publication sections">
@@ -1236,7 +1275,7 @@
 					
 					<div class="research-topic-legend" role="group" aria-label="Filter LLM &amp; Agent Development publications by topic">
 						<button class="research-topic research-topic-all" type="button" data-filter-value="all" aria-pressed="true">All</button>
-						<button class="research-topic research-topic-agents" type="button" data-filter-value="Agents" aria-pressed="false">Agents</button><button class="research-topic research-topic-llm-application" type="button" data-filter-value="LLM - Application" aria-pressed="false">LLM - Application</button><button class="research-topic research-topic-llm-foundation" type="button" data-filter-value="LLM - Foundation" aria-pressed="false">LLM - Foundation</button>
+						<button class="research-topic research-topic-agents" type="button" data-filter-value="Agents" aria-pressed="false">Agents</button><button class="research-topic research-topic-llm-application" type="button" data-filter-value="LLM - Application" aria-pressed="false">LLM - Application</button><button class="research-topic research-topic-llm-foundation" type="button" data-filter-value="LLM - Foundation" aria-pressed="false">LLM - Foundation</button><button class="research-topic research-topic-medicine" type="button" data-filter-value="Medicine" aria-pressed="false">Medicine</button>
 					</div>
 				
 					
@@ -1269,7 +1308,7 @@
 				<div class="publication-item" data-publication-topics="LLM - Application">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://aclanthology.org/2025.clpsych-1.21/" target="_blank" rel="noopener">From Posts to Timelines: Modeling Mental Health Dynamics from Social Media Timelines with Hybrid LLMs</a></strong></h5>
-						<p class="publication-authors">Zhou P, <strong>Hua Y</strong>, et al.</p>
+						<p class="publication-authors">Wang Z, Na H, Gao R, Ma J, <strong>Hua Y</strong>, Chen L, Wang W</p>
 						<p class="publication-venue"><em>CLPsych at ACL</em> 2025, pp. 249–255</p>
 						<p class="publication-desc">We combine classification and generation to identify adaptive and maladaptive evidence, predict well-being, and summarize changes across social-media timelines. The generative approach better captures longitudinal context, showing the value of evaluating mental-health language at the timeline level instead of treating posts as isolated observations.</p>
 						
@@ -1296,7 +1335,7 @@
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10984080/" target="_blank" rel="noopener">Identifying psychosis episodes in psychiatric admission notes via rule-based methods, machine learning, and pre-trained language models</a></strong></h5>
 						<p class="publication-authors"><strong>Hua Y</strong>, Blackley S.V., Shinn A.K., Skinner J.P., Moran L.V., Zhou L.</p>
-						<p class="publication-venue"><em>Translational Psychiatry</em>; Accepted (2025)</p>
+						<p class="publication-venue"><em>Translational Psychiatry</em> 15:520 (2025)</p>
 						<p class="publication-desc">This study systematically compares rule-based, machine learning, and transformer-based NLP approaches for identifying psychosis from 4,629 psychiatric admission notes at McLean Hospital (2005–2019). We introduce a keyword-assisted pipeline that first filters notes using expert-curated psychosis terms, then applies TF-IDF + XGBoost and fine-tuned BERT models for classification. We demonstrate how keyword preselection reduces noise, enables analysis of long clinical texts, and provides a reproducible framework for automating psychosis detection from unstructured EHR data.</p>
 						
 					</div>
@@ -1422,6 +1461,28 @@
 						<img src="files/img/papers/depression.png" alt="Longitudinal social-media timeline for early depression-risk prediction" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
+				<div class="publication-item no-figure" data-publication-topics="Medicine">
+					<div class="publication-content">
+						<h5 class="publication-title"><strong><a href="https://doi.org/10.1038/s41698-022-00321-4" target="_blank" rel="noopener">Prediction of early-stage melanoma recurrence using clinical and histopathologic features</a></strong></h5>
+						<p class="publication-authors">Wan G, Nguyen N, Liu F, DeSimone MS, Leung BW, ... , <strong>Hua Y</strong>, ... , Yu KH, Semenov YR</p>
+						<p class="publication-venue"><em>npj Precision Oncology</em> 6:79 (2022)</p>
+						<p class="publication-desc">We used 36 clinical and histopathologic features from electronic health records to predict recurrence in 1,720 early-stage melanomas from Mass General Brigham and Dana-Farber.</p>
+						
+					</div>
+			</div>
+				<div class="publication-item" data-publication-topics="LLM - Application">
+					<div class="publication-content">
+						<h5 class="publication-title"><strong><a href="https://aclanthology.org/2022.lrec-1.780/" target="_blank" rel="noopener">Annotating the Tweebank Corpus on Named Entity Recognition and Building NLP Models for Social Media Analysis</a></strong></h5>
+						<p class="publication-authors">Jiang H*, <strong>Hua Y*</strong>, Beeferman D, Roy D (*co-first)</p>
+						<p class="publication-venue"><em>LREC</em> 2022, pp. 7199–7208</p>
+						<p class="publication-desc">We annotated named entities on the Tweebank corpus and built NLP models for analyzing social media text.</p>
+						
+					</div>
+			
+					<div class="publication-figure">
+						<img src="files/img/papers/tweebank.png" alt="Tweebank named entity recognition annotation and models" loading="lazy" onerror="this.style.display='none'">
+					</div>
+				</div>
 				<div class="publication-item" data-publication-topics="LLM - Application">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9278189/" target="_blank" rel="noopener">Using Twitter to understand perceptions of approved vs. off-label COVID-19 medications</a></strong></h5>
@@ -1442,10 +1503,28 @@
 					
 					<div class="research-topic-legend" role="group" aria-label="Filter Evaluation &amp; Benchmarks publications by topic">
 						<button class="research-topic research-topic-all" type="button" data-filter-value="all" aria-pressed="true">All</button>
-						<button class="research-topic research-topic-framework" type="button" data-filter-value="Framework" aria-pressed="false">Framework</button><button class="research-topic research-topic-agents" type="button" data-filter-value="Agents" aria-pressed="false">Agents</button><button class="research-topic research-topic-benchmarks" type="button" data-filter-value="Benchmarks" aria-pressed="false">Benchmarks</button><button class="research-topic research-topic-other" type="button" data-filter-value="Other" aria-pressed="false">Other</button>
+						<button class="research-topic research-topic-agents" type="button" data-filter-value="Agents" aria-pressed="false">Agents</button><button class="research-topic research-topic-medicine" type="button" data-filter-value="Medicine" aria-pressed="false">Medicine</button><button class="research-topic research-topic-framework" type="button" data-filter-value="Framework" aria-pressed="false">Framework</button><button class="research-topic research-topic-benchmarks" type="button" data-filter-value="Benchmarks" aria-pressed="false">Benchmarks</button><button class="research-topic research-topic-other" type="button" data-filter-value="Other" aria-pressed="false">Other</button>
 					</div>
 				
 					
+				<div class="publication-item no-figure" data-publication-topics="Agents">
+					<div class="publication-content">
+						<h5 class="publication-title"><strong><a href="https://arxiv.org/abs/2611.23216" target="_blank" rel="noopener">Higher-Scoring Coding Models Did Not Get More Work Done</a></strong></h5>
+						<p class="publication-authors"><strong>Hua Y</strong></p>
+						<p class="publication-venue"><em>arXiv preprint</em> arXiv:2611.23216 (2026)</p>
+						<p class="publication-desc">We used the suspension of a coding model as a natural experiment to check if benchmark gains show up in real GitHub pull requests. We compared 297 developers who used the model with 8,908 developers who kept using another model. Having access to the model changed the 7-day merge rate by 1.4 percentage points (95% CI −1.4 to +4.3), which was not statistically significant.</p>
+						
+					</div>
+			</div>
+				<div class="publication-item no-figure" data-publication-topics="Medicine">
+					<div class="publication-content">
+						<h5 class="publication-title"><strong><a href="https://arxiv.org/abs/2608.17330" target="_blank" rel="noopener">LLMs for Medical Consultation Are Evaluated Too Late: The Preformulation Gap</a></strong></h5>
+						<p class="publication-authors"><strong>Hua Y</strong>, Ayubcha C, Na H, Lian L, Gorenshtein A, Barash Y, Klang E</p>
+						<p class="publication-venue"><em>arXiv preprint</em> arXiv:2608.17330 (2026)</p>
+						<p class="publication-desc">LLMs for medical consultation are usually tested after the clinical problem is already clear, while real consultations often start with a vague concern. Physicians wrote four multi-turn cases, and we looked at what three models do at first contact. Without instruction, models gave self-care advice before any patient answer in 9 of 12 case-model pairs.</p>
+						
+					</div>
+			</div>
 				<div class="publication-item" data-publication-topics="Framework">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://arxiv.org/abs/2609.23806" target="_blank" rel="noopener">WorkWorlds: Evaluating Agents in a Company Built Before the Task</a></strong></h5>
@@ -1474,9 +1553,9 @@
 				</div>
 				<div class="publication-item" data-publication-topics="Benchmarks">
 					<div class="publication-content">
-						<h5 class="publication-title"><strong><a href="https://arxiv.org/abs/2608.03731" target="_blank" rel="noopener">CARE-Bench: Benchmarking Patient-Facing LLM Triage</a></strong></h5>
+						<h5 class="publication-title"><strong><a href="https://aclanthology.org/2026.aacl-long.63/" target="_blank" rel="noopener">CARE-Bench: Benchmarking Patient-Facing LLM Triage</a></strong></h5>
 						<p class="publication-authors"><strong>Hua Y</strong>, Na H, Ayubcha C</p>
-						<p class="publication-venue"><em>arXiv preprint</em> arXiv:2608.03731 (2026)</p>
+						<p class="publication-venue"><em>AACL</em> 2026 (Long Papers)</p>
 						<p class="publication-desc">We introduce CARE-Bench, a source-grounded benchmark for sequential patient-facing triage across four current actions: ask for clarification, self-care, nonurgent care, or urgent escalation, with 500 cases and 1,059 labeled disclosure prefixes. Across 11 models on 269 held-out rounds, unprompted macro-F1 ranges from 31.2 to 50.4 and prompted from 46.9 to 63.4; even after prompting, models often recommend care before clarifying, preserving the ask-for-information step in only 33.5% of those cases.</p>
 						
 					</div>
@@ -1602,6 +1681,15 @@
 						<img src="files/img/papers/humans-paraphrase.png" alt="Human versus model performance on hard paraphrase detection" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
+				<div class="publication-item no-figure" data-publication-topics="Benchmarks">
+					<div class="publication-content">
+						<h5 class="publication-title"><strong><a href="https://arxiv.org/abs/2209.13773" target="_blank" rel="noopener">METS-CoV: A Dataset of Medical Entity and Targeted Sentiment on COVID-19 Related Tweets</a></strong></h5>
+						<p class="publication-authors">Zhou P, Wang Z, Chong D, Guo Z, <strong>Hua Y</strong>, Su Z, Teng Z, Wu J, Yang J</p>
+						<p class="publication-venue"><em>NeurIPS</em> 2022 (Datasets and Benchmarks Track), pp. 21916–21932</p>
+						<p class="publication-desc">We release 10,000 COVID-19 tweets annotated with seven types of entities (including disease, drug, symptom and vaccine) and targeted sentiment.</p>
+						
+					</div>
+			</div>
 				</div>
 			
 				<div class="pub-subarea-panel research-area" id="pub-subarea-panel-2" role="tabpanel" aria-labelledby="pub-subarea-tab-2" data-filter-mode="topic" hidden="">
@@ -1741,6 +1829,15 @@
 						<img src="files/img/papers/ai-behavioral-mental-health-care.png" alt="Cover of Artificial Intelligence in Behavioral and Mental Health Care, 2nd edition" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
+				<div class="publication-item no-figure" data-publication-topics="Mental Health">
+					<div class="publication-content">
+						<h5 class="publication-title"><strong><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12079407/" target="_blank" rel="noopener">The evolving field of digital mental health: current evidence and implementation issues for smartphone apps, generative artificial intelligence, and virtual reality</a></strong></h5>
+						<p class="publication-authors">Torous J, Linardon J, Goldberg SB, Sun S, Bell I, Nicholas J, Hassan L, <strong>Hua Y</strong>, Milton A, Firth J</p>
+						<p class="publication-venue"><em>World Psychiatry</em> 24(2):156–174 (2025)</p>
+						<p class="publication-desc">This review covers the evidence and implementation issues for smartphone apps, generative AI and virtual reality in mental health care.</p>
+						
+					</div>
+			</div>
 				<div class="publication-item" data-publication-topics="Medicine">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://www.nature.com/articles/s44222-025-00279-5" target="_blank" rel="noopener">Application of large language models in medicine</a></strong></h5>
@@ -1809,9 +1906,9 @@
 				<div class="publication-item" data-publication-topics="Mental Health">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://pubmed.ncbi.nlm.nih.gov/40948070/" target="_blank" rel="noopener">Charting the evolution of AI mental health chatbots: from rule-based to large language models</a></strong></h5>
-						<p class="publication-authors"><strong>Hua Y</strong>, Siddals S, Ma Z, Galatzer-Levy I, Xia W, Hau C, Na H, Flathers M, Linardon J, Ayubcha C, Torous J</p>
-						<p class="publication-venue"><em>World Psychiatry</em> 24:383:394 (2025)</p>
-						<p class="publication-desc">This systematic review of 160 studies (2020–2024) maps the evolution of mental health chatbots across three architectural paradigms: rule-based, machine learning-based, and large language model-based systems, and three evaluation tiers: technical validation, pilot feasibility, and clinical efficacy. It reviews chatbot functions (emotional support, therapy, education, assessment), target conditions (depression, anxiety, general well-being), evaluation outcomes (usability, clinical benefit, safety), and participant types. While LLM-based systems now dominate technical research, 77% of studies remained at early validation and 16% reached clinical-efficacy testing; most clinically tested chatbots remain rule-based.</p>
+						<p class="publication-authors"><strong>Hua Y*</strong>, Siddals S*, Ma Z, Galatzer-Levy I, Xia W, Hau C, Na H, Flathers M, Linardon J, Ayubcha C, Torous J (*co-first)</p>
+						<p class="publication-venue"><em>World Psychiatry</em> 24(3):383–394 (2025)</p>
+						<p class="publication-desc">This systematic review of 160 studies (2020–2024) maps the evolution of mental health chatbots across three architectural paradigms: rule-based, machine learning-based, and large language model-based systems, and three evaluation tiers: technical validation, pilot feasibility, and clinical efficacy. It reviews chatbot functions (emotional support, therapy, education, assessment), target conditions (depression, anxiety, general well-being), evaluation outcomes (usability, clinical benefit, safety), and participant types. While LLM-based systems now dominate technical research, only 16% of the LLM studies tested clinical efficacy and 77% were still in early validation.</p>
 						
 					</div>
 			
@@ -1830,6 +1927,15 @@
 					</div>
 				
 					
+				<div class="publication-item no-figure" data-publication-topics="Agents" data-publication-sections="Evaluation &amp; Benchmarks">
+					<div class="publication-content">
+						<h5 class="publication-title"><strong><a href="https://arxiv.org/abs/2611.23216" target="_blank" rel="noopener">Higher-Scoring Coding Models Did Not Get More Work Done</a></strong></h5>
+						<p class="publication-authors"><strong>Hua Y</strong></p>
+						<p class="publication-venue"><em>arXiv preprint</em> arXiv:2611.23216 (2026)</p>
+						<p class="publication-desc">We used the suspension of a coding model as a natural experiment to check if benchmark gains show up in real GitHub pull requests. We compared 297 developers who used the model with 8,908 developers who kept using another model. Having access to the model changed the 7-day merge rate by 1.4 percentage points (95% CI −1.4 to +4.3), which was not statistically significant.</p>
+						
+					</div>
+			</div>
 				<div class="publication-item" data-publication-topics="Framework" data-publication-sections="Evaluation &amp; Benchmarks">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://arxiv.org/abs/2609.23806" target="_blank" rel="noopener">WorkWorlds: Evaluating Agents in a Company Built Before the Task</a></strong></h5>
@@ -1856,19 +1962,15 @@
 						<img src="files/img/papers/stagedworkspace.png" alt="Workspace synchronization across parsed, native, and review views in StagedWorkspace" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item" data-publication-topics="Benchmarks" data-publication-sections="Evaluation &amp; Benchmarks">
+				<div class="publication-item no-figure" data-publication-topics="Medicine" data-publication-sections="Evaluation &amp; Benchmarks">
 					<div class="publication-content">
-						<h5 class="publication-title"><strong><a href="https://arxiv.org/abs/2608.03731" target="_blank" rel="noopener">CARE-Bench: Benchmarking Patient-Facing LLM Triage</a></strong></h5>
-						<p class="publication-authors"><strong>Hua Y</strong>, Na H, Ayubcha C</p>
-						<p class="publication-venue"><em>arXiv preprint</em> arXiv:2608.03731 (2026)</p>
-						<p class="publication-desc">We introduce CARE-Bench, a source-grounded benchmark for sequential patient-facing triage across four current actions: ask for clarification, self-care, nonurgent care, or urgent escalation, with 500 cases and 1,059 labeled disclosure prefixes. Across 11 models on 269 held-out rounds, unprompted macro-F1 ranges from 31.2 to 50.4 and prompted from 46.9 to 63.4; even after prompting, models often recommend care before clarifying, preserving the ask-for-information step in only 33.5% of those cases.</p>
+						<h5 class="publication-title"><strong><a href="https://arxiv.org/abs/2608.17330" target="_blank" rel="noopener">LLMs for Medical Consultation Are Evaluated Too Late: The Preformulation Gap</a></strong></h5>
+						<p class="publication-authors"><strong>Hua Y</strong>, Ayubcha C, Na H, Lian L, Gorenshtein A, Barash Y, Klang E</p>
+						<p class="publication-venue"><em>arXiv preprint</em> arXiv:2608.17330 (2026)</p>
+						<p class="publication-desc">LLMs for medical consultation are usually tested after the clinical problem is already clear, while real consultations often start with a vague concern. Physicians wrote four multi-turn cases, and we looked at what three models do at first contact. Without instruction, models gave self-care advice before any patient answer in 9 of 12 case-model pairs.</p>
 						
 					</div>
-			
-					<div class="publication-figure">
-						<img src="files/img/papers/care-bench.png" alt="Worked example of CARE-Bench case construction from source conversation to disclosure trajectory" loading="lazy" onerror="this.style.display='none'">
-					</div>
-				</div>
+			</div>
 				<div class="publication-item" data-publication-topics="Framework" data-publication-sections="Evaluation &amp; Benchmarks">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://arxiv.org/abs/2605.23262" target="_blank" rel="noopener">Designing Benchmarks for Knowledge Work</a></strong></h5>
@@ -1880,6 +1982,19 @@
 			
 					<div class="publication-figure">
 						<img src="files/img/papers/design-benchmarks.png" alt="Work-activity atlas of O*NET knowledge work across 18 top-level operations" loading="lazy" onerror="this.style.display='none'">
+					</div>
+				</div>
+				<div class="publication-item" data-publication-topics="Benchmarks" data-publication-sections="Evaluation &amp; Benchmarks">
+					<div class="publication-content">
+						<h5 class="publication-title"><strong><a href="https://aclanthology.org/2026.aacl-long.63/" target="_blank" rel="noopener">CARE-Bench: Benchmarking Patient-Facing LLM Triage</a></strong></h5>
+						<p class="publication-authors"><strong>Hua Y</strong>, Na H, Ayubcha C</p>
+						<p class="publication-venue"><em>AACL</em> 2026 (Long Papers)</p>
+						<p class="publication-desc">We introduce CARE-Bench, a source-grounded benchmark for sequential patient-facing triage across four current actions: ask for clarification, self-care, nonurgent care, or urgent escalation, with 500 cases and 1,059 labeled disclosure prefixes. Across 11 models on 269 held-out rounds, unprompted macro-F1 ranges from 31.2 to 50.4 and prompted from 46.9 to 63.4; even after prompting, models often recommend care before clarifying, preserving the ask-for-information step in only 33.5% of those cases.</p>
+						
+					</div>
+			
+					<div class="publication-figure">
+						<img src="files/img/papers/care-bench.png" alt="Worked example of CARE-Bench case construction from source conversation to disclosure trajectory" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
 				<div class="publication-item" data-publication-topics="Benchmarks" data-publication-sections="Evaluation &amp; Benchmarks">
@@ -1976,7 +2091,7 @@
 				<div class="publication-item" data-publication-topics="LLM - Application" data-publication-sections="LLM &amp; Agent Development">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://aclanthology.org/2025.clpsych-1.21/" target="_blank" rel="noopener">From Posts to Timelines: Modeling Mental Health Dynamics from Social Media Timelines with Hybrid LLMs</a></strong></h5>
-						<p class="publication-authors">Zhou P, <strong>Hua Y</strong>, et al.</p>
+						<p class="publication-authors">Wang Z, Na H, Gao R, Ma J, <strong>Hua Y</strong>, Chen L, Wang W</p>
 						<p class="publication-venue"><em>CLPsych at ACL</em> 2025, pp. 249–255</p>
 						<p class="publication-desc">We combine classification and generation to identify adaptive and maladaptive evidence, predict well-being, and summarize changes across social-media timelines. The generative approach better captures longitudinal context, showing the value of evaluating mental-health language at the timeline level instead of treating posts as isolated observations.</p>
 						
@@ -2003,7 +2118,7 @@
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10984080/" target="_blank" rel="noopener">Identifying psychosis episodes in psychiatric admission notes via rule-based methods, machine learning, and pre-trained language models</a></strong></h5>
 						<p class="publication-authors"><strong>Hua Y</strong>, Blackley S.V., Shinn A.K., Skinner J.P., Moran L.V., Zhou L.</p>
-						<p class="publication-venue"><em>Translational Psychiatry</em>; Accepted (2025)</p>
+						<p class="publication-venue"><em>Translational Psychiatry</em> 15:520 (2025)</p>
 						<p class="publication-desc">This study systematically compares rule-based, machine learning, and transformer-based NLP approaches for identifying psychosis from 4,629 psychiatric admission notes at McLean Hospital (2005–2019). We introduce a keyword-assisted pipeline that first filters notes using expert-curated psychosis terms, then applies TF-IDF + XGBoost and fine-tuned BERT models for classification. We demonstrate how keyword preselection reduces noise, enables analysis of long clinical texts, and provides a reproducible framework for automating psychosis detection from unstructured EHR data.</p>
 						
 					</div>
@@ -2077,6 +2192,15 @@
 						<img src="files/img/papers/drug-sentiment.png" alt="Workflow for extracting drug mentions, sentiment, topics, and co-occurrence networks from social media" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
+				<div class="publication-item no-figure" data-publication-topics="Mental Health" data-publication-sections="Reviews">
+					<div class="publication-content">
+						<h5 class="publication-title"><strong><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12079407/" target="_blank" rel="noopener">The evolving field of digital mental health: current evidence and implementation issues for smartphone apps, generative artificial intelligence, and virtual reality</a></strong></h5>
+						<p class="publication-authors">Torous J, Linardon J, Goldberg SB, Sun S, Bell I, Nicholas J, Hassan L, <strong>Hua Y</strong>, Milton A, Firth J</p>
+						<p class="publication-venue"><em>World Psychiatry</em> 24(2):156–174 (2025)</p>
+						<p class="publication-desc">This review covers the evidence and implementation issues for smartphone apps, generative AI and virtual reality in mental health care.</p>
+						
+					</div>
+			</div>
 				<div class="publication-item" data-publication-topics="Medicine" data-publication-sections="Reviews">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://www.nature.com/articles/s44222-025-00279-5" target="_blank" rel="noopener">Application of large language models in medicine</a></strong></h5>
@@ -2145,9 +2269,9 @@
 				<div class="publication-item" data-publication-topics="Mental Health" data-publication-sections="Reviews">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://pubmed.ncbi.nlm.nih.gov/40948070/" target="_blank" rel="noopener">Charting the evolution of AI mental health chatbots: from rule-based to large language models</a></strong></h5>
-						<p class="publication-authors"><strong>Hua Y</strong>, Siddals S, Ma Z, Galatzer-Levy I, Xia W, Hau C, Na H, Flathers M, Linardon J, Ayubcha C, Torous J</p>
-						<p class="publication-venue"><em>World Psychiatry</em> 24:383:394 (2025)</p>
-						<p class="publication-desc">This systematic review of 160 studies (2020–2024) maps the evolution of mental health chatbots across three architectural paradigms: rule-based, machine learning-based, and large language model-based systems, and three evaluation tiers: technical validation, pilot feasibility, and clinical efficacy. It reviews chatbot functions (emotional support, therapy, education, assessment), target conditions (depression, anxiety, general well-being), evaluation outcomes (usability, clinical benefit, safety), and participant types. While LLM-based systems now dominate technical research, 77% of studies remained at early validation and 16% reached clinical-efficacy testing; most clinically tested chatbots remain rule-based.</p>
+						<p class="publication-authors"><strong>Hua Y*</strong>, Siddals S*, Ma Z, Galatzer-Levy I, Xia W, Hau C, Na H, Flathers M, Linardon J, Ayubcha C, Torous J (*co-first)</p>
+						<p class="publication-venue"><em>World Psychiatry</em> 24(3):383–394 (2025)</p>
+						<p class="publication-desc">This systematic review of 160 studies (2020–2024) maps the evolution of mental health chatbots across three architectural paradigms: rule-based, machine learning-based, and large language model-based systems, and three evaluation tiers: technical validation, pilot feasibility, and clinical efficacy. It reviews chatbot functions (emotional support, therapy, education, assessment), target conditions (depression, anxiety, general well-being), evaluation outcomes (usability, clinical benefit, safety), and participant types. While LLM-based systems now dominate technical research, only 16% of the LLM studies tested clinical efficacy and 77% were still in early validation.</p>
 						
 					</div>
 			
@@ -2335,6 +2459,37 @@
 			
 					<div class="publication-figure">
 						<img src="files/img/papers/symptom-network.png" alt="COVID-19 symptom extraction, prevalence, and co-occurrence analysis workflow" loading="lazy" onerror="this.style.display='none'">
+					</div>
+				</div>
+				<div class="publication-item no-figure" data-publication-topics="Benchmarks" data-publication-sections="Evaluation &amp; Benchmarks">
+					<div class="publication-content">
+						<h5 class="publication-title"><strong><a href="https://arxiv.org/abs/2209.13773" target="_blank" rel="noopener">METS-CoV: A Dataset of Medical Entity and Targeted Sentiment on COVID-19 Related Tweets</a></strong></h5>
+						<p class="publication-authors">Zhou P, Wang Z, Chong D, Guo Z, <strong>Hua Y</strong>, Su Z, Teng Z, Wu J, Yang J</p>
+						<p class="publication-venue"><em>NeurIPS</em> 2022 (Datasets and Benchmarks Track), pp. 21916–21932</p>
+						<p class="publication-desc">We release 10,000 COVID-19 tweets annotated with seven types of entities (including disease, drug, symptom and vaccine) and targeted sentiment.</p>
+						
+					</div>
+			</div>
+				<div class="publication-item no-figure" data-publication-topics="Medicine" data-publication-sections="LLM &amp; Agent Development">
+					<div class="publication-content">
+						<h5 class="publication-title"><strong><a href="https://doi.org/10.1038/s41698-022-00321-4" target="_blank" rel="noopener">Prediction of early-stage melanoma recurrence using clinical and histopathologic features</a></strong></h5>
+						<p class="publication-authors">Wan G, Nguyen N, Liu F, DeSimone MS, Leung BW, ... , <strong>Hua Y</strong>, ... , Yu KH, Semenov YR</p>
+						<p class="publication-venue"><em>npj Precision Oncology</em> 6:79 (2022)</p>
+						<p class="publication-desc">We used 36 clinical and histopathologic features from electronic health records to predict recurrence in 1,720 early-stage melanomas from Mass General Brigham and Dana-Farber.</p>
+						
+					</div>
+			</div>
+				<div class="publication-item" data-publication-topics="LLM - Application" data-publication-sections="LLM &amp; Agent Development">
+					<div class="publication-content">
+						<h5 class="publication-title"><strong><a href="https://aclanthology.org/2022.lrec-1.780/" target="_blank" rel="noopener">Annotating the Tweebank Corpus on Named Entity Recognition and Building NLP Models for Social Media Analysis</a></strong></h5>
+						<p class="publication-authors">Jiang H*, <strong>Hua Y*</strong>, Beeferman D, Roy D (*co-first)</p>
+						<p class="publication-venue"><em>LREC</em> 2022, pp. 7199–7208</p>
+						<p class="publication-desc">We annotated named entities on the Tweebank corpus and built NLP models for analyzing social media text.</p>
+						
+					</div>
+			
+					<div class="publication-figure">
+						<img src="files/img/papers/tweebank.png" alt="Tweebank named entity recognition annotation and models" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
 				<div class="publication-item" data-publication-topics="LLM - Application" data-publication-sections="LLM &amp; Agent Development">
@@ -2848,13 +3003,25 @@
       ]
     },
     "researchInterests": [
-      { "label": "LLMs & agents", "icon": "network" },
-      { "label": "AI Safety & Evaluation", "icon": "shield" },
-      { "label": "Evidence Generation", "icon": "evidence" },
-      { "label": "Health AI & Epidemiology", "icon": "healthchart" }
+      {
+        "label": "LLMs & agents",
+        "icon": "network"
+      },
+      {
+        "label": "AI Safety & Evaluation",
+        "icon": "shield"
+      },
+      {
+        "label": "Evidence Generation",
+        "icon": "evidence"
+      },
+      {
+        "label": "Health AI & Epidemiology",
+        "icon": "healthchart"
+      }
     ]
   },
-  "projectsIntro": "Two connected research programs in AI evaluation and real-world health data, and EvalScience, an independent nonprofit for the science of AI agent evaluation.",
+  "projectsIntro": "Connected research programs in AI evaluation, language models, and real-world health data, and EvalScience, an independent nonprofit for the science of AI agent evaluation.",
   "projectsCta": {
     "title": "Interested in collaborating?",
     "text": "Contact me about research collaboration. I am generally able to give feedback on study designs, and would be happy to advise/teach people how to think critically about study design. Anything that needs more detailed effort (e.g., scoring examples, or co-writing) I can't do at this time, but would be happy to connect you with people I know/in our network.",
@@ -2877,7 +3044,9 @@
       "<strong>Dandelion Health</strong> · PhD Intern · Boston, MA · July 2025–Jan 2026",
       "<strong>Harvard Medical School & Other Affiliated Hospitals (BWH, BCH, BIDMC)</strong> · Boston, MA · 2021–2025"
     ],
-    "closingParagraphs": [],
+    "closingParagraphs": [
+      "<small>I am not taking new review or book chapter invitations for now.</small>"
+    ],
     "aboutMe": {
       "label": "about me",
       "paragraphs": [
@@ -3260,11 +3429,40 @@
       }
     ]
   },
+  "researchOverview": [
+    "My research started with benchmarks and language models for medicine, clinical notes, and social media, including <a href=\"https://github.com/williamliujl/CMExam\" target=\"_blank\" rel=\"noopener\">CMExam</a>, <a href=\"https://arxiv.org/abs/2504.19314\" target=\"_blank\" rel=\"noopener\">BrowseComp-ZH</a>, and <a href=\"https://arxiv.org/abs/2310.09089\" target=\"_blank\" rel=\"noopener\">Qilin-Med</a>. Strong benchmark results often said little about how a system would perform in practice, which led me to study how evaluations are designed and what claims they can support. In reviews of health care AI (<a href=\"https://pubmed.ncbi.nlm.nih.gov/40948070/\" target=\"_blank\" rel=\"noopener\">World Psychiatry</a>, <a href=\"https://www.nature.com/articles/s41746-025-01611-4\" target=\"_blank\" rel=\"noopener\">npj Digital Medicine</a>), we found that only 16% of studies on LLM-based mental health chatbots tested clinical efficacy. We then developed <a href=\"https://ai.jmir.org/2025/1/e69006\" target=\"_blank\" rel=\"noopener\">HAICEF</a>, a framework that defines what to evaluate in health care chatbots.",
+    "My dissertation uses study design and causal inference from clinical research. It examines when existing data can stand in for a randomized comparison, using <a href=\"projects/real-world-medical-applications/#longitudinal-data\">external controls and digital twins</a> in ALS trials. I apply the same methods to agentic systems. <a href=\"https://arxiv.org/abs/2609.23806\" target=\"_blank\" rel=\"noopener\">WorkWorlds</a> and <a href=\"https://arxiv.org/abs/2605.23262\" target=\"_blank\" rel=\"noopener\">Designing Benchmarks for Knowledge Work</a> examine how evaluation design changes the score, <a href=\"https://aclanthology.org/2026.aacl-long.63/\" target=\"_blank\" rel=\"noopener\">CARE-Bench</a> tests if models ask for missing information before giving triage advice, and <a href=\"https://arxiv.org/abs/2611.23216\" target=\"_blank\" rel=\"noopener\">a natural experiment on GitHub</a> tests if higher-scoring coding models get more work done.",
+    "<small><a href=\"https://scholar.google.com/citations?user=1uaV0JEAAAAJ&hl=en\" target=\"_blank\" rel=\"noopener\">Google Scholar</a>: 3,900+ citations, h-index 29, i10-index 39 (Dec 2026)</small>"
+  ],
   "research": [
     {
       "area": "LLM & Agent Development",
       "description": "Methods and systems for language models and agents.",
       "publications": [
+        {
+          "title": "Prediction of early-stage melanoma recurrence using clinical and histopathologic features",
+          "url": "https://doi.org/10.1038/s41698-022-00321-4",
+          "authors": "Wan G, Nguyen N, Liu F, DeSimone MS, Leung BW, ... , <strong>Hua Y</strong>, ... , Yu KH, Semenov YR",
+          "venue": "<em>npj Precision Oncology</em> 6:79 (2022)",
+          "description": "We used 36 clinical and histopathologic features from electronic health records to predict recurrence in 1,720 early-stage melanomas from Mass General Brigham and Dana-Farber.",
+          "topics": [
+            "Medicine"
+          ]
+        },
+        {
+          "title": "Annotating the Tweebank Corpus on Named Entity Recognition and Building NLP Models for Social Media Analysis",
+          "url": "https://aclanthology.org/2022.lrec-1.780/",
+          "authors": "Jiang H*, <strong>Hua Y*</strong>, Beeferman D, Roy D (*co-first)",
+          "venue": "<em>LREC</em> 2022, pp. 7199–7208",
+          "description": "We annotated named entities on the Tweebank corpus and built NLP models for analyzing social media text.",
+          "figure": {
+            "src": "files/img/papers/tweebank.png",
+            "alt": "Tweebank named entity recognition annotation and models"
+          },
+          "topics": [
+            "LLM - Application"
+          ]
+        },
         {
           "title": "DeKeyNLU: Enhancing Natural Language to SQL Generation through Task Decomposition and Keyword Extraction",
           "url": "https://aclanthology.org/2025.findings-emnlp.1312/",
@@ -3282,7 +3480,7 @@
         {
           "title": "From Posts to Timelines: Modeling Mental Health Dynamics from Social Media Timelines with Hybrid LLMs",
           "url": "https://aclanthology.org/2025.clpsych-1.21/",
-          "authors": "Zhou P, <strong>Hua Y</strong>, et al.",
+          "authors": "Wang Z, Na H, Gao R, Ma J, <strong>Hua Y</strong>, Chen L, Wang W",
           "venue": "<em>CLPsych at ACL</em> 2025, pp. 249–255",
           "description": "We combine classification and generation to identify adaptive and maladaptive evidence, predict well-being, and summarize changes across social-media timelines. The generative approach better captures longitudinal context, showing the value of evaluating mental-health language at the timeline level instead of treating posts as isolated observations.",
           "figure": {
@@ -3382,7 +3580,7 @@
           "title": "Identifying psychosis episodes in psychiatric admission notes via rule-based methods, machine learning, and pre-trained language models",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10984080/",
           "authors": "<strong>Hua Y</strong>, Blackley S.V., Shinn A.K., Skinner J.P., Moran L.V., Zhou L.",
-          "venue": "<em>Translational Psychiatry</em>; Accepted (2025)",
+          "venue": "<em>Translational Psychiatry</em> 15:520 (2025)",
           "description": "This study systematically compares rule-based, machine learning, and transformer-based NLP approaches for identifying psychosis from 4,629 psychiatric admission notes at McLean Hospital (2005–2019). We introduce a keyword-assisted pipeline that first filters notes using expert-curated psychosis terms, then applies TF-IDF + XGBoost and fine-tuned BERT models for classification. We demonstrate how keyword preselection reduces noise, enables analysis of long clinical texts, and provides a reproducible framework for automating psychosis detection from unstructured EHR data.",
           "figure": {
             "src": "files/img/papers/pub21.jpg",
@@ -3491,6 +3689,36 @@
       "description": "Benchmarks and evaluation for models and agents.",
       "publications": [
         {
+          "title": "METS-CoV: A Dataset of Medical Entity and Targeted Sentiment on COVID-19 Related Tweets",
+          "url": "https://arxiv.org/abs/2209.13773",
+          "authors": "Zhou P, Wang Z, Chong D, Guo Z, <strong>Hua Y</strong>, Su Z, Teng Z, Wu J, Yang J",
+          "venue": "<em>NeurIPS</em> 2022 (Datasets and Benchmarks Track), pp. 21916–21932",
+          "description": "We release 10,000 COVID-19 tweets annotated with seven types of entities (including disease, drug, symptom and vaccine) and targeted sentiment.",
+          "topics": [
+            "Benchmarks"
+          ]
+        },
+        {
+          "title": "Higher-Scoring Coding Models Did Not Get More Work Done",
+          "url": "https://arxiv.org/abs/2611.23216",
+          "authors": "<strong>Hua Y</strong>",
+          "venue": "<em>arXiv preprint</em> arXiv:2611.23216 (2026)",
+          "description": "We used the suspension of a coding model as a natural experiment to check if benchmark gains show up in real GitHub pull requests. We compared 297 developers who used the model with 8,908 developers who kept using another model. Having access to the model changed the 7-day merge rate by 1.4 percentage points (95% CI −1.4 to +4.3), which was not statistically significant.",
+          "topics": [
+            "Agents"
+          ]
+        },
+        {
+          "title": "LLMs for Medical Consultation Are Evaluated Too Late: The Preformulation Gap",
+          "url": "https://arxiv.org/abs/2608.17330",
+          "authors": "<strong>Hua Y</strong>, Ayubcha C, Na H, Lian L, Gorenshtein A, Barash Y, Klang E",
+          "venue": "<em>arXiv preprint</em> arXiv:2608.17330 (2026)",
+          "description": "LLMs for medical consultation are usually tested after the clinical problem is already clear, while real consultations often start with a vague concern. Physicians wrote four multi-turn cases, and we looked at what three models do at first contact. Without instruction, models gave self-care advice before any patient answer in 9 of 12 case-model pairs.",
+          "topics": [
+            "Medicine"
+          ]
+        },
+        {
           "title": "WorkWorlds: Evaluating Agents in a Company Built Before the Task",
           "url": "https://arxiv.org/abs/2609.23806",
           "authors": "<strong>Hua Y</strong>, Lian L",
@@ -3520,9 +3748,9 @@
         },
         {
           "title": "CARE-Bench: Benchmarking Patient-Facing LLM Triage",
-          "url": "https://arxiv.org/abs/2608.03731",
+          "url": "https://aclanthology.org/2026.aacl-long.63/",
           "authors": "<strong>Hua Y</strong>, Na H, Ayubcha C",
-          "venue": "<em>arXiv preprint</em> arXiv:2608.03731 (2026)",
+          "venue": "<em>AACL</em> 2026 (Long Papers)",
           "description": "We introduce CARE-Bench, a source-grounded benchmark for sequential patient-facing triage across four current actions: ask for clarification, self-care, nonurgent care, or urgent escalation, with 500 cases and 1,059 labeled disclosure prefixes. Across 11 models on 269 held-out rounds, unprompted macro-F1 ranges from 31.2 to 50.4 and prompted from 46.9 to 63.4; even after prompting, models often recommend care before clarifying, preserving the ask-for-information step in only 33.5% of those cases.",
           "figure": {
             "src": "files/img/papers/care-bench.png",
@@ -3769,6 +3997,16 @@
       "description": "Surveys and reviews of AI in medicine and mental health.",
       "publications": [
         {
+          "title": "The evolving field of digital mental health: current evidence and implementation issues for smartphone apps, generative artificial intelligence, and virtual reality",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12079407/",
+          "authors": "Torous J, Linardon J, Goldberg SB, Sun S, Bell I, Nicholas J, Hassan L, <strong>Hua Y</strong>, Milton A, Firth J",
+          "venue": "<em>World Psychiatry</em> 24(2):156–174 (2025)",
+          "description": "This review covers the evidence and implementation issues for smartphone apps, generative AI and virtual reality in mental health care.",
+          "topics": [
+            "Mental Health"
+          ]
+        },
+        {
           "title": "Advancing Mental Health Research With AI",
           "url": "https://shop.elsevier.com/books/artificial-intelligence-in-behavioral-and-mental-health-care/luxton/978-0-443-33151-0",
           "authors": "<strong>Hua Y</strong>, Torous J",
@@ -3859,9 +4097,9 @@
         {
           "title": "Charting the evolution of AI mental health chatbots: from rule-based to large language models",
           "url": "https://pubmed.ncbi.nlm.nih.gov/40948070/",
-          "authors": "<strong>Hua Y</strong>, Siddals S, Ma Z, Galatzer-Levy I, Xia W, Hau C, Na H, Flathers M, Linardon J, Ayubcha C, Torous J",
-          "venue": "<em>World Psychiatry</em> 24:383:394 (2025)",
-          "description": "This systematic review of 160 studies (2020–2024) maps the evolution of mental health chatbots across three architectural paradigms: rule-based, machine learning-based, and large language model-based systems, and three evaluation tiers: technical validation, pilot feasibility, and clinical efficacy. It reviews chatbot functions (emotional support, therapy, education, assessment), target conditions (depression, anxiety, general well-being), evaluation outcomes (usability, clinical benefit, safety), and participant types. While LLM-based systems now dominate technical research, 77% of studies remained at early validation and 16% reached clinical-efficacy testing; most clinically tested chatbots remain rule-based.",
+          "authors": "<strong>Hua Y*</strong>, Siddals S*, Ma Z, Galatzer-Levy I, Xia W, Hau C, Na H, Flathers M, Linardon J, Ayubcha C, Torous J (*co-first)",
+          "venue": "<em>World Psychiatry</em> 24(3):383–394 (2025)",
+          "description": "This systematic review of 160 studies (2020–2024) maps the evolution of mental health chatbots across three architectural paradigms: rule-based, machine learning-based, and large language model-based systems, and three evaluation tiers: technical validation, pilot feasibility, and clinical efficacy. It reviews chatbot functions (emotional support, therapy, education, assessment), target conditions (depression, anxiety, general well-being), evaluation outcomes (usability, clinical benefit, safety), and participant types. While LLM-based systems now dominate technical research, only 16% of the LLM studies tested clinical efficacy and 77% were still in early validation.",
           "figure": {
             "src": "files/img/papers/pub2.jpg",
             "alt": "AI mental health chatbot evolution figure"
@@ -4098,11 +4336,22 @@
       "theme": "blue",
       "icon": "clipboard",
       "metrics": [
-        { "value": "10+", "label": "Benchmarks &amp;<br>Frameworks", "icon": "database" },
-        { "value": "30+", "label": "Models<br>Evaluated", "icon": "users" },
-        { "value": "15+", "label": "Evaluation<br>Papers", "icon": "book" }
+        {
+          "value": "10+",
+          "label": "Benchmarks &amp;<br>Frameworks",
+          "icon": "database"
+        },
+        {
+          "value": "30+",
+          "label": "Models<br>Evaluated",
+          "icon": "users"
+        },
+        {
+          "value": "15+",
+          "label": "Evaluation<br>Papers",
+          "icon": "book"
+        }
       ],
-
       "examples": [
         {
           "label": "Biopharma Bench v0.2",
@@ -4115,8 +4364,13 @@
           "external": true
         },
         {
+          "label": "Coding models and pull requests",
+          "url": "https://arxiv.org/abs/2611.23216",
+          "external": true
+        },
+        {
           "label": "CARE-Bench",
-          "url": "https://arxiv.org/abs/2608.03731",
+          "url": "https://aclanthology.org/2026.aacl-long.63/",
           "external": true
         },
         {
@@ -4138,14 +4392,85 @@
           "label": "HAICEF",
           "url": "https://ai.jmir.org/2025/1/e69006",
           "external": true
+        }
+      ],
+      "overviewUrl": "projects/real-world-agent-safety/"
+    },
+    {
+      "title": "Benchmarks and Datasets",
+      "summary": "Benchmarks and annotated datasets for medicine, finance, web browsing, psychology, and social media.",
+      "theme": "blue",
+      "icon": "monitor",
+      "examples": [
+        {
+          "label": "CMExam",
+          "url": "https://github.com/williamliujl/CMExam",
+          "external": true
         },
         {
           "label": "BrowseComp-ZH",
           "url": "https://arxiv.org/abs/2504.19314",
           "external": true
+        },
+        {
+          "label": "FinTextQA",
+          "url": "https://aclanthology.org/2024.acl-long.328/",
+          "external": true
+        },
+        {
+          "label": "ClinicBench",
+          "url": "https://aclanthology.org/2024.emnlp-main.759/",
+          "external": true
+        },
+        {
+          "label": "PsyDefConv",
+          "url": "https://aclanthology.org/2026.findings-acl.708/",
+          "external": true
+        },
+        {
+          "label": "METS-CoV",
+          "url": "https://arxiv.org/abs/2209.13773",
+          "external": true
+        },
+        {
+          "label": "Tweebank-NER",
+          "url": "https://aclanthology.org/2022.lrec-1.780/",
+          "external": true
         }
-      ],
-      "overviewUrl": "projects/real-world-agent-safety/"
+      ]
+    },
+    {
+      "title": "Language Model Training and Fine-Tuning",
+      "summary": "Continued pretraining, supervised fine-tuning, preference optimization, and cross-lingual transfer.",
+      "theme": "blue",
+      "icon": "monitor",
+      "examples": [
+        {
+          "label": "Qilin-Med",
+          "url": "https://arxiv.org/abs/2310.09089",
+          "external": true
+        },
+        {
+          "label": "Qilin-Med-VL",
+          "url": "https://arxiv.org/abs/2310.17956",
+          "external": true
+        },
+        {
+          "label": "Medical QA fine-tuning",
+          "url": "https://arxiv.org/abs/2311.00204",
+          "external": true
+        },
+        {
+          "label": "GreenPLM",
+          "url": "https://doi.org/10.24963/ijcai.2023/698",
+          "external": true
+        },
+        {
+          "label": "DeKeyNLU",
+          "url": "https://aclanthology.org/2025.findings-emnlp.1312/",
+          "external": true
+        }
+      ]
     },
     {
       "title": "AI for Real-World Health Data",
@@ -4153,9 +4478,21 @@
       "theme": "green",
       "icon": "monitor",
       "metrics": [
-        { "value": "15+", "label": "Data Studies", "icon": "document" },
-        { "value": "190K+", "label": "Individuals<br>Analyzed", "icon": "users" },
-        { "value": "8+", "label": "Clinical Areas<br>Studied", "icon": "pulse" }
+        {
+          "value": "15+",
+          "label": "Data Studies",
+          "icon": "document"
+        },
+        {
+          "value": "190K+",
+          "label": "Individuals<br>Analyzed",
+          "icon": "users"
+        },
+        {
+          "value": "8+",
+          "label": "Clinical Areas<br>Studied",
+          "icon": "pulse"
+        }
       ],
       "examples": [
         {
@@ -4272,6 +4609,7 @@
 			renderIntroduction(data.introduction);
 			renderNews(data.news, data.newsSpotlight);
 			renderProjects(data.projects, data.projectsIntro, data.projectsCta);
+			document.getElementById('research-overview').innerHTML = data.researchOverview.map(p => `<p>${p}</p>`).join('');
 			renderResearch(data.research);
 			adjustFigureHeights();
 			renderTalks(data.talks);
@@ -4878,7 +5216,7 @@
 					</div>
 				`;
 			} else {
-				html += `<div class="publication-figure publication-figure-placeholder">Figure forthcoming</div>`;
+				html = html.replace('publication-item"', 'publication-item no-figure"');
 			}
 
 			html += '</div>';
