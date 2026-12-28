@@ -1258,10 +1258,11 @@
 					<h3 class="section-title centered">Research</h3>
 					<div id="research-overview"><!-- prerendered: edit the site-data JSON, then run scripts/prerender.mjs -->
 				<ol class="research-story">
-					<li><h4>NLP benchmarks and models</h4><p>I started in NLP. I built benchmarks for medical exams, clinical decisions, finance, and web browsing, trained language models for medicine, and used NLP to study patient records and COVID-19 tweets. The models scored higher each year, and the scores still could not tell us if a model would help in practice.</p><p class="research-story-more"><button type="button" data-open-area="NLP Benchmarks &amp; Models">See the 36 papers</button></p></li>
-					<li><h4>How health care AI is evaluated</h4><p>The question matters most in health care, so I reviewed how language models and chatbots are used and tested there, mostly in mental health. Most LLM chatbots in mental health were only tested at an early stage, and there was no shared standard for what to test. We built HAICEF, a framework that lists what to check for safety, trustworthiness, usefulness, and design. We also tested if medical chatbots ask enough before they give advice.</p><p class="research-story-more"><button type="button" data-open-area="Health Care AI Evaluation">See the 12 papers</button></p></li>
-					<li><h4>Methods from clinical trials</h4><p>Knowing what to test is not enough, because testing real outcomes is slow and expensive. Clinical trials have the same problem, and medicine has methods to use existing data in place of a randomized comparison. I have worked on clinical studies of ALS, myasthenia gravis, lupus nephritis, and melanoma, and my dissertation studies two of these methods, external controls and digital twins, in <a href="projects/real-world-medical-applications/#longitudinal-data">ALS trials</a>.</p><p class="research-story-more"><button type="button" data-open-area="Clinical Studies">See the 4 papers</button></p></li>
-					<li><h4>Evaluation for real work</h4><p>Agentic systems make the first problem bigger, since they take many steps in environments that people build for them. I now use study design and causal inference to evaluate them on real work, e.g., if higher-scoring coding models get more work done, and how much the environment changes the score.</p><p class="research-story-more"><button type="button" data-open-area="Evaluation for Real Work">See the 5 papers</button></p></li>
+					<li><h4>NLP benchmarks and models</h4><p>I started in NLP, building benchmarks and training language models for medicine. CMExam, our medical exam benchmark, already went beyond BLEU and ROUGE: medical experts also read the models' explanations and checked if they were right.</p><p class="research-story-more"><button type="button" data-open-area="NLP Benchmarks &amp; Models" data-open-topic="">See the 36 papers</button></p></li>
+					<li><h4>Models on real clinical data</h4><p>Then I worked with real clinical tasks and patient records, and the results were very different. Models that matched humans on closed-ended medical questions fell behind on real tasks such as treatment recommendation and summarizing long records. The benchmarks we were building were disconnected from how models are used.</p><p class="research-story-more"><button type="button" data-open-area="NLP Benchmarks &amp; Models" data-open-topic="Patient Records">See the 7 papers</button></p></li>
+					<li><h4>How health care AI is evaluated</h4><p>So I reviewed how health care AI is evaluated, and found the same problem. Most LLM chatbots in mental health were only tested at an early stage, and there was no shared standard for what to test. We built HAICEF, a framework that lists what to check for safety, trustworthiness, usefulness, and design.</p><p class="research-story-more"><button type="button" data-open-area="Health Care AI Evaluation" data-open-topic="">See the 12 papers</button></p></li>
+					<li><h4>Clinical studies and epidemiology</h4><p>I have also worked on clinical and epidemiological studies all along, e.g., in ALS, myasthenia gravis, lupus nephritis, and melanoma. Medicine has used study design for decades to find out if something works in real patients. My dissertation studies two of these methods, external controls and digital twins, in <a href="projects/real-world-medical-applications/#longitudinal-data">ALS trials</a>.</p><p class="research-story-more"><button type="button" data-open-area="Clinical Studies" data-open-topic="">See the 4 papers</button></p></li>
+					<li><h4>Back to benchmarks: evaluation for real work</h4><p>Now I bring these methods back to AI, to change how benchmarks are built and used. We build the work environment before the tasks, define what work a benchmark stands for, and use causal inference to check if higher-scoring models get more real work done.</p><p class="research-story-more"><button type="button" data-open-area="Evaluation for Real Work" data-open-topic="">See the 5 papers</button></p></li>
 				</ol></div>
 					<h3 class="section-title centered">Publications</h3>
 					<div id="research-content"><!-- prerendered: edit the site-data JSON, then run scripts/prerender.mjs -->
@@ -3833,22 +3834,28 @@
       {
         "title": "NLP benchmarks and models",
         "tab": "NLP Benchmarks & Models",
-        "text": "I started in NLP. I built benchmarks for medical exams, clinical decisions, finance, and web browsing, trained language models for medicine, and used NLP to study patient records and COVID-19 tweets. The models scored higher each year, and the scores still could not tell us if a model would help in practice."
+        "text": "I started in NLP, building benchmarks and training language models for medicine. CMExam, our medical exam benchmark, already went beyond BLEU and ROUGE: medical experts also read the models' explanations and checked if they were right."
+      },
+      {
+        "title": "Models on real clinical data",
+        "tab": "NLP Benchmarks & Models",
+        "topic": "Patient Records",
+        "text": "Then I worked with real clinical tasks and patient records, and the results were very different. Models that matched humans on closed-ended medical questions fell behind on real tasks such as treatment recommendation and summarizing long records. The benchmarks we were building were disconnected from how models are used."
       },
       {
         "title": "How health care AI is evaluated",
         "tab": "Health Care AI Evaluation",
-        "text": "The question matters most in health care, so I reviewed how language models and chatbots are used and tested there, mostly in mental health. Most LLM chatbots in mental health were only tested at an early stage, and there was no shared standard for what to test. We built HAICEF, a framework that lists what to check for safety, trustworthiness, usefulness, and design. We also tested if medical chatbots ask enough before they give advice."
+        "text": "So I reviewed how health care AI is evaluated, and found the same problem. Most LLM chatbots in mental health were only tested at an early stage, and there was no shared standard for what to test. We built HAICEF, a framework that lists what to check for safety, trustworthiness, usefulness, and design."
       },
       {
-        "title": "Methods from clinical trials",
-        "text": "Knowing what to test is not enough, because testing real outcomes is slow and expensive. Clinical trials have the same problem, and medicine has methods to use existing data in place of a randomized comparison. I have worked on clinical studies of ALS, myasthenia gravis, lupus nephritis, and melanoma, and my dissertation studies two of these methods, external controls and digital twins, in <a href=\"projects/real-world-medical-applications/#longitudinal-data\">ALS trials</a>.",
-        "tab": "Clinical Studies"
+        "title": "Clinical studies and epidemiology",
+        "tab": "Clinical Studies",
+        "text": "I have also worked on clinical and epidemiological studies all along, e.g., in ALS, myasthenia gravis, lupus nephritis, and melanoma. Medicine has used study design for decades to find out if something works in real patients. My dissertation studies two of these methods, external controls and digital twins, in <a href=\"projects/real-world-medical-applications/#longitudinal-data\">ALS trials</a>."
       },
       {
-        "title": "Evaluation for real work",
+        "title": "Back to benchmarks: evaluation for real work",
         "tab": "Evaluation for Real Work",
-        "text": "Agentic systems make the first problem bigger, since they take many steps in environments that people build for them. I now use study design and causal inference to evaluate them on real work, e.g., if higher-scoring coding models get more work done, and how much the environment changes the score."
+        "text": "Now I bring these methods back to AI, to change how benchmarks are built and used. We build the work environment before the tasks, define what work a benchmark stands for, and use causal inference to check if higher-scoring models get more real work done."
       }
     ]
   },
@@ -5548,16 +5555,19 @@
 		}
 
 		function renderResearchGuide(guide, research) {
-			const paperCount = tab => research.find(area => area.area === tab).publications.length;
+			const paperCount = s => research.find(area => area.area === s.tab).publications.filter(pub => !s.topic || (pub.topics || []).includes(s.topic)).length;
 			document.getElementById('research-overview').innerHTML = `
 				<ol class="research-story">${guide.steps.map(s => `
-					<li><h4>${s.title}</h4><p>${s.text}</p><p class="research-story-more"><button type="button" data-open-area="${escapeHtml(s.tab)}">See the ${paperCount(s.tab)} papers</button></p></li>`).join('')}
+					<li><h4>${s.title}</h4><p>${s.text}</p><p class="research-story-more"><button type="button" data-open-area="${escapeHtml(s.tab)}" data-open-topic="${escapeHtml(s.topic || '')}">See the ${paperCount(s)} papers</button></p></li>`).join('')}
 				</ol>`;
 			document.querySelectorAll('[data-open-area]').forEach(button => button.addEventListener('click', () => {
 				const tab = [...document.querySelectorAll('.pub-subarea-tab')].find(t => t.textContent.trim() === button.dataset.openArea);
 				if (!tab) return;
 				tab.click();
 				const more = document.querySelector('.pub-subarea-panel:not([hidden]) .fold-toggle[aria-expanded="false"]');
+				const panel = document.querySelector('.pub-subarea-panel:not([hidden])');
+				const filter = [...panel.querySelectorAll('[data-filter-value]')].find(b => b.dataset.filterValue === (button.dataset.openTopic || 'all'));
+				if (filter && filter.getAttribute('aria-pressed') !== 'true') filter.click();
 				if (more && !more.hidden) more.click();
 				tab.scrollIntoView({ block: 'center' });
 			}));
