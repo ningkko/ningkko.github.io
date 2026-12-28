@@ -251,6 +251,9 @@
 		.research-topic-discourse { background: #eaf3fb; border-color: #9fc3df; color: #245879; }
 		.research-topic-sentiment { background: #fff6e8; border-color: #e2c48a; color: #7a5620; }
 		.research-topic-equity { background: #f2ecf8; border-color: #c6addb; color: #65457d; }
+		.research-topic-recommendation { background: #f7f0f3; border-color: #d4b0bf; color: #6d3f52; }
+		.research-topic-epidemiology { background: #fff6e8; border-color: #e2c48a; color: #7a5620; }
+		.research-topic-neuroimaging { background: #eaf3fb; border-color: #9fc3df; color: #245879; }
 		.research-topic-prediction { background: #eef2f5; border-color: #b5c2cc; color: #40505d; }
 		.publication-figure-placeholder { min-height: 150px; border: 1px dashed #b8c2ca; border-radius: 0.35rem; background: #f7f9fa; color: #6b7780; display: flex; align-items: center; justify-content: center; padding: 1rem; text-align: center; font-size: 0.9rem; }
 		.talk-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; margin: 0 0 1.1rem; color: #6b7780; font-size: 0.82rem; }
@@ -1007,6 +1010,7 @@
 		.research-story h4 { margin: 0 0 0.25rem; font-size: 1rem; font-weight: 600; line-height: 1.5; }
 		#research-overview .research-story p { margin: 0; }
 		.research-story button { padding: 0; border: 0; border-bottom: 1px solid #c4c8ce; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+		#research-overview .research-story-more { margin-top: 0.2rem; font-size: 0.88rem; }
 		.research-story button:hover { color: var(--klein, #0044FF); }
 	</style>
 
@@ -1233,22 +1237,23 @@
 					<h3 class="section-title centered">Research</h3>
 					<div id="research-overview"><!-- prerendered: edit the site-data JSON, then run scripts/prerender.mjs -->
 				<ol class="research-story">
-					<li><h4><button type="button" data-open-area="NLP Benchmarks &amp; Models">NLP benchmarks and models</button></h4><p>I started in NLP, building benchmarks such as <a href="https://github.com/williamliujl/CMExam" target="_blank" rel="noopener">CMExam</a> and training language models for medicine, clinical notes, and social media. The models scored higher each year, and the scores still could not tell us if a model would help in practice.</p></li>
-					<li><h4><button type="button" data-open-area="Health Care AI Evaluation">How health care AI is evaluated</button></h4><p>The question matters most in health care, so I reviewed how AI is evaluated there (<a href="https://pubmed.ncbi.nlm.nih.gov/40948070/" target="_blank" rel="noopener">World Psychiatry</a>, <a href="https://www.nature.com/articles/s41746-025-01611-4" target="_blank" rel="noopener">npj Digital Medicine</a>). Most LLM chatbots in mental health were only tested at an early stage, and there was no shared standard for what to test. We built <a href="https://ai.jmir.org/2025/1/e69006" target="_blank" rel="noopener">HAICEF</a> to define it.</p></li>
-					<li><h4>Methods from clinical trials</h4><p>Knowing what to test is not enough, because testing real outcomes is slow and expensive. Clinical trials have the same problem, and medicine has methods to use existing data in place of a randomized comparison. My dissertation studies two of them, external controls and digital twins, in <a href="projects/real-world-medical-applications/#longitudinal-data">ALS trials</a>.</p></li>
-					<li><h4><button type="button" data-open-area="Evaluation for Real Work">Evaluation for real work</button></h4><p>Agentic systems make the first problem bigger, since they take many steps in environments that people build for them. I now use study design and causal inference to evaluate them on real work, e.g., if <a href="https://arxiv.org/abs/2611.23216" target="_blank" rel="noopener">higher-scoring coding models</a> get more work done, and how much <a href="https://arxiv.org/abs/2609.23806" target="_blank" rel="noopener">the environment</a> changes the score.</p></li>
-				</ol>
-				<p><small><a href="https://scholar.google.com/citations?user=1uaV0JEAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>: 3,900+ citations, h-index 29, i10-index 39 (Dec 2026)</small></p></div>
-					<h3 class="section-title centered">Selected Publications</h3>
+					<li><h4>NLP benchmarks and models</h4><p>I started in NLP. I built benchmarks for medical exams, clinical decisions, finance, and web browsing, trained language models for medicine, and used NLP to study patient records and COVID-19 tweets. The models scored higher each year, and the scores still could not tell us if a model would help in practice.</p><p class="research-story-more"><button type="button" data-open-area="NLP Benchmarks &amp; Models">See the 41 papers</button></p></li>
+					<li><h4>How health care AI is evaluated</h4><p>The question matters most in health care, so I reviewed how language models and chatbots are used and tested there, mostly in mental health. Most LLM chatbots in mental health were only tested at an early stage, and there was no shared standard for what to test. We built HAICEF, a framework that lists what to check for safety, trustworthiness, usefulness, and design.</p><p class="research-story-more"><button type="button" data-open-area="Health Care AI Evaluation">See the 10 papers</button></p></li>
+					<li><h4>Methods from clinical trials</h4><p>Knowing what to test is not enough, because testing real outcomes is slow and expensive. Clinical trials have the same problem, and medicine has methods to use existing data in place of a randomized comparison. I have worked on clinical studies of ALS, myasthenia gravis, lupus nephritis, and melanoma, and my dissertation studies two of these methods, external controls and digital twins, in <a href="projects/real-world-medical-applications/#longitudinal-data">ALS trials</a>.</p><p class="research-story-more"><button type="button" data-open-area="Clinical Studies">See the 8 papers</button></p></li>
+					<li><h4>Evaluation for real work</h4><p>Agentic systems make the first problem bigger, since they take many steps in environments that people build for them. I now use study design and causal inference to evaluate them on real work, e.g., if higher-scoring coding models get more work done, how much the environment changes the score, and if medical chatbots ask enough before they give advice.</p><p class="research-story-more"><button type="button" data-open-area="Evaluation for Real Work">See the 6 papers</button></p></li>
+				</ol></div>
+					<h3 class="section-title centered">Publications</h3>
 					<div id="research-content"><!-- prerendered: edit the site-data JSON, then run scripts/prerender.mjs -->
 				<div class="pub-subarea-tabs" role="tablist" aria-label="Publication sections">
 				<button class="pub-subarea-tab" type="button" role="tab" id="pub-subarea-tab-0" aria-controls="pub-subarea-panel-0" aria-selected="true">NLP Benchmarks &amp; Models</button>
 			
 				<button class="pub-subarea-tab" type="button" role="tab" id="pub-subarea-tab-1" aria-controls="pub-subarea-panel-1" aria-selected="false">Health Care AI Evaluation</button>
 			
-				<button class="pub-subarea-tab" type="button" role="tab" id="pub-subarea-tab-2" aria-controls="pub-subarea-panel-2" aria-selected="false">Evaluation for Real Work</button>
+				<button class="pub-subarea-tab" type="button" role="tab" id="pub-subarea-tab-2" aria-controls="pub-subarea-panel-2" aria-selected="false">Clinical Studies</button>
 			
-				<button class="pub-subarea-tab" type="button" role="tab" id="pub-subarea-tab-3" aria-controls="pub-subarea-panel-3" aria-selected="false">View all</button>
+				<button class="pub-subarea-tab" type="button" role="tab" id="pub-subarea-tab-3" aria-controls="pub-subarea-panel-3" aria-selected="false">Evaluation for Real Work</button>
+			
+				<button class="pub-subarea-tab" type="button" role="tab" id="pub-subarea-tab-4" aria-controls="pub-subarea-panel-4" aria-selected="false">View all</button>
 			</div>
 				
 				<div class="pub-subarea-panel research-area" id="pub-subarea-panel-0" role="tabpanel" aria-labelledby="pub-subarea-tab-0" data-filter-mode="topic">
@@ -1256,7 +1261,7 @@
 					
 					<div class="research-topic-legend" role="group" aria-label="Filter NLP Benchmarks &amp; Models publications by topic">
 						<button class="research-topic research-topic-all" type="button" data-filter-value="all" aria-pressed="true">All</button>
-						<button class="research-topic research-topic-benchmarks" type="button" data-filter-value="Benchmarks" aria-pressed="false">Benchmarks</button><button class="research-topic research-topic-social-media" type="button" data-filter-value="Social Media" aria-pressed="false">Social Media</button><button class="research-topic research-topic-agents" type="button" data-filter-value="Agents" aria-pressed="false">Agents</button><button class="research-topic research-topic-llm-application" type="button" data-filter-value="LLM - Application" aria-pressed="false">LLM - Application</button><button class="research-topic research-topic-mental-health" type="button" data-filter-value="Mental Health" aria-pressed="false">Mental Health</button><button class="research-topic research-topic-llm-foundation" type="button" data-filter-value="LLM - Foundation" aria-pressed="false">LLM - Foundation</button><button class="research-topic research-topic-medicine" type="button" data-filter-value="Medicine" aria-pressed="false">Medicine</button>
+						<button class="research-topic research-topic-benchmarks" type="button" data-filter-value="Benchmarks" aria-pressed="false">Benchmarks</button><button class="research-topic research-topic-social-media" type="button" data-filter-value="Social Media" aria-pressed="false">Social Media</button><button class="research-topic research-topic-mental-health" type="button" data-filter-value="Mental Health" aria-pressed="false">Mental Health</button><button class="research-topic research-topic-llm-application" type="button" data-filter-value="LLM - Application" aria-pressed="false">LLM - Application</button><button class="research-topic research-topic-agents" type="button" data-filter-value="Agents" aria-pressed="false">Agents</button><button class="research-topic research-topic-other" type="button" data-filter-value="Other" aria-pressed="false">Other</button><button class="research-topic research-topic-llm-foundation" type="button" data-filter-value="LLM - Foundation" aria-pressed="false">LLM - Foundation</button><button class="research-topic research-topic-recommendation" type="button" data-filter-value="Recommendation" aria-pressed="false">Recommendation</button>
 					</div>
 				
 					
@@ -1312,6 +1317,33 @@
 						<img src="files/img/papers/nutraceutical.png" alt="Temporal distribution of nutraceutical-related posts by month, with an October 2024 spike" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
+				<div class="publication-item no-figure" data-publication-topics="Benchmarks">
+					<div class="publication-content">
+						<h5 class="publication-title"><strong><a href="https://aclanthology.org/2026.bionlp-1.75/" target="_blank" rel="noopener">Overview of the PsyDefDetect Shared Task at BioNLP 2026: Detecting Levels of Psychological Defense Mechanisms in Supportive Conversations</a></strong></h5>
+						<p class="publication-authors">Na H, Wang Z, Chen Z, <strong>Hua Y</strong>, Gao R, Yang K, Chen L, Wang W, Ji S, Torous J, Ananiadou S</p>
+						<p class="publication-venue"><em>BioNLP</em> 2026, pp. 932–943</p>
+						<p class="publication-desc">A shared task on classifying psychological defense levels in emotional support dialogues, with 172 participants and 563 submissions. The best system reached a macro F1 of 0.420.</p>
+						
+					</div>
+			</div>
+				<div class="publication-item no-figure" data-publication-topics="Mental Health">
+					<div class="publication-content">
+						<h5 class="publication-title"><strong><a href="https://sciety.org/articles/activity/10.31234/osf.io/pny2b_v1" target="_blank" rel="noopener">A Comprehensive Review in Unimodal and Multimodal Emotion Recognition</a></strong></h5>
+						<p class="publication-authors">Luo J, Yang Q, He J, <strong>Hua Y</strong>, Lian Z, Li Y, Song S, Wu W, et al.</p>
+						<p class="publication-venue"><em>OSF preprint</em> (2026)</p>
+						<p class="publication-desc">A review of emotion recognition from face, speech, and text, covering datasets, models, fusion methods, fairness, and evaluation.</p>
+						
+					</div>
+			</div>
+				<div class="publication-item no-figure" data-publication-topics="LLM - Application">
+					<div class="publication-content">
+						<h5 class="publication-title"><strong><a href="https://www.auajournals.org/doi/abs/10.1097/01.JU.0001191704.13236.7f.04" target="_blank" rel="noopener">Classifying Urinary Tract Dilation and Vesicoureteral Reflux: De Novo Natural Language Processing Model Versus ChatGPT</a></strong></h5>
+						<p class="publication-authors">Wang HHS, Li M, Zhang A, Nichol S, <strong>Hua Y</strong>, Estrada C</p>
+						<p class="publication-venue"><em>The Journal of Urology</em> 215(5S):e1402 (2026), abstract</p>
+						<p class="publication-desc">We trained models to classify urinary tract dilation and reflux from infant radiology reports, and compared them with ChatGPT.</p>
+						
+					</div>
+			</div>
 				<div class="publication-item" data-publication-topics="Benchmarks">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://arxiv.org/abs/2504.19314" target="_blank" rel="noopener">BrowseComp-ZH: Benchmarking Web Browsing Ability of Large Language Models in Chinese</a></strong></h5>
@@ -1416,6 +1448,24 @@
 						<img src="files/img/papers/drug-sentiment.png" alt="Workflow for extracting drug mentions, sentiment, topics, and co-occurrence networks from social media" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
+				<div class="publication-item no-figure" data-publication-topics="Benchmarks">
+					<div class="publication-content">
+						<h5 class="publication-title"><strong><a href="https://dl.acm.org/doi/10.1145/3711896.3737406" target="_blank" rel="noopener">ClimateIQA: A New Dataset and Benchmark to Advance Vision-Language Models in Meteorology Anomalies Analysis</a></strong></h5>
+						<p class="publication-authors">Chen J, Zhou P, <strong>Hua Y</strong>, Chong D, Cao M, Li Y, Chen W, Zhu B, Liang J, Yuan Z</p>
+						<p class="publication-venue"><em>KDD</em> 2025, pp. 5322–5333</p>
+						<p class="publication-desc">A visual question answering benchmark on reading weather heatmaps, with an algorithm (SPOT) that finds irregular colored regions in the maps.</p>
+						
+					</div>
+			</div>
+				<div class="publication-item no-figure" data-publication-topics="Other">
+					<div class="publication-content">
+						<h5 class="publication-title"><strong><a href="https://scholarworks.smith.edu/csc_facpubs/425" target="_blank" rel="noopener">A View of the Restaurant Script Through the Lens of Hierarchical Planning</a></strong></h5>
+						<p class="publication-authors">Macbeth JC, Roberts M, Zhang B, Badhan S, Neu M, Garg T, <strong>Hua Y</strong>, Muco M, Zhou M</p>
+						<p class="publication-venue"><em>Advances in Cognitive Systems</em> 2025, pp. 132–154</p>
+						<p class="publication-desc">We build the classic restaurant script as a hierarchical planning problem, so the same knowledge can be used for language understanding and planning.</p>
+						
+					</div>
+			</div>
 				<div class="publication-item" data-publication-topics="Benchmarks">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://aclanthology.org/2024.emnlp-main.759/" target="_blank" rel="noopener">Large language models are poor clinical decision-makers: a comprehensive benchmark</a></strong></h5>
@@ -1481,6 +1531,15 @@
 						<img src="files/img/papers/sgd-covid-health.png" alt="Symptom distributions and organ-system impacts for SGD and non-SGD users who self-report COVID-19 positive" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
+				<div class="publication-item no-figure" data-publication-topics="LLM - Application">
+					<div class="publication-content">
+						<h5 class="publication-title"><strong>Utilizing Large Language Models to Assist in the Construction of a Rare Disease Literature Network Database</strong></h5>
+						<p class="publication-authors">He G, Shi X, Cao Y, Ding J, Wu J, Duan Y, Du J, Liang Z, <strong>Hua Y</strong>, Guo J, et al.</p>
+						<p class="publication-venue"><em>OSF preprint</em> (2024)</p>
+						<p class="publication-desc">We used LLMs to help build a literature network database for rare diseases.</p>
+						
+					</div>
+			</div>
 				<div class="publication-item" data-publication-topics="Benchmarks">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://github.com/williamliujl/CMExam" target="_blank" rel="noopener">Benchmarking Large Language Models on CMExam: A Comprehensive Chinese Medical Exam Dataset</a></strong></h5>
@@ -1598,21 +1657,48 @@
 						<img src="files/img/papers/symptom-network.png" alt="COVID-19 symptom extraction, prevalence, and co-occurrence analysis workflow" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
+				<div class="publication-item no-figure" data-publication-topics="Recommendation">
+					<div class="publication-content">
+						<h5 class="publication-title"><strong><a href="https://dl.acm.org/doi/10.1145/3604915.3608766" target="_blank" rel="noopener">Rethinking Multi-Interest Learning for Candidate Matching in Recommender Systems</a></strong></h5>
+						<p class="publication-authors">Xie Y, Gao J, Zhou P, Ye Q, <strong>Hua Y</strong>, Kim JB, Wu F, Kim S</p>
+						<p class="publication-venue"><em>RecSys</em> 2023, pp. 283–293</p>
+						<p class="publication-desc">We found two training problems in multi-interest recommendation models (easy negative samples and routing collapse), and propose REMI to fix them.</p>
+						
+					</div>
+			</div>
+				<div class="publication-item no-figure" data-publication-topics="Recommendation">
+					<div class="publication-content">
+						<h5 class="publication-title"><strong><a href="https://dl.acm.org/doi/10.1145/3604915.3608786" target="_blank" rel="noopener">Equivariant Contrastive Learning for Sequential Recommendation</a></strong></h5>
+						<p class="publication-authors">Zhou P, Gao J, Xie Y, Ye Q, <strong>Hua Y</strong>, Kim J, Wang S, Kim S</p>
+						<p class="publication-venue"><em>RecSys</em> 2023, pp. 129–140</p>
+						<p class="publication-desc">A contrastive learning method for sequential recommendation that separates data augmentations that change user intent from those that do not.</p>
+						
+					</div>
+			</div>
+				<div class="publication-item no-figure" data-publication-topics="Recommendation">
+					<div class="publication-content">
+						<h5 class="publication-title"><strong><a href="https://arxiv.org/abs/2311.04199" target="_blank" rel="noopener">Exploring Recommendation Capabilities of GPT-4V(ision): A Preliminary Case Study</a></strong></h5>
+						<p class="publication-authors">Zhou P, Cao M, Huang YL, Ye Q, Zhang P, Liu J, Xie Y, <strong>Hua Y</strong>, Kim J</p>
+						<p class="publication-venue"><em>arXiv preprint</em> arXiv:2311.04199 (2023)</p>
+						<p class="publication-desc">A case study of how GPT-4V makes recommendations from images in several domains, and where it falls short.</p>
+						
+					</div>
+			</div>
+				<div class="publication-item no-figure" data-publication-topics="LLM - Application">
+					<div class="publication-content">
+						<h5 class="publication-title"><strong>Rule-based Natural Language Processing Approach to Detect Delirium on a Pre-Trained Deep Learning Model Framework</strong></h5>
+						<p class="publication-authors">Munoz R, <strong>Hua Y</strong>, Seibold EL, Ahrens E, Redaelli S, Suleiman A, et al.</p>
+						<p class="publication-venue"><em>Anesthesia &amp; Analgesia</em> 136:1028–1030 (2023), abstract</p>
+						<p class="publication-desc">A rule-based NLP approach to detect delirium, built on a pre-trained deep learning framework.</p>
+						
+					</div>
+			</div>
 				<div class="publication-item no-figure" data-publication-topics="Benchmarks">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://arxiv.org/abs/2209.13773" target="_blank" rel="noopener">METS-CoV: A Dataset of Medical Entity and Targeted Sentiment on COVID-19 Related Tweets</a></strong></h5>
 						<p class="publication-authors">Zhou P, Wang Z, Chong D, Guo Z, <strong>Hua Y</strong>, Su Z, Teng Z, Wu J, Yang J</p>
 						<p class="publication-venue"><em>NeurIPS</em> 2022 (Datasets and Benchmarks Track), pp. 21916–21932</p>
 						<p class="publication-desc">We release 10,000 COVID-19 tweets annotated with seven types of entities (including disease, drug, symptom and vaccine) and targeted sentiment.</p>
-						
-					</div>
-			</div>
-				<div class="publication-item no-figure" data-publication-topics="Medicine">
-					<div class="publication-content">
-						<h5 class="publication-title"><strong><a href="https://doi.org/10.1038/s41698-022-00321-4" target="_blank" rel="noopener">Prediction of early-stage melanoma recurrence using clinical and histopathologic features</a></strong></h5>
-						<p class="publication-authors">Wan G, Nguyen N, Liu F, DeSimone MS, Leung BW, ... , <strong>Hua Y</strong>, ... , Yu KH, Semenov YR</p>
-						<p class="publication-venue"><em>npj Precision Oncology</em> 6:79 (2022)</p>
-						<p class="publication-desc">We used 36 clinical and histopathologic features from electronic health records to predict recurrence in 1,720 early-stage melanomas from Mass General Brigham and Dana-Farber.</p>
 						
 					</div>
 			</div>
@@ -1655,6 +1741,15 @@
 						<img src="files/img/papers/lockdown-mental-health.png" alt="State-level mental-health discussion map and monthly heatmap during COVID-19 lockdowns" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
+				<div class="publication-item no-figure" data-publication-topics="LLM - Application">
+					<div class="publication-content">
+						<h5 class="publication-title"><strong>Identifying Transgender and Gender Diverse Individuals in Electronic Health Records: A Context-aware Natural Language Processing Approach</strong></h5>
+						<p class="publication-authors"><strong>Hua Y</strong>, Nguyen V, Wang L, Foer D, Zhou L</p>
+						<p class="publication-venue"><em>AMIA</em> 2022</p>
+						<p class="publication-desc">A context-aware NLP approach to identify transgender and gender diverse patients in health records, extended in our 2023 paper.</p>
+						
+					</div>
+			</div>
 				</div>
 			
 				<div class="pub-subarea-panel research-area" id="pub-subarea-panel-1" role="tabpanel" aria-labelledby="pub-subarea-tab-1" data-filter-mode="topic" hidden="">
@@ -1795,6 +1890,89 @@
 				</div>
 			
 				<div class="pub-subarea-panel research-area" id="pub-subarea-panel-2" role="tabpanel" aria-labelledby="pub-subarea-tab-2" data-filter-mode="topic" hidden="">
+					<p class="research-area-desc">Cohort studies, neuroimaging, and prediction models.</p>
+					
+					<div class="research-topic-legend" role="group" aria-label="Filter Clinical Studies publications by topic">
+						<button class="research-topic research-topic-all" type="button" data-filter-value="all" aria-pressed="true">All</button>
+						<button class="research-topic research-topic-neuroimaging" type="button" data-filter-value="Neuroimaging" aria-pressed="false">Neuroimaging</button><button class="research-topic research-topic-prediction" type="button" data-filter-value="Prediction" aria-pressed="false">Prediction</button><button class="research-topic research-topic-epidemiology" type="button" data-filter-value="Epidemiology" aria-pressed="false">Epidemiology</button>
+					</div>
+				
+					
+				<div class="publication-item no-figure" data-publication-topics="Neuroimaging">
+					<div class="publication-content">
+						<h5 class="publication-title"><strong><a href="https://jnm.snmjournals.org/content/67/supplement_1/261408.abstract" target="_blank" rel="noopener">Diagnostic Role of [18F]-FDG PET in Amyotrophic Lateral Sclerosis</a></strong></h5>
+						<p class="publication-authors">Gujral J, Gandhi O, Amanullah A, Singh S, Patil S, Lee W, <strong>Hua Y</strong>, Werner T, Revheim ME, Alavi A</p>
+						<p class="publication-venue"><em>Journal of Nuclear Medicine</em> 67(Suppl 1):261408 (2026), abstract</p>
+						<p class="publication-desc">A review of FDG PET for diagnosing ALS. It separates ALS from healthy controls well, but not from similar motor neuron diseases.</p>
+						
+					</div>
+			</div>
+				<div class="publication-item no-figure" data-publication-topics="Neuroimaging">
+					<div class="publication-content">
+						<h5 class="publication-title"><strong><a href="https://www.pet.theclinics.com/article/S1556-8598(26)00054-4/abstract" target="_blank" rel="noopener">Fluorodeoxyglucose PET Scans in the Integrative Medicine Setting</a></strong></h5>
+						<p class="publication-authors">Newberg AB, <strong>Hua Y</strong>, Ayubcha C, Monti DA</p>
+						<p class="publication-venue"><em>PET Clinics</em> (2026)</p>
+						<p class="publication-desc">A review of how brain FDG PET scans can be used in clinical care.</p>
+						
+					</div>
+			</div>
+				<div class="publication-item no-figure" data-publication-topics="Neuroimaging">
+					<div class="publication-content">
+						<h5 class="publication-title"><strong><a href="https://www.medrxiv.org/content/10.64898/2026.04.10.26350553" target="_blank" rel="noopener">Normal is All You Need: A Symmetry-Informed Inverse Learning Foundation Model for Neuroimaging Diagnostics</a></strong></h5>
+						<p class="publication-authors">Wang LS, Ayubcha C, <strong>Hua Y</strong>, Beam A</p>
+						<p class="publication-venue"><em>medRxiv preprint</em> (2026)</p>
+						<p class="publication-desc">An anomaly detection model for brain MRI, trained only on healthy scans.</p>
+						
+					</div>
+			</div>
+				<div class="publication-item no-figure" data-publication-topics="Neuroimaging">
+					<div class="publication-content">
+						<h5 class="publication-title"><strong><a href="https://advanced.onlinelibrary.wiley.com/doi/abs/10.1002/aisy.202500480" target="_blank" rel="noopener">Riemannian Geometry for the Classification of Brain States with Intracortical Brain Recordings</a></strong></h5>
+						<p class="publication-authors">Marin-Llobet A, Sánchez-Manso S, Manasanch A, Tresserras L, Zhang X, <strong>Hua Y</strong>, Zhao H, Torao-Angosto M, Sanchez-Vives MV, Dalla Porta L</p>
+						<p class="publication-venue"><em>Advanced Intelligent Systems</em> 8(2):e202500480 (2026)</p>
+						<p class="publication-desc">A geometry-based classifier of brain states from recordings inside the brain, compared with neural networks.</p>
+						
+					</div>
+			</div>
+				<div class="publication-item no-figure" data-publication-topics="Prediction">
+					<div class="publication-content">
+						<h5 class="publication-title"><strong><a href="https://onlinelibrary.wiley.com/doi/abs/10.1002/minf.202400325" target="_blank" rel="noopener">Machine Learning in Drug Development for Neurological Diseases: A Review of Blood Brain Barrier Permeability Prediction Models</a></strong></h5>
+						<p class="publication-authors">Nabi AE, Pouladvand P, Liu L, <strong>Hua Y</strong>, Ayubcha C</p>
+						<p class="publication-venue"><em>Molecular Informatics</em> 44(3):e202400325 (2025)</p>
+						<p class="publication-desc">A review of machine learning models that predict if a drug can cross the blood brain barrier.</p>
+						
+					</div>
+			</div>
+				<div class="publication-item no-figure" data-publication-topics="Epidemiology">
+					<div class="publication-content">
+						<h5 class="publication-title"><strong><a href="https://www.sciencedirect.com/science/article/pii/S0048969724054834" target="_blank" rel="noopener">PM2.5 Constituents Associated with Mortality and Kidney Failure in Childhood-Onset Lupus Nephritis: A 19-Year Cohort Study</a></strong></h5>
+						<p class="publication-authors">He G, Wang Y, Cheng C, Guo J, Lin Z, Liang Z, Jin B, Tao L, Rong L, Chen L, Lin T, <strong>Hua Y</strong>, Park S, Mo Y, Li J, Jiang X</p>
+						<p class="publication-venue"><em>Science of The Total Environment</em> 949:175333 (2024)</p>
+						<p class="publication-desc">A cohort study in seven provinces in China on long-term air pollution exposure and the risk of death and kidney failure in childhood-onset lupus nephritis.</p>
+						
+					</div>
+			</div>
+				<div class="publication-item no-figure" data-publication-topics="Epidemiology">
+					<div class="publication-content">
+						<h5 class="publication-title"><strong><a href="https://www.neurology.org/doi/abs/10.1212/WNL.0000000000203563" target="_blank" rel="noopener">Application of a Validated Algorithm to Identify and Describe Contemporary Epidemiology of Privately Insured Myasthenia Gravis Patients in the United States</a></strong></h5>
+						<p class="publication-authors"><strong>Hua Y</strong>, Semenov Y, Guidon A</p>
+						<p class="publication-venue"><em>Neurology</em> 100(17 Suppl 2) (2023), abstract</p>
+						<p class="publication-desc">A retrospective cohort study of adults with myasthenia gravis in US insurance claims (2017–2020), using a case algorithm validated in Medicare patients.</p>
+						
+					</div>
+			</div>
+				<div class="publication-item no-figure" data-publication-topics="Prediction">
+					<div class="publication-content">
+						<h5 class="publication-title"><strong><a href="https://doi.org/10.1038/s41698-022-00321-4" target="_blank" rel="noopener">Prediction of early-stage melanoma recurrence using clinical and histopathologic features</a></strong></h5>
+						<p class="publication-authors">Wan G, Nguyen N, Liu F, DeSimone MS, Leung BW, ... , <strong>Hua Y</strong>, ... , Yu KH, Semenov YR</p>
+						<p class="publication-venue"><em>npj Precision Oncology</em> 6:79 (2022)</p>
+						<p class="publication-desc">We used 36 clinical and histopathologic features from electronic health records to predict recurrence in 1,720 early-stage melanomas from Mass General Brigham and Dana-Farber.</p>
+						
+					</div>
+			</div>
+				</div>
+			
+				<div class="pub-subarea-panel research-area" id="pub-subarea-panel-3" role="tabpanel" aria-labelledby="pub-subarea-tab-3" data-filter-mode="topic" hidden="">
 					<p class="research-area-desc">Studies, benchmarks, and environments built around real work.</p>
 					
 					<div class="research-topic-legend" role="group" aria-label="Filter Evaluation for Real Work publications by topic">
@@ -1875,12 +2053,12 @@
 				</div>
 				</div>
 			
-				<div class="pub-subarea-panel research-area" id="pub-subarea-panel-3" role="tabpanel" aria-labelledby="pub-subarea-tab-3" data-filter-mode="section" hidden="">
-					<p class="research-area-desc">All selected publications, sorted by publication time.</p>
+				<div class="pub-subarea-panel research-area" id="pub-subarea-panel-4" role="tabpanel" aria-labelledby="pub-subarea-tab-4" data-filter-mode="section" hidden="">
+					<p class="research-area-desc">All publications, sorted by publication time.</p>
 					
 					<div class="research-topic-legend" role="group" aria-label="Filter View all publications by research section">
 						<button class="research-topic research-topic-all" type="button" data-filter-value="all" aria-pressed="true">All</button>
-						<button class="research-topic research-topic-nlp-benchmarks-models" type="button" data-filter-value="NLP Benchmarks &amp; Models" aria-pressed="false">NLP Benchmarks &amp; Models</button><button class="research-topic research-topic-health-care-ai-evaluation" type="button" data-filter-value="Health Care AI Evaluation" aria-pressed="false">Health Care AI Evaluation</button><button class="research-topic research-topic-evaluation-for-real-work" type="button" data-filter-value="Evaluation for Real Work" aria-pressed="false">Evaluation for Real Work</button>
+						<button class="research-topic research-topic-nlp-benchmarks-models" type="button" data-filter-value="NLP Benchmarks &amp; Models" aria-pressed="false">NLP Benchmarks &amp; Models</button><button class="research-topic research-topic-health-care-ai-evaluation" type="button" data-filter-value="Health Care AI Evaluation" aria-pressed="false">Health Care AI Evaluation</button><button class="research-topic research-topic-clinical-studies" type="button" data-filter-value="Clinical Studies" aria-pressed="false">Clinical Studies</button><button class="research-topic research-topic-evaluation-for-real-work" type="button" data-filter-value="Evaluation for Real Work" aria-pressed="false">Evaluation for Real Work</button>
 					</div>
 				
 					
@@ -1993,6 +2171,33 @@
 						<img src="files/img/papers/nutraceutical.png" alt="Temporal distribution of nutraceutical-related posts by month, with an October 2024 spike" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
+				<div class="publication-item no-figure" data-publication-topics="Benchmarks" data-publication-sections="NLP Benchmarks &amp; Models">
+					<div class="publication-content">
+						<h5 class="publication-title"><strong><a href="https://aclanthology.org/2026.bionlp-1.75/" target="_blank" rel="noopener">Overview of the PsyDefDetect Shared Task at BioNLP 2026: Detecting Levels of Psychological Defense Mechanisms in Supportive Conversations</a></strong></h5>
+						<p class="publication-authors">Na H, Wang Z, Chen Z, <strong>Hua Y</strong>, Gao R, Yang K, Chen L, Wang W, Ji S, Torous J, Ananiadou S</p>
+						<p class="publication-venue"><em>BioNLP</em> 2026, pp. 932–943</p>
+						<p class="publication-desc">A shared task on classifying psychological defense levels in emotional support dialogues, with 172 participants and 563 submissions. The best system reached a macro F1 of 0.420.</p>
+						
+					</div>
+			</div>
+				<div class="publication-item no-figure" data-publication-topics="Mental Health" data-publication-sections="NLP Benchmarks &amp; Models">
+					<div class="publication-content">
+						<h5 class="publication-title"><strong><a href="https://sciety.org/articles/activity/10.31234/osf.io/pny2b_v1" target="_blank" rel="noopener">A Comprehensive Review in Unimodal and Multimodal Emotion Recognition</a></strong></h5>
+						<p class="publication-authors">Luo J, Yang Q, He J, <strong>Hua Y</strong>, Lian Z, Li Y, Song S, Wu W, et al.</p>
+						<p class="publication-venue"><em>OSF preprint</em> (2026)</p>
+						<p class="publication-desc">A review of emotion recognition from face, speech, and text, covering datasets, models, fusion methods, fairness, and evaluation.</p>
+						
+					</div>
+			</div>
+				<div class="publication-item no-figure" data-publication-topics="LLM - Application" data-publication-sections="NLP Benchmarks &amp; Models">
+					<div class="publication-content">
+						<h5 class="publication-title"><strong><a href="https://www.auajournals.org/doi/abs/10.1097/01.JU.0001191704.13236.7f.04" target="_blank" rel="noopener">Classifying Urinary Tract Dilation and Vesicoureteral Reflux: De Novo Natural Language Processing Model Versus ChatGPT</a></strong></h5>
+						<p class="publication-authors">Wang HHS, Li M, Zhang A, Nichol S, <strong>Hua Y</strong>, Estrada C</p>
+						<p class="publication-venue"><em>The Journal of Urology</em> 215(5S):e1402 (2026), abstract</p>
+						<p class="publication-desc">We trained models to classify urinary tract dilation and reflux from infant radiology reports, and compared them with ChatGPT.</p>
+						
+					</div>
+			</div>
 				<div class="publication-item" data-publication-topics="Mental Health" data-publication-sections="Health Care AI Evaluation">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://shop.elsevier.com/books/artificial-intelligence-in-behavioral-and-mental-health-care/luxton/978-0-443-33151-0" target="_blank" rel="noopener">Advancing Mental Health Research With AI</a></strong></h5>
@@ -2006,6 +2211,42 @@
 						<img src="files/img/papers/ai-behavioral-mental-health-care.png" alt="Cover of Artificial Intelligence in Behavioral and Mental Health Care, 2nd edition" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
+				<div class="publication-item no-figure" data-publication-topics="Neuroimaging" data-publication-sections="Clinical Studies">
+					<div class="publication-content">
+						<h5 class="publication-title"><strong><a href="https://jnm.snmjournals.org/content/67/supplement_1/261408.abstract" target="_blank" rel="noopener">Diagnostic Role of [18F]-FDG PET in Amyotrophic Lateral Sclerosis</a></strong></h5>
+						<p class="publication-authors">Gujral J, Gandhi O, Amanullah A, Singh S, Patil S, Lee W, <strong>Hua Y</strong>, Werner T, Revheim ME, Alavi A</p>
+						<p class="publication-venue"><em>Journal of Nuclear Medicine</em> 67(Suppl 1):261408 (2026), abstract</p>
+						<p class="publication-desc">A review of FDG PET for diagnosing ALS. It separates ALS from healthy controls well, but not from similar motor neuron diseases.</p>
+						
+					</div>
+			</div>
+				<div class="publication-item no-figure" data-publication-topics="Neuroimaging" data-publication-sections="Clinical Studies">
+					<div class="publication-content">
+						<h5 class="publication-title"><strong><a href="https://www.pet.theclinics.com/article/S1556-8598(26)00054-4/abstract" target="_blank" rel="noopener">Fluorodeoxyglucose PET Scans in the Integrative Medicine Setting</a></strong></h5>
+						<p class="publication-authors">Newberg AB, <strong>Hua Y</strong>, Ayubcha C, Monti DA</p>
+						<p class="publication-venue"><em>PET Clinics</em> (2026)</p>
+						<p class="publication-desc">A review of how brain FDG PET scans can be used in clinical care.</p>
+						
+					</div>
+			</div>
+				<div class="publication-item no-figure" data-publication-topics="Neuroimaging" data-publication-sections="Clinical Studies">
+					<div class="publication-content">
+						<h5 class="publication-title"><strong><a href="https://www.medrxiv.org/content/10.64898/2026.04.10.26350553" target="_blank" rel="noopener">Normal is All You Need: A Symmetry-Informed Inverse Learning Foundation Model for Neuroimaging Diagnostics</a></strong></h5>
+						<p class="publication-authors">Wang LS, Ayubcha C, <strong>Hua Y</strong>, Beam A</p>
+						<p class="publication-venue"><em>medRxiv preprint</em> (2026)</p>
+						<p class="publication-desc">An anomaly detection model for brain MRI, trained only on healthy scans.</p>
+						
+					</div>
+			</div>
+				<div class="publication-item no-figure" data-publication-topics="Neuroimaging" data-publication-sections="Clinical Studies">
+					<div class="publication-content">
+						<h5 class="publication-title"><strong><a href="https://advanced.onlinelibrary.wiley.com/doi/abs/10.1002/aisy.202500480" target="_blank" rel="noopener">Riemannian Geometry for the Classification of Brain States with Intracortical Brain Recordings</a></strong></h5>
+						<p class="publication-authors">Marin-Llobet A, Sánchez-Manso S, Manasanch A, Tresserras L, Zhang X, <strong>Hua Y</strong>, Zhao H, Torao-Angosto M, Sanchez-Vives MV, Dalla Porta L</p>
+						<p class="publication-venue"><em>Advanced Intelligent Systems</em> 8(2):e202500480 (2026)</p>
+						<p class="publication-desc">A geometry-based classifier of brain states from recordings inside the brain, compared with neural networks.</p>
+						
+					</div>
+			</div>
 				<div class="publication-item" data-publication-topics="Benchmarks" data-publication-sections="Evaluation for Real Work">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://aclanthology.org/2026.aacl-long.63/" target="_blank" rel="noopener">CARE-Bench: Benchmarking Patient-Facing LLM Triage</a></strong></h5>
@@ -2123,6 +2364,24 @@
 						<img src="files/img/papers/drug-sentiment.png" alt="Workflow for extracting drug mentions, sentiment, topics, and co-occurrence networks from social media" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
+				<div class="publication-item no-figure" data-publication-topics="Benchmarks" data-publication-sections="NLP Benchmarks &amp; Models">
+					<div class="publication-content">
+						<h5 class="publication-title"><strong><a href="https://dl.acm.org/doi/10.1145/3711896.3737406" target="_blank" rel="noopener">ClimateIQA: A New Dataset and Benchmark to Advance Vision-Language Models in Meteorology Anomalies Analysis</a></strong></h5>
+						<p class="publication-authors">Chen J, Zhou P, <strong>Hua Y</strong>, Chong D, Cao M, Li Y, Chen W, Zhu B, Liang J, Yuan Z</p>
+						<p class="publication-venue"><em>KDD</em> 2025, pp. 5322–5333</p>
+						<p class="publication-desc">A visual question answering benchmark on reading weather heatmaps, with an algorithm (SPOT) that finds irregular colored regions in the maps.</p>
+						
+					</div>
+			</div>
+				<div class="publication-item no-figure" data-publication-topics="Other" data-publication-sections="NLP Benchmarks &amp; Models">
+					<div class="publication-content">
+						<h5 class="publication-title"><strong><a href="https://scholarworks.smith.edu/csc_facpubs/425" target="_blank" rel="noopener">A View of the Restaurant Script Through the Lens of Hierarchical Planning</a></strong></h5>
+						<p class="publication-authors">Macbeth JC, Roberts M, Zhang B, Badhan S, Neu M, Garg T, <strong>Hua Y</strong>, Muco M, Zhou M</p>
+						<p class="publication-venue"><em>Advances in Cognitive Systems</em> 2025, pp. 132–154</p>
+						<p class="publication-desc">We build the classic restaurant script as a hierarchical planning problem, so the same knowledge can be used for language understanding and planning.</p>
+						
+					</div>
+			</div>
 				<div class="publication-item" data-publication-topics="Framework" data-publication-sections="Health Care AI Evaluation">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://ai.jmir.org/2025/1/e69006" target="_blank" rel="noopener">Standardizing and scaffolding healthcare AI-chatbot evaluation</a></strong></h5>
@@ -2236,6 +2495,15 @@
 						<img src="files/img/papers/pub2.jpg" alt="AI mental health chatbot evolution figure" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
+				<div class="publication-item no-figure" data-publication-topics="Prediction" data-publication-sections="Clinical Studies">
+					<div class="publication-content">
+						<h5 class="publication-title"><strong><a href="https://onlinelibrary.wiley.com/doi/abs/10.1002/minf.202400325" target="_blank" rel="noopener">Machine Learning in Drug Development for Neurological Diseases: A Review of Blood Brain Barrier Permeability Prediction Models</a></strong></h5>
+						<p class="publication-authors">Nabi AE, Pouladvand P, Liu L, <strong>Hua Y</strong>, Ayubcha C</p>
+						<p class="publication-venue"><em>Molecular Informatics</em> 44(3):e202400325 (2025)</p>
+						<p class="publication-desc">A review of machine learning models that predict if a drug can cross the blood brain barrier.</p>
+						
+					</div>
+			</div>
 				<div class="publication-item" data-publication-topics="Benchmarks" data-publication-sections="NLP Benchmarks &amp; Models">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://aclanthology.org/2024.emnlp-main.759/" target="_blank" rel="noopener">Large language models are poor clinical decision-makers: a comprehensive benchmark</a></strong></h5>
@@ -2301,6 +2569,33 @@
 						<img src="files/img/papers/sgd-covid-health.png" alt="Symptom distributions and organ-system impacts for SGD and non-SGD users who self-report COVID-19 positive" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
+				<div class="publication-item no-figure" data-publication-topics="LLM - Application" data-publication-sections="NLP Benchmarks &amp; Models">
+					<div class="publication-content">
+						<h5 class="publication-title"><strong>Utilizing Large Language Models to Assist in the Construction of a Rare Disease Literature Network Database</strong></h5>
+						<p class="publication-authors">He G, Shi X, Cao Y, Ding J, Wu J, Duan Y, Du J, Liang Z, <strong>Hua Y</strong>, Guo J, et al.</p>
+						<p class="publication-venue"><em>OSF preprint</em> (2024)</p>
+						<p class="publication-desc">We used LLMs to help build a literature network database for rare diseases.</p>
+						
+					</div>
+			</div>
+				<div class="publication-item no-figure" data-publication-topics="Epidemiology" data-publication-sections="Clinical Studies">
+					<div class="publication-content">
+						<h5 class="publication-title"><strong><a href="https://www.sciencedirect.com/science/article/pii/S0048969724054834" target="_blank" rel="noopener">PM2.5 Constituents Associated with Mortality and Kidney Failure in Childhood-Onset Lupus Nephritis: A 19-Year Cohort Study</a></strong></h5>
+						<p class="publication-authors">He G, Wang Y, Cheng C, Guo J, Lin Z, Liang Z, Jin B, Tao L, Rong L, Chen L, Lin T, <strong>Hua Y</strong>, Park S, Mo Y, Li J, Jiang X</p>
+						<p class="publication-venue"><em>Science of The Total Environment</em> 949:175333 (2024)</p>
+						<p class="publication-desc">A cohort study in seven provinces in China on long-term air pollution exposure and the risk of death and kidney failure in childhood-onset lupus nephritis.</p>
+						
+					</div>
+			</div>
+				<div class="publication-item no-figure" data-publication-topics="Recommendation" data-publication-sections="NLP Benchmarks &amp; Models">
+					<div class="publication-content">
+						<h5 class="publication-title"><strong><a href="https://arxiv.org/abs/2311.04199" target="_blank" rel="noopener">Exploring Recommendation Capabilities of GPT-4V(ision): A Preliminary Case Study</a></strong></h5>
+						<p class="publication-authors">Zhou P, Cao M, Huang YL, Ye Q, Zhang P, Liu J, Xie Y, <strong>Hua Y</strong>, Kim J</p>
+						<p class="publication-venue"><em>arXiv preprint</em> arXiv:2311.04199 (2023)</p>
+						<p class="publication-desc">A case study of how GPT-4V makes recommendations from images in several domains, and where it falls short.</p>
+						
+					</div>
+			</div>
 				<div class="publication-item" data-publication-topics="LLM - Foundation" data-publication-sections="NLP Benchmarks &amp; Models">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://arxiv.org/abs/2311.00204" target="_blank" rel="noopener">Continuous Training and Fine-tuning for Domain-Specific Language Models in Medical Question Answering</a></strong></h5>
@@ -2418,21 +2713,48 @@
 						<img src="files/img/papers/symptom-network.png" alt="COVID-19 symptom extraction, prevalence, and co-occurrence analysis workflow" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
+				<div class="publication-item no-figure" data-publication-topics="Recommendation" data-publication-sections="NLP Benchmarks &amp; Models">
+					<div class="publication-content">
+						<h5 class="publication-title"><strong><a href="https://dl.acm.org/doi/10.1145/3604915.3608766" target="_blank" rel="noopener">Rethinking Multi-Interest Learning for Candidate Matching in Recommender Systems</a></strong></h5>
+						<p class="publication-authors">Xie Y, Gao J, Zhou P, Ye Q, <strong>Hua Y</strong>, Kim JB, Wu F, Kim S</p>
+						<p class="publication-venue"><em>RecSys</em> 2023, pp. 283–293</p>
+						<p class="publication-desc">We found two training problems in multi-interest recommendation models (easy negative samples and routing collapse), and propose REMI to fix them.</p>
+						
+					</div>
+			</div>
+				<div class="publication-item no-figure" data-publication-topics="Recommendation" data-publication-sections="NLP Benchmarks &amp; Models">
+					<div class="publication-content">
+						<h5 class="publication-title"><strong><a href="https://dl.acm.org/doi/10.1145/3604915.3608786" target="_blank" rel="noopener">Equivariant Contrastive Learning for Sequential Recommendation</a></strong></h5>
+						<p class="publication-authors">Zhou P, Gao J, Xie Y, Ye Q, <strong>Hua Y</strong>, Kim J, Wang S, Kim S</p>
+						<p class="publication-venue"><em>RecSys</em> 2023, pp. 129–140</p>
+						<p class="publication-desc">A contrastive learning method for sequential recommendation that separates data augmentations that change user intent from those that do not.</p>
+						
+					</div>
+			</div>
+				<div class="publication-item no-figure" data-publication-topics="LLM - Application" data-publication-sections="NLP Benchmarks &amp; Models">
+					<div class="publication-content">
+						<h5 class="publication-title"><strong>Rule-based Natural Language Processing Approach to Detect Delirium on a Pre-Trained Deep Learning Model Framework</strong></h5>
+						<p class="publication-authors">Munoz R, <strong>Hua Y</strong>, Seibold EL, Ahrens E, Redaelli S, Suleiman A, et al.</p>
+						<p class="publication-venue"><em>Anesthesia &amp; Analgesia</em> 136:1028–1030 (2023), abstract</p>
+						<p class="publication-desc">A rule-based NLP approach to detect delirium, built on a pre-trained deep learning framework.</p>
+						
+					</div>
+			</div>
+				<div class="publication-item no-figure" data-publication-topics="Epidemiology" data-publication-sections="Clinical Studies">
+					<div class="publication-content">
+						<h5 class="publication-title"><strong><a href="https://www.neurology.org/doi/abs/10.1212/WNL.0000000000203563" target="_blank" rel="noopener">Application of a Validated Algorithm to Identify and Describe Contemporary Epidemiology of Privately Insured Myasthenia Gravis Patients in the United States</a></strong></h5>
+						<p class="publication-authors"><strong>Hua Y</strong>, Semenov Y, Guidon A</p>
+						<p class="publication-venue"><em>Neurology</em> 100(17 Suppl 2) (2023), abstract</p>
+						<p class="publication-desc">A retrospective cohort study of adults with myasthenia gravis in US insurance claims (2017–2020), using a case algorithm validated in Medicare patients.</p>
+						
+					</div>
+			</div>
 				<div class="publication-item no-figure" data-publication-topics="Benchmarks" data-publication-sections="NLP Benchmarks &amp; Models">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://arxiv.org/abs/2209.13773" target="_blank" rel="noopener">METS-CoV: A Dataset of Medical Entity and Targeted Sentiment on COVID-19 Related Tweets</a></strong></h5>
 						<p class="publication-authors">Zhou P, Wang Z, Chong D, Guo Z, <strong>Hua Y</strong>, Su Z, Teng Z, Wu J, Yang J</p>
 						<p class="publication-venue"><em>NeurIPS</em> 2022 (Datasets and Benchmarks Track), pp. 21916–21932</p>
 						<p class="publication-desc">We release 10,000 COVID-19 tweets annotated with seven types of entities (including disease, drug, symptom and vaccine) and targeted sentiment.</p>
-						
-					</div>
-			</div>
-				<div class="publication-item no-figure" data-publication-topics="Medicine" data-publication-sections="NLP Benchmarks &amp; Models">
-					<div class="publication-content">
-						<h5 class="publication-title"><strong><a href="https://doi.org/10.1038/s41698-022-00321-4" target="_blank" rel="noopener">Prediction of early-stage melanoma recurrence using clinical and histopathologic features</a></strong></h5>
-						<p class="publication-authors">Wan G, Nguyen N, Liu F, DeSimone MS, Leung BW, ... , <strong>Hua Y</strong>, ... , Yu KH, Semenov YR</p>
-						<p class="publication-venue"><em>npj Precision Oncology</em> 6:79 (2022)</p>
-						<p class="publication-desc">We used 36 clinical and histopathologic features from electronic health records to predict recurrence in 1,720 early-stage melanomas from Mass General Brigham and Dana-Farber.</p>
 						
 					</div>
 			</div>
@@ -2475,6 +2797,24 @@
 						<img src="files/img/papers/lockdown-mental-health.png" alt="State-level mental-health discussion map and monthly heatmap during COVID-19 lockdowns" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
+				<div class="publication-item no-figure" data-publication-topics="LLM - Application" data-publication-sections="NLP Benchmarks &amp; Models">
+					<div class="publication-content">
+						<h5 class="publication-title"><strong>Identifying Transgender and Gender Diverse Individuals in Electronic Health Records: A Context-aware Natural Language Processing Approach</strong></h5>
+						<p class="publication-authors"><strong>Hua Y</strong>, Nguyen V, Wang L, Foer D, Zhou L</p>
+						<p class="publication-venue"><em>AMIA</em> 2022</p>
+						<p class="publication-desc">A context-aware NLP approach to identify transgender and gender diverse patients in health records, extended in our 2023 paper.</p>
+						
+					</div>
+			</div>
+				<div class="publication-item no-figure" data-publication-topics="Prediction" data-publication-sections="Clinical Studies">
+					<div class="publication-content">
+						<h5 class="publication-title"><strong><a href="https://doi.org/10.1038/s41698-022-00321-4" target="_blank" rel="noopener">Prediction of early-stage melanoma recurrence using clinical and histopathologic features</a></strong></h5>
+						<p class="publication-authors">Wan G, Nguyen N, Liu F, DeSimone MS, Leung BW, ... , <strong>Hua Y</strong>, ... , Yu KH, Semenov YR</p>
+						<p class="publication-venue"><em>npj Precision Oncology</em> 6:79 (2022)</p>
+						<p class="publication-desc">We used 36 clinical and histopathologic features from electronic health records to predict recurrence in 1,720 early-stage melanomas from Mass General Brigham and Dana-Farber.</p>
+						
+					</div>
+			</div>
 				</div>
 			
 			</div>
@@ -3403,24 +3743,24 @@
       {
         "title": "NLP benchmarks and models",
         "tab": "NLP Benchmarks & Models",
-        "text": "I started in NLP, building benchmarks such as <a href=\"https://github.com/williamliujl/CMExam\" target=\"_blank\" rel=\"noopener\">CMExam</a> and training language models for medicine, clinical notes, and social media. The models scored higher each year, and the scores still could not tell us if a model would help in practice."
+        "text": "I started in NLP. I built benchmarks for medical exams, clinical decisions, finance, and web browsing, trained language models for medicine, and used NLP to study patient records and COVID-19 tweets. The models scored higher each year, and the scores still could not tell us if a model would help in practice."
       },
       {
         "title": "How health care AI is evaluated",
         "tab": "Health Care AI Evaluation",
-        "text": "The question matters most in health care, so I reviewed how AI is evaluated there (<a href=\"https://pubmed.ncbi.nlm.nih.gov/40948070/\" target=\"_blank\" rel=\"noopener\">World Psychiatry</a>, <a href=\"https://www.nature.com/articles/s41746-025-01611-4\" target=\"_blank\" rel=\"noopener\">npj Digital Medicine</a>). Most LLM chatbots in mental health were only tested at an early stage, and there was no shared standard for what to test. We built <a href=\"https://ai.jmir.org/2025/1/e69006\" target=\"_blank\" rel=\"noopener\">HAICEF</a> to define it."
+        "text": "The question matters most in health care, so I reviewed how language models and chatbots are used and tested there, mostly in mental health. Most LLM chatbots in mental health were only tested at an early stage, and there was no shared standard for what to test. We built HAICEF, a framework that lists what to check for safety, trustworthiness, usefulness, and design."
       },
       {
         "title": "Methods from clinical trials",
-        "text": "Knowing what to test is not enough, because testing real outcomes is slow and expensive. Clinical trials have the same problem, and medicine has methods to use existing data in place of a randomized comparison. My dissertation studies two of them, external controls and digital twins, in <a href=\"projects/real-world-medical-applications/#longitudinal-data\">ALS trials</a>."
+        "text": "Knowing what to test is not enough, because testing real outcomes is slow and expensive. Clinical trials have the same problem, and medicine has methods to use existing data in place of a randomized comparison. I have worked on clinical studies of ALS, myasthenia gravis, lupus nephritis, and melanoma, and my dissertation studies two of these methods, external controls and digital twins, in <a href=\"projects/real-world-medical-applications/#longitudinal-data\">ALS trials</a>.",
+        "tab": "Clinical Studies"
       },
       {
         "title": "Evaluation for real work",
         "tab": "Evaluation for Real Work",
-        "text": "Agentic systems make the first problem bigger, since they take many steps in environments that people build for them. I now use study design and causal inference to evaluate them on real work, e.g., if <a href=\"https://arxiv.org/abs/2611.23216\" target=\"_blank\" rel=\"noopener\">higher-scoring coding models</a> get more work done, and how much <a href=\"https://arxiv.org/abs/2609.23806\" target=\"_blank\" rel=\"noopener\">the environment</a> changes the score."
+        "text": "Agentic systems make the first problem bigger, since they take many steps in environments that people build for them. I now use study design and causal inference to evaluate them on real work, e.g., if higher-scoring coding models get more work done, how much the environment changes the score, and if medical chatbots ask enough before they give advice."
       }
-    ],
-    "note": "<small><a href=\"https://scholar.google.com/citations?user=1uaV0JEAAAAJ&hl=en\" target=\"_blank\" rel=\"noopener\">Google Scholar</a>: 3,900+ citations, h-index 29, i10-index 39 (Dec 2026)</small>"
+    ]
   },
   "research": [
     {
@@ -3589,16 +3929,6 @@
             "src": "files/img/papers/greenplm.png",
             "alt": "Trends of complexity and training cost in mainstream pretrained language models"
           }
-        },
-        {
-          "title": "Prediction of early-stage melanoma recurrence using clinical and histopathologic features",
-          "url": "https://doi.org/10.1038/s41698-022-00321-4",
-          "authors": "Wan G, Nguyen N, Liu F, DeSimone MS, Leung BW, ... , <strong>Hua Y</strong>, ... , Yu KH, Semenov YR",
-          "venue": "<em>npj Precision Oncology</em> 6:79 (2022)",
-          "description": "We used 36 clinical and histopathologic features from electronic health records to predict recurrence in 1,720 early-stage melanomas from Mass General Brigham and Dana-Farber.",
-          "topics": [
-            "Medicine"
-          ]
         },
         {
           "title": "Annotating the Tweebank Corpus on Named Entity Recognition and Building NLP Models for Social Media Analysis",
@@ -3860,6 +4190,116 @@
           "topics": [
             "Social Media"
           ]
+        },
+        {
+          "title": "ClimateIQA: A New Dataset and Benchmark to Advance Vision-Language Models in Meteorology Anomalies Analysis",
+          "url": "https://dl.acm.org/doi/10.1145/3711896.3737406",
+          "authors": "Chen J, Zhou P, <strong>Hua Y</strong>, Chong D, Cao M, Li Y, Chen W, Zhu B, Liang J, Yuan Z",
+          "venue": "<em>KDD</em> 2025, pp. 5322–5333",
+          "description": "A visual question answering benchmark on reading weather heatmaps, with an algorithm (SPOT) that finds irregular colored regions in the maps.",
+          "topics": [
+            "Benchmarks"
+          ]
+        },
+        {
+          "title": "Overview of the PsyDefDetect Shared Task at BioNLP 2026: Detecting Levels of Psychological Defense Mechanisms in Supportive Conversations",
+          "url": "https://aclanthology.org/2026.bionlp-1.75/",
+          "authors": "Na H, Wang Z, Chen Z, <strong>Hua Y</strong>, Gao R, Yang K, Chen L, Wang W, Ji S, Torous J, Ananiadou S",
+          "venue": "<em>BioNLP</em> 2026, pp. 932–943",
+          "description": "A shared task on classifying psychological defense levels in emotional support dialogues, with 172 participants and 563 submissions. The best system reached a macro F1 of 0.420.",
+          "topics": [
+            "Benchmarks"
+          ]
+        },
+        {
+          "title": "Rethinking Multi-Interest Learning for Candidate Matching in Recommender Systems",
+          "url": "https://dl.acm.org/doi/10.1145/3604915.3608766",
+          "authors": "Xie Y, Gao J, Zhou P, Ye Q, <strong>Hua Y</strong>, Kim JB, Wu F, Kim S",
+          "venue": "<em>RecSys</em> 2023, pp. 283–293",
+          "description": "We found two training problems in multi-interest recommendation models (easy negative samples and routing collapse), and propose REMI to fix them.",
+          "topics": [
+            "Recommendation"
+          ]
+        },
+        {
+          "title": "Equivariant Contrastive Learning for Sequential Recommendation",
+          "url": "https://dl.acm.org/doi/10.1145/3604915.3608786",
+          "authors": "Zhou P, Gao J, Xie Y, Ye Q, <strong>Hua Y</strong>, Kim J, Wang S, Kim S",
+          "venue": "<em>RecSys</em> 2023, pp. 129–140",
+          "description": "A contrastive learning method for sequential recommendation that separates data augmentations that change user intent from those that do not.",
+          "topics": [
+            "Recommendation"
+          ]
+        },
+        {
+          "title": "Exploring Recommendation Capabilities of GPT-4V(ision): A Preliminary Case Study",
+          "url": "https://arxiv.org/abs/2311.04199",
+          "authors": "Zhou P, Cao M, Huang YL, Ye Q, Zhang P, Liu J, Xie Y, <strong>Hua Y</strong>, Kim J",
+          "venue": "<em>arXiv preprint</em> arXiv:2311.04199 (2023)",
+          "description": "A case study of how GPT-4V makes recommendations from images in several domains, and where it falls short.",
+          "topics": [
+            "Recommendation"
+          ]
+        },
+        {
+          "title": "A Comprehensive Review in Unimodal and Multimodal Emotion Recognition",
+          "url": "https://sciety.org/articles/activity/10.31234/osf.io/pny2b_v1",
+          "authors": "Luo J, Yang Q, He J, <strong>Hua Y</strong>, Lian Z, Li Y, Song S, Wu W, et al.",
+          "venue": "<em>OSF preprint</em> (2026)",
+          "description": "A review of emotion recognition from face, speech, and text, covering datasets, models, fusion methods, fairness, and evaluation.",
+          "topics": [
+            "Mental Health"
+          ]
+        },
+        {
+          "title": "A View of the Restaurant Script Through the Lens of Hierarchical Planning",
+          "url": "https://scholarworks.smith.edu/csc_facpubs/425",
+          "authors": "Macbeth JC, Roberts M, Zhang B, Badhan S, Neu M, Garg T, <strong>Hua Y</strong>, Muco M, Zhou M",
+          "venue": "<em>Advances in Cognitive Systems</em> 2025, pp. 132–154",
+          "description": "We build the classic restaurant script as a hierarchical planning problem, so the same knowledge can be used for language understanding and planning.",
+          "topics": [
+            "Other"
+          ]
+        },
+        {
+          "title": "Classifying Urinary Tract Dilation and Vesicoureteral Reflux: De Novo Natural Language Processing Model Versus ChatGPT",
+          "url": "https://www.auajournals.org/doi/abs/10.1097/01.JU.0001191704.13236.7f.04",
+          "authors": "Wang HHS, Li M, Zhang A, Nichol S, <strong>Hua Y</strong>, Estrada C",
+          "venue": "<em>The Journal of Urology</em> 215(5S):e1402 (2026), abstract",
+          "description": "We trained models to classify urinary tract dilation and reflux from infant radiology reports, and compared them with ChatGPT.",
+          "topics": [
+            "LLM - Application"
+          ]
+        },
+        {
+          "title": "Utilizing Large Language Models to Assist in the Construction of a Rare Disease Literature Network Database",
+          "url": "",
+          "authors": "He G, Shi X, Cao Y, Ding J, Wu J, Duan Y, Du J, Liang Z, <strong>Hua Y</strong>, Guo J, et al.",
+          "venue": "<em>OSF preprint</em> (2024)",
+          "description": "We used LLMs to help build a literature network database for rare diseases.",
+          "topics": [
+            "LLM - Application"
+          ]
+        },
+        {
+          "title": "Rule-based Natural Language Processing Approach to Detect Delirium on a Pre-Trained Deep Learning Model Framework",
+          "url": "",
+          "authors": "Munoz R, <strong>Hua Y</strong>, Seibold EL, Ahrens E, Redaelli S, Suleiman A, et al.",
+          "venue": "<em>Anesthesia &amp; Analgesia</em> 136:1028–1030 (2023), abstract",
+          "description": "A rule-based NLP approach to detect delirium, built on a pre-trained deep learning framework.",
+          "topics": [
+            "LLM - Application"
+          ]
+        },
+        {
+          "title": "Identifying Transgender and Gender Diverse Individuals in Electronic Health Records: A Context-aware Natural Language Processing Approach",
+          "url": "",
+          "authors": "<strong>Hua Y</strong>, Nguyen V, Wang L, Foer D, Zhou L",
+          "venue": "<em>AMIA</em> 2022",
+          "description": "A context-aware NLP approach to identify transgender and gender diverse patients in health records, extended in our 2023 paper.",
+          "topics": [
+            "LLM - Application"
+          ]
         }
       ]
     },
@@ -4004,6 +4444,91 @@
           },
           "topics": [
             "Chatbots"
+          ]
+        }
+      ]
+    },
+    {
+      "area": "Clinical Studies",
+      "publications": [
+        {
+          "title": "Application of a Validated Algorithm to Identify and Describe Contemporary Epidemiology of Privately Insured Myasthenia Gravis Patients in the United States",
+          "url": "https://www.neurology.org/doi/abs/10.1212/WNL.0000000000203563",
+          "authors": "<strong>Hua Y</strong>, Semenov Y, Guidon A",
+          "venue": "<em>Neurology</em> 100(17 Suppl 2) (2023), abstract",
+          "description": "A retrospective cohort study of adults with myasthenia gravis in US insurance claims (2017–2020), using a case algorithm validated in Medicare patients.",
+          "topics": [
+            "Epidemiology"
+          ]
+        },
+        {
+          "title": "PM2.5 Constituents Associated with Mortality and Kidney Failure in Childhood-Onset Lupus Nephritis: A 19-Year Cohort Study",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0048969724054834",
+          "authors": "He G, Wang Y, Cheng C, Guo J, Lin Z, Liang Z, Jin B, Tao L, Rong L, Chen L, Lin T, <strong>Hua Y</strong>, Park S, Mo Y, Li J, Jiang X",
+          "venue": "<em>Science of The Total Environment</em> 949:175333 (2024)",
+          "description": "A cohort study in seven provinces in China on long-term air pollution exposure and the risk of death and kidney failure in childhood-onset lupus nephritis.",
+          "topics": [
+            "Epidemiology"
+          ]
+        },
+        {
+          "title": "Diagnostic Role of [18F]-FDG PET in Amyotrophic Lateral Sclerosis",
+          "url": "https://jnm.snmjournals.org/content/67/supplement_1/261408.abstract",
+          "authors": "Gujral J, Gandhi O, Amanullah A, Singh S, Patil S, Lee W, <strong>Hua Y</strong>, Werner T, Revheim ME, Alavi A",
+          "venue": "<em>Journal of Nuclear Medicine</em> 67(Suppl 1):261408 (2026), abstract",
+          "description": "A review of FDG PET for diagnosing ALS. It separates ALS from healthy controls well, but not from similar motor neuron diseases.",
+          "topics": [
+            "Neuroimaging"
+          ]
+        },
+        {
+          "title": "Fluorodeoxyglucose PET Scans in the Integrative Medicine Setting",
+          "url": "https://www.pet.theclinics.com/article/S1556-8598(26)00054-4/abstract",
+          "authors": "Newberg AB, <strong>Hua Y</strong>, Ayubcha C, Monti DA",
+          "venue": "<em>PET Clinics</em> (2026)",
+          "description": "A review of how brain FDG PET scans can be used in clinical care.",
+          "topics": [
+            "Neuroimaging"
+          ]
+        },
+        {
+          "title": "Normal is All You Need: A Symmetry-Informed Inverse Learning Foundation Model for Neuroimaging Diagnostics",
+          "url": "https://www.medrxiv.org/content/10.64898/2026.04.10.26350553",
+          "authors": "Wang LS, Ayubcha C, <strong>Hua Y</strong>, Beam A",
+          "venue": "<em>medRxiv preprint</em> (2026)",
+          "description": "An anomaly detection model for brain MRI, trained only on healthy scans.",
+          "topics": [
+            "Neuroimaging"
+          ]
+        },
+        {
+          "title": "Riemannian Geometry for the Classification of Brain States with Intracortical Brain Recordings",
+          "url": "https://advanced.onlinelibrary.wiley.com/doi/abs/10.1002/aisy.202500480",
+          "authors": "Marin-Llobet A, Sánchez-Manso S, Manasanch A, Tresserras L, Zhang X, <strong>Hua Y</strong>, Zhao H, Torao-Angosto M, Sanchez-Vives MV, Dalla Porta L",
+          "venue": "<em>Advanced Intelligent Systems</em> 8(2):e202500480 (2026)",
+          "description": "A geometry-based classifier of brain states from recordings inside the brain, compared with neural networks.",
+          "topics": [
+            "Neuroimaging"
+          ]
+        },
+        {
+          "title": "Machine Learning in Drug Development for Neurological Diseases: A Review of Blood Brain Barrier Permeability Prediction Models",
+          "url": "https://onlinelibrary.wiley.com/doi/abs/10.1002/minf.202400325",
+          "authors": "Nabi AE, Pouladvand P, Liu L, <strong>Hua Y</strong>, Ayubcha C",
+          "venue": "<em>Molecular Informatics</em> 44(3):e202400325 (2025)",
+          "description": "A review of machine learning models that predict if a drug can cross the blood brain barrier.",
+          "topics": [
+            "Prediction"
+          ]
+        },
+        {
+          "title": "Prediction of early-stage melanoma recurrence using clinical and histopathologic features",
+          "url": "https://doi.org/10.1038/s41698-022-00321-4",
+          "authors": "Wan G, Nguyen N, Liu F, DeSimone MS, Leung BW, ... , <strong>Hua Y</strong>, ... , Yu KH, Semenov YR",
+          "venue": "<em>npj Precision Oncology</em> 6:79 (2022)",
+          "description": "We used 36 clinical and histopathologic features from electronic health records to predict recurrence in 1,720 early-stage melanomas from Mass General Brigham and Dana-Farber.",
+          "topics": [
+            "Prediction"
           ]
         }
       ]
@@ -4557,7 +5082,7 @@
 			renderIntroduction(data.introduction);
 			renderNews(data.news, data.newsSpotlight);
 			renderProjects(data.projects, data.projectsIntro, data.projectsCta);
-			renderResearchGuide(data.researchGuide);
+			renderResearchGuide(data.researchGuide, data.research);
 			renderResearch(data.research);
 			adjustFigureHeights();
 			renderTalks(data.talks);
@@ -4942,12 +5467,12 @@
 				.replace(/</g, '&lt;');
 		}
 
-		function renderResearchGuide(guide) {
+		function renderResearchGuide(guide, research) {
+			const paperCount = tab => research.find(area => area.area === tab).publications.length;
 			document.getElementById('research-overview').innerHTML = `
 				<ol class="research-story">${guide.steps.map(s => `
-					<li><h4>${s.tab ? `<button type="button" data-open-area="${escapeHtml(s.tab)}">${s.title}</button>` : s.title}</h4><p>${s.text}</p></li>`).join('')}
-				</ol>
-				<p>${guide.note}</p>`;
+					<li><h4>${s.title}</h4><p>${s.text}</p><p class="research-story-more"><button type="button" data-open-area="${escapeHtml(s.tab)}">See the ${paperCount(s.tab)} papers</button></p></li>`).join('')}
+				</ol>`;
 			document.querySelectorAll('[data-open-area]').forEach(button => button.addEventListener('click', () => {
 				const tab = [...document.querySelectorAll('.pub-subarea-tab')].find(t => t.textContent.trim() === button.dataset.openArea);
 				if (!tab) return;
@@ -5013,6 +5538,7 @@
 			const areaDescriptions = {
 				'NLP Benchmarks & Models': 'Benchmarks, language model training, and NLP for patient records and social media.',
 				'Health Care AI Evaluation': 'Reviews and frameworks on how health care AI is evaluated.',
+				'Clinical Studies': 'Cohort studies, neuroimaging, and prediction models.',
 				'Evaluation for Real Work': 'Studies, benchmarks, and environments built around real work.'
 			};
 			const groupedResearch = research.map(area => ({
@@ -5058,7 +5584,7 @@
 				...groupedResearch,
 				{
 					area: 'View all',
-					description: 'All selected publications, sorted by publication time.',
+					description: 'All publications, sorted by publication time.',
 					filterMode: 'section',
 					publications: uniqueByTitle(groupedResearch.flatMap(area => area.publications)).map(pub => ({
 						...pub,
@@ -5136,7 +5662,7 @@
 			let html = `
 				<div class="publication-item"${topicAttr}${sectionAttr}>
 					<div class="publication-content">
-						<h5 class="publication-title"><strong><a href="${pub.url}" target="_blank" rel="noopener">${pub.title}</a></strong></h5>
+						<h5 class="publication-title"><strong>${pub.url ? `<a href="${pub.url}" target="_blank" rel="noopener">${pub.title}</a>` : pub.title}</strong></h5>
 						<p class="publication-authors">${pub.authors}</p>
 						<p class="publication-venue">${pub.venue}</p>
 						<p class="publication-desc">${pub.description}</p>
