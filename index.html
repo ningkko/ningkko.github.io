@@ -254,6 +254,9 @@
 		.research-topic-recommendation { background: #f7f0f3; border-color: #d4b0bf; color: #6d3f52; }
 		.research-topic-epidemiology { background: #fff6e8; border-color: #e2c48a; color: #7a5620; }
 		.research-topic-neuroimaging { background: #eaf3fb; border-color: #9fc3df; color: #245879; }
+		.research-topic-cognitive-systems { background: #eef2f5; border-color: #b5c2cc; color: #40505d; }
+		.research-topic-emotion-recognition { background: #eaf5ef; border-color: #9fc9ae; color: #326848; }
+		.research-topic-drug-development { background: #fff6e8; border-color: #e2c48a; color: #7a5620; }
 		.research-topic-prediction { background: #eef2f5; border-color: #b5c2cc; color: #40505d; }
 		.publication-figure-placeholder { min-height: 150px; border: 1px dashed #b8c2ca; border-radius: 0.35rem; background: #f7f9fa; color: #6b7780; display: flex; align-items: center; justify-content: center; padding: 1rem; text-align: center; font-size: 0.9rem; }
 		.talk-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; margin: 0 0 1.1rem; color: #6b7780; font-size: 0.82rem; }
@@ -1253,7 +1256,9 @@
 			
 				<button class="pub-subarea-tab" type="button" role="tab" id="pub-subarea-tab-3" aria-controls="pub-subarea-panel-3" aria-selected="false">Evaluation for Real Work</button>
 			
-				<button class="pub-subarea-tab" type="button" role="tab" id="pub-subarea-tab-4" aria-controls="pub-subarea-panel-4" aria-selected="false">View all</button>
+				<button class="pub-subarea-tab" type="button" role="tab" id="pub-subarea-tab-4" aria-controls="pub-subarea-panel-4" aria-selected="false">Other</button>
+			
+				<button class="pub-subarea-tab" type="button" role="tab" id="pub-subarea-tab-5" aria-controls="pub-subarea-panel-5" aria-selected="false">View all</button>
 			</div>
 				
 				<div class="pub-subarea-panel research-area" id="pub-subarea-panel-0" role="tabpanel" aria-labelledby="pub-subarea-tab-0" data-filter-mode="topic">
@@ -1972,7 +1977,99 @@
 				</div>
 				</div>
 			
-				<div class="pub-subarea-panel research-area" id="pub-subarea-panel-4" role="tabpanel" aria-labelledby="pub-subarea-tab-4" data-filter-mode="section" hidden="">
+				<div class="pub-subarea-panel research-area" id="pub-subarea-panel-4" role="tabpanel" aria-labelledby="pub-subarea-tab-4" data-filter-mode="topic" hidden="">
+					<p class="research-area-desc">I also help friends with their research in other fields I am interested in, such as recommender systems, neuroimaging, and drug development.</p>
+					
+					<div class="research-topic-legend" role="group" aria-label="Filter Other publications by topic">
+						<button class="research-topic research-topic-all" type="button" data-filter-value="all" aria-pressed="true">All</button>
+						<button class="research-topic research-topic-emotion-recognition" type="button" data-filter-value="Emotion Recognition" aria-pressed="false">Emotion Recognition</button><button class="research-topic research-topic-neuroimaging" type="button" data-filter-value="Neuroimaging" aria-pressed="false">Neuroimaging</button><button class="research-topic research-topic-cognitive-systems" type="button" data-filter-value="Cognitive Systems" aria-pressed="false">Cognitive Systems</button><button class="research-topic research-topic-drug-development" type="button" data-filter-value="Drug Development" aria-pressed="false">Drug Development</button><button class="research-topic research-topic-recommendation" type="button" data-filter-value="Recommendation" aria-pressed="false">Recommendation</button>
+					</div>
+				
+					
+				<div class="publication-item no-figure" data-publication-topics="Emotion Recognition">
+					<div class="publication-content">
+						<h5 class="publication-title"><strong><a href="https://sciety.org/articles/activity/10.31234/osf.io/pny2b_v1" target="_blank" rel="noopener">A Comprehensive Review in Unimodal and Multimodal Emotion Recognition</a></strong></h5>
+						<p class="publication-authors">Luo J, Yang Q, He J, <strong>Hua Y</strong>, Lian Z, Li Y, Song S, Wu W, et al.</p>
+						<p class="publication-venue"><em>OSF preprint</em> (2026)</p>
+						<p class="publication-desc">A review of emotion recognition from face, speech, and text, covering datasets, models, fusion methods, fairness, and evaluation.</p>
+						
+					</div>
+			</div>
+				<div class="publication-item no-figure" data-publication-topics="Neuroimaging">
+					<div class="publication-content">
+						<h5 class="publication-title"><strong><a href="https://www.pet.theclinics.com/article/S1556-8598(26)00054-4/abstract" target="_blank" rel="noopener">Fluorodeoxyglucose PET Scans in the Integrative Medicine Setting</a></strong></h5>
+						<p class="publication-authors">Newberg AB, <strong>Hua Y</strong>, Ayubcha C, Monti DA</p>
+						<p class="publication-venue"><em>PET Clinics</em> (2026)</p>
+						<p class="publication-desc">A review of how brain FDG PET scans can be used in clinical care.</p>
+						
+					</div>
+			</div>
+				<div class="publication-item no-figure" data-publication-topics="Neuroimaging">
+					<div class="publication-content">
+						<h5 class="publication-title"><strong><a href="https://www.medrxiv.org/content/10.64898/2026.04.10.26350553" target="_blank" rel="noopener">Normal is All You Need: A Symmetry-Informed Inverse Learning Foundation Model for Neuroimaging Diagnostics</a></strong></h5>
+						<p class="publication-authors">Wang LS, Ayubcha C, <strong>Hua Y</strong>, Beam A</p>
+						<p class="publication-venue"><em>medRxiv preprint</em> (2026)</p>
+						<p class="publication-desc">An anomaly detection model for brain MRI, trained only on healthy scans.</p>
+						
+					</div>
+			</div>
+				<div class="publication-item no-figure" data-publication-topics="Neuroimaging">
+					<div class="publication-content">
+						<h5 class="publication-title"><strong><a href="https://advanced.onlinelibrary.wiley.com/doi/abs/10.1002/aisy.202500480" target="_blank" rel="noopener">Riemannian Geometry for the Classification of Brain States with Intracortical Brain Recordings</a></strong></h5>
+						<p class="publication-authors">Marin-Llobet A, Sánchez-Manso S, Manasanch A, Tresserras L, Zhang X, <strong>Hua Y</strong>, Zhao H, Torao-Angosto M, Sanchez-Vives MV, Dalla Porta L</p>
+						<p class="publication-venue"><em>Advanced Intelligent Systems</em> 8(2):e202500480 (2026)</p>
+						<p class="publication-desc">A geometry-based classifier of brain states from recordings inside the brain, compared with neural networks.</p>
+						
+					</div>
+			</div>
+				<div class="publication-item no-figure" data-publication-topics="Cognitive Systems">
+					<div class="publication-content">
+						<h5 class="publication-title"><strong><a href="https://scholarworks.smith.edu/csc_facpubs/425" target="_blank" rel="noopener">A View of the Restaurant Script Through the Lens of Hierarchical Planning</a></strong></h5>
+						<p class="publication-authors">Macbeth JC, Roberts M, Zhang B, Badhan S, Neu M, Garg T, <strong>Hua Y</strong>, Muco M, Zhou M</p>
+						<p class="publication-venue"><em>Advances in Cognitive Systems</em> 2025, pp. 132–154</p>
+						<p class="publication-desc">We build the classic restaurant script as a hierarchical planning problem, so the same knowledge can be used for language understanding and planning.</p>
+						
+					</div>
+			</div>
+				<div class="publication-item no-figure" data-publication-topics="Drug Development">
+					<div class="publication-content">
+						<h5 class="publication-title"><strong><a href="https://onlinelibrary.wiley.com/doi/abs/10.1002/minf.202400325" target="_blank" rel="noopener">Machine Learning in Drug Development for Neurological Diseases: A Review of Blood Brain Barrier Permeability Prediction Models</a></strong></h5>
+						<p class="publication-authors">Nabi AE, Pouladvand P, Liu L, <strong>Hua Y</strong>, Ayubcha C</p>
+						<p class="publication-venue"><em>Molecular Informatics</em> 44(3):e202400325 (2025)</p>
+						<p class="publication-desc">A review of machine learning models that predict if a drug can cross the blood brain barrier.</p>
+						
+					</div>
+			</div>
+				<div class="publication-item no-figure" data-publication-topics="Recommendation">
+					<div class="publication-content">
+						<h5 class="publication-title"><strong><a href="https://dl.acm.org/doi/10.1145/3604915.3608766" target="_blank" rel="noopener">Rethinking Multi-Interest Learning for Candidate Matching in Recommender Systems</a></strong></h5>
+						<p class="publication-authors">Xie Y, Gao J, Zhou P, Ye Q, <strong>Hua Y</strong>, Kim JB, Wu F, Kim S</p>
+						<p class="publication-venue"><em>RecSys</em> 2023, pp. 283–293</p>
+						<p class="publication-desc">We found two training problems in multi-interest recommendation models (easy negative samples and routing collapse), and propose REMI to fix them.</p>
+						
+					</div>
+			</div>
+				<div class="publication-item no-figure" data-publication-topics="Recommendation">
+					<div class="publication-content">
+						<h5 class="publication-title"><strong><a href="https://dl.acm.org/doi/10.1145/3604915.3608786" target="_blank" rel="noopener">Equivariant Contrastive Learning for Sequential Recommendation</a></strong></h5>
+						<p class="publication-authors">Zhou P, Gao J, Xie Y, Ye Q, <strong>Hua Y</strong>, Kim J, Wang S, Kim S</p>
+						<p class="publication-venue"><em>RecSys</em> 2023, pp. 129–140</p>
+						<p class="publication-desc">A contrastive learning method for sequential recommendation that separates data augmentations that change user intent from those that do not.</p>
+						
+					</div>
+			</div>
+				<div class="publication-item no-figure" data-publication-topics="Recommendation">
+					<div class="publication-content">
+						<h5 class="publication-title"><strong><a href="https://arxiv.org/abs/2311.04199" target="_blank" rel="noopener">Exploring Recommendation Capabilities of GPT-4V(ision): A Preliminary Case Study</a></strong></h5>
+						<p class="publication-authors">Zhou P, Cao M, Huang YL, Ye Q, Zhang P, Liu J, Xie Y, <strong>Hua Y</strong>, Kim J</p>
+						<p class="publication-venue"><em>arXiv preprint</em> arXiv:2311.04199 (2023)</p>
+						<p class="publication-desc">A case study of how GPT-4V makes recommendations from images in several domains, and where it falls short.</p>
+						
+					</div>
+			</div>
+				</div>
+			
+				<div class="pub-subarea-panel research-area" id="pub-subarea-panel-5" role="tabpanel" aria-labelledby="pub-subarea-tab-5" data-filter-mode="section" hidden="">
 					<p class="research-area-desc">All publications, sorted by publication time.</p>
 					
 					<div class="research-topic-legend" role="group" aria-label="Filter View all publications by research section">
@@ -2143,7 +2240,7 @@
 						<img src="files/img/papers/care-bench.png" alt="Worked example of CARE-Bench case construction from source conversation to disclosure trajectory" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item no-figure" data-publication-topics="Mental Health" data-publication-sections="Other">
+				<div class="publication-item no-figure" data-publication-topics="Emotion Recognition" data-publication-sections="Other">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://sciety.org/articles/activity/10.31234/osf.io/pny2b_v1" target="_blank" rel="noopener">A Comprehensive Review in Unimodal and Multimodal Emotion Recognition</a></strong></h5>
 						<p class="publication-authors">Luo J, Yang Q, He J, <strong>Hua Y</strong>, Lian Z, Li Y, Song S, Wu W, et al.</p>
@@ -2405,7 +2502,7 @@
 						<img src="files/img/papers/pub2.jpg" alt="AI mental health chatbot evolution figure" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item no-figure" data-publication-topics="Other" data-publication-sections="Other">
+				<div class="publication-item no-figure" data-publication-topics="Cognitive Systems" data-publication-sections="Other">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://scholarworks.smith.edu/csc_facpubs/425" target="_blank" rel="noopener">A View of the Restaurant Script Through the Lens of Hierarchical Planning</a></strong></h5>
 						<p class="publication-authors">Macbeth JC, Roberts M, Zhang B, Badhan S, Neu M, Garg T, <strong>Hua Y</strong>, Muco M, Zhou M</p>
@@ -2414,7 +2511,7 @@
 						
 					</div>
 			</div>
-				<div class="publication-item no-figure" data-publication-topics="Prediction" data-publication-sections="Other">
+				<div class="publication-item no-figure" data-publication-topics="Drug Development" data-publication-sections="Other">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://onlinelibrary.wiley.com/doi/abs/10.1002/minf.202400325" target="_blank" rel="noopener">Machine Learning in Drug Development for Neurological Diseases: A Review of Blood Brain Barrier Permeability Prediction Models</a></strong></h5>
 						<p class="publication-authors">Nabi AE, Pouladvand P, Liu L, <strong>Hua Y</strong>, Ayubcha C</p>
@@ -4445,7 +4542,6 @@
     },
     {
       "area": "Other",
-      "viewAllOnly": true,
       "publications": [
         {
           "title": "Rethinking Multi-Interest Learning for Candidate Matching in Recommender Systems",
@@ -4484,7 +4580,7 @@
           "venue": "<em>OSF preprint</em> (2026)",
           "description": "A review of emotion recognition from face, speech, and text, covering datasets, models, fusion methods, fairness, and evaluation.",
           "topics": [
-            "Mental Health"
+            "Emotion Recognition"
           ]
         },
         {
@@ -4494,7 +4590,7 @@
           "venue": "<em>Advances in Cognitive Systems</em> 2025, pp. 132–154",
           "description": "We build the classic restaurant script as a hierarchical planning problem, so the same knowledge can be used for language understanding and planning.",
           "topics": [
-            "Other"
+            "Cognitive Systems"
           ]
         },
         {
@@ -4534,7 +4630,7 @@
           "venue": "<em>Molecular Informatics</em> 44(3):e202400325 (2025)",
           "description": "A review of machine learning models that predict if a drug can cross the blood brain barrier.",
           "topics": [
-            "Prediction"
+            "Drug Development"
           ]
         }
       ]
@@ -5463,12 +5559,12 @@
 			const areaDescriptions = {
 				'NLP Benchmarks & Models': 'Benchmarks, language model training, and NLP for patient records and social media.',
 				'Health Care AI Evaluation': 'Reviews and frameworks on how health care AI is evaluated.',
+				'Other': 'I also help friends with their research in other fields I am interested in, such as recommender systems, neuroimaging, and drug development.',
 				'Clinical Studies': 'Clinical studies of ALS, myasthenia gravis, lupus nephritis, and melanoma.',
 				'Evaluation for Real Work': 'Studies, benchmarks, and environments built around real work.'
 			};
 			const groupedResearch = research.map(area => ({
 				area: area.area,
-				viewAllOnly: area.viewAllOnly,
 				description: areaDescriptions[area.area],
 				publications: area.publications.map(retag)
 			}));
@@ -5507,7 +5603,7 @@
 				});
 			});
 			const researchSections = [
-				...groupedResearch.filter(area => !area.viewAllOnly),
+				...groupedResearch,
 				{
 					area: 'View all',
 					description: 'All publications, sorted by publication time.',
