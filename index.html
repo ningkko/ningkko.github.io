@@ -110,6 +110,9 @@
 			transition: transform 0.18s ease;
 		}
 		.fold-toggle[aria-expanded="true"] .fold-caret { transform: rotate(180deg); }
+		.fold-toggle[hidden] { display: none; }
+		.publication-item.is-folded { display: none !important; }
+		.pub-subarea-panel .fold-toggle { margin: 0.6rem 0 0; font-size: 0.85rem; }
 		.fold-toggle:hover,
 		.fold-toggle:focus-visible {
 			color: var(--klein, #0044FF);
@@ -167,7 +170,15 @@
 		.news-tag { display: inline-flex; align-items: center; gap: 0.28rem; border: 1px solid #dbe1e6; border-radius: 999px; background: #f7f9fa; color: #52616d; padding: 0.14rem 0.48rem; font-size: 0.75rem; font-weight: 600; line-height: 1.2; white-space: nowrap; vertical-align: 0.08rem; margin-right: 0.5rem; }
 		.news-list .news-tag { border: 0; border-radius: 0; background: transparent; padding: 0; }
 		.news-list .news-tag-icon { width: auto; height: auto; font-size: 1.3rem; line-height: 1; }
-		.news-list .news-date { margin-left: 0.15rem; }
+		#Introduction .news-list { padding-left: 0; }
+		#Introduction .news-list li { display: grid; grid-template-columns: 5.6rem 7.6rem minmax(0, 1fr); gap: 0 0.8rem; align-items: baseline; padding: 0.7rem 0; }
+		#Introduction .news-list li:hover { padding-left: 0; }
+		#Introduction .news-list .news-date { margin: 0; font-size: 0.85rem; font-weight: 400; color: #8a949e; }
+		.news-label { font-size: 0.85rem; font-weight: 700; color: var(--klein, #0044FF); }
+		@media (max-width: 640px) {
+			#Introduction .news-list li { grid-template-columns: auto minmax(0, 1fr); gap: 0.15rem 0.7rem; }
+			.news-text { grid-column: 1 / -1; }
+		}
 		#Introduction .news-list a {
 			border-bottom-color: rgba(0, 68, 255, 0.28);
 		}
@@ -1104,20 +1115,20 @@
 				<div class="news-tag-legend" role="group" aria-label="Filter news by tag" hidden="">
 					<span>Tags:</span>
 					<button class="news-tag news-tag-all" type="button" data-filter-value="all" aria-pressed="true">All</button>
-					<button class="news-tag news-tag-paper" type="button" data-filter-value="paper" aria-pressed="false"><span class="news-tag-icon" aria-hidden="true">📄</span>Paper</button><button class="news-tag news-tag-community" type="button" data-filter-value="community" aria-pressed="false"><span class="news-tag-icon" aria-hidden="true">🤝</span>Community</button><button class="news-tag news-tag-role" type="button" data-filter-value="role" aria-pressed="false"><span class="news-tag-icon" aria-hidden="true">🚀</span>Role</button><button class="news-tag news-tag-funding" type="button" data-filter-value="funding" aria-pressed="false"><span class="news-tag-icon" aria-hidden="true">💰</span>Funding</button><button class="news-tag news-tag-teaching" type="button" data-filter-value="teaching" aria-pressed="false"><span class="news-tag-icon" aria-hidden="true">📚</span>Teaching</button><button class="news-tag news-tag-milestone" type="button" data-filter-value="milestone" aria-pressed="false"><span class="news-tag-icon" aria-hidden="true">🏆</span>Milestone</button>
+					<button class="news-tag news-tag-community" type="button" data-filter-value="community" aria-pressed="false">Community</button><button class="news-tag news-tag-paper" type="button" data-filter-value="paper" aria-pressed="false">Paper</button><button class="news-tag news-tag-role" type="button" data-filter-value="role" aria-pressed="false">Role</button><button class="news-tag news-tag-funding" type="button" data-filter-value="funding" aria-pressed="false">Funding</button><button class="news-tag news-tag-teaching" type="button" data-filter-value="teaching" aria-pressed="false">Teaching</button><button class="news-tag news-tag-milestone" type="button" data-filter-value="milestone" aria-pressed="false">Milestone</button>
 				</div>
 			
 					<div class="news-year">
 						<h4 class="news-year-title">2026</h4>
 						<ul class="news-list">
-							<li data-news-tag="paper" data-folded="false"><span class="news-tag news-tag-paper" role="img" aria-label="Paper" title="Paper"><span class="news-tag-icon" aria-hidden="true">📄</span></span> <span class="news-date">Dec 2026</span> Published the <a href="https://evalscience.org/2026fall-nyc/report/" target="_blank" rel="noopener">EvalScience Fall 2026 Symposium report</a>, on the invited talks, the industry panel, and the 74 accepted papers.</li><li data-news-tag="paper" data-folded="false"><span class="news-tag news-tag-paper" role="img" aria-label="Paper" title="Paper"><span class="news-tag-icon" aria-hidden="true">📄</span></span> <span class="news-date">Dec 2026</span> <a href="https://arxiv.org/abs/2609.23806" target="_blank" rel="noopener">WorkWorlds</a> was accepted to AGENT 2027 at ICSE.</li><li class="is-folded" data-news-tag="community" data-folded="true"><span class="news-tag news-tag-community" role="img" aria-label="Community" title="Community"><span class="news-tag-icon" aria-hidden="true">🤝</span></span> <span class="news-date">Dec 2026</span> EvalScience hosted a community gathering at NeurIPS Atlanta (Dec 10). About 600 people registered and 120+ came. Thank you all for coming!</li><li class="is-folded" data-news-tag="paper" data-folded="true"><span class="news-tag news-tag-paper" role="img" aria-label="Paper" title="Paper"><span class="news-tag-icon" aria-hidden="true">📄</span></span> <span class="news-date">Dec 2026</span> New note: <a href="notes/leaderboard-trainability.html">What the big AI leaderboards measure</a>, on how the 69 benchmarks behind Artificial Analysis, Epoch and LMArena are scored and how many can be used directly as training rewards.</li><li data-news-tag="paper" data-folded="false"><span class="news-tag news-tag-paper" role="img" aria-label="Paper" title="Paper"><span class="news-tag-icon" aria-hidden="true">📄</span></span> <span class="news-date">Nov 2026</span> <a href="https://aclanthology.org/2026.aacl-long.63/" target="_blank" rel="noopener">CARE-Bench</a> was published at AACL 2026. <a href="https://arxiv.org/abs/2611.23216" target="_blank" rel="noopener">Higher-Scoring Coding Models Did Not Get More Work Done</a> is on arXiv.</li><li data-news-tag="community" data-folded="false"><span class="news-tag news-tag-community" role="img" aria-label="Community" title="Community"><span class="news-tag-icon" aria-hidden="true">🤝</span></span> <span class="news-date">Nov 2026</span> Kathryn Hume, Csaba Szepesvári, Hanna Wallach, Eugene Wu, and Orson Xu joined the <a href="https://evalscience.org/people/" target="_blank" rel="noopener"><strong>EvalScience</strong></a> advisory board.</li><li data-news-tag="community" data-folded="false"><span class="news-tag news-tag-community" role="img" aria-label="Community" title="Community"><span class="news-tag-icon" aria-hidden="true">🤝</span></span> <span class="news-date">Nov 2026</span> <a href="https://evalscience.org/2026fall-nyc/" target="_blank" rel="noopener">NYC Symposium</a> (Nov 20): the first symposium received 1,250+ registrations and 215 submissions for 150 seats. We are glad to see the great interest in this field. See you next year!</li><li class="is-folded" data-news-tag="paper" data-folded="true"><span class="news-tag news-tag-paper" role="img" aria-label="Paper" title="Paper"><span class="news-tag-icon" aria-hidden="true">📄</span></span> <span class="news-date">Nov 2026</span> Released <a href="https://www.raycaster.ai/blog/biopharma-bench-v02" target="_blank" rel="noopener">Biopharma Bench v0.2</a>: 81 assignments across 24 company environments. Top pharma companies are joining the next version.</li><li class="is-folded" data-news-tag="community" data-folded="true"><span class="news-tag news-tag-community" role="img" aria-label="Community" title="Community"><span class="news-tag-icon" aria-hidden="true">🤝</span></span> <span class="news-date">Oct 2026</span> EvalScience hosted a closed-door gathering with 40+ <a href="https://luma.com/calendar/cal-H5Y7ZpsLoNOGB04" target="_blank" rel="noopener">agent eval experts</a> in Palo Alto. <a href="https://evalscience.org/2026fall-sf/summary/" target="_blank" rel="noopener">Summary and lessons</a>.</li><li class="is-folded" data-news-tag="community" data-folded="true"><span class="news-tag news-tag-community" role="img" aria-label="Community" title="Community"><span class="news-tag-icon" aria-hidden="true">🤝</span></span> <span class="news-date">Sep 2026</span> Started the <a href="https://evalscience.org/2026fall-cambridge/" target="_blank" rel="noopener">Boston Working Group</a> at MIT (Sep 30). Summaries: <a href="https://evalscience.org/working-groups/boston/2026-09-30/" target="_blank" rel="noopener">Sep 30</a>, <a href="https://evalscience.org/working-groups/boston/2026-10-28/" target="_blank" rel="noopener">Oct 28</a>.</li><li class="is-folded" data-news-tag="paper" data-folded="true"><span class="news-tag news-tag-paper" role="img" aria-label="Paper" title="Paper"><span class="news-tag-icon" aria-hidden="true">📄</span></span> <span class="news-date">Sep 2026</span> Released <a href="https://www.raycaster.ai/blog/biopharma-bench" target="_blank" rel="noopener">Biopharma Bench</a>: 71 professional assignments across 12 company environments, built as a real-data replay. A small side study asks how much an expert-constructed environment can skew the outcome: <a href="https://arxiv.org/abs/2609.23806" target="_blank" rel="noopener">WorkWorlds</a>.</li><li class="is-folded" data-news-tag="role" data-folded="true"><span class="news-tag news-tag-role" role="img" aria-label="Role" title="Role"><span class="news-tag-icon" aria-hidden="true">🚀</span></span> <span class="news-date">Aug 2026</span> Founded <a href="https://evalscience.org/" target="_blank" rel="noopener"><strong>EvalScience</strong></a>, a nonprofit for AI agent evaluation.</li><li class="is-folded" data-news-tag="paper" data-folded="true"><span class="news-tag news-tag-paper" role="img" aria-label="Paper" title="Paper"><span class="news-tag-icon" aria-hidden="true">📄</span></span> <span class="news-date">Aug 2026</span> On arXiv: <a href="https://arxiv.org/abs/2608.18050" target="_blank" rel="noopener">StagedWorkspace</a>, <a href="https://arxiv.org/abs/2608.03731" target="_blank" rel="noopener">CARE-Bench</a>, and <a href="https://arxiv.org/abs/2608.17330" target="_blank" rel="noopener">The Preformulation Gap</a>.</li><li class="is-folded" data-news-tag="paper" data-folded="true"><span class="news-tag news-tag-paper" role="img" aria-label="Paper" title="Paper"><span class="news-tag-icon" aria-hidden="true">📄</span></span> <span class="news-date">Jul 2026</span> Chapter "Advancing Mental Health Research With AI" in <a href="https://shop.elsevier.com/books/artificial-intelligence-in-behavioral-and-mental-health-care/luxton/978-0-443-33151-0" target="_blank" rel="noopener"><em>Artificial Intelligence in Behavioral and Mental Health Care</em></a>. <a href="mailto:yininghua@g.harvard.edu?subject=Request%20for%20Copy%3A%20Advancing%20Mental%20Health%20Research%20With%20AI&amp;body=Hello%2C%0A%0AI%20would%20like%20to%20request%20a%20copy%20of%20your%20chapter%20%27Advancing%20Mental%20Health%20Research%20With%20AI%27%20from%20%27Artificial%20Intelligence%20in%20Behavioral%20and%20Mental%20Health%20Care%20(2nd%20ed.)%27.%0A%0AThank%20you.">Request a copy</a></li><li data-news-tag="funding" data-folded="false"><span class="news-tag news-tag-funding" role="img" aria-label="Funding" title="Funding"><span class="news-tag-icon" aria-hidden="true">💰</span></span> <span class="news-date">Jul 2026</span> Selected for <a href="https://www.anthropic.com/news/claude-science-ai-workbench" target="_blank" rel="noopener">Anthropic's AI for Science Program</a>.</li><li class="is-folded" data-news-tag="community" data-folded="true"><span class="news-tag news-tag-community" role="img" aria-label="Community" title="Community"><span class="news-tag-icon" aria-hidden="true">🤝</span></span> <span class="news-date">Jul 2026</span> <a href="https://psydefdetect-shared-task.github.io/" target="_blank" rel="noopener">PsyDefDetect Shared Task</a> at BioNLP @ ACL 2026 archived.</li><li class="is-folded" data-news-tag="teaching" data-folded="true"><span class="news-tag news-tag-teaching" role="img" aria-label="Teaching" title="Teaching"><span class="news-tag-icon" aria-hidden="true">📚</span></span> <span class="news-date">Spring 2026</span> Taught <em>EPI 288: Intro to ML &amp; Risk Prediction</em>, Harvard T.H. Chan.</li>
+							<li data-news-tag="community" data-folded="false"><span class="news-date">Dec 2026</span><span class="news-label">EvalScience</span><span class="news-text">Published the <a href="https://evalscience.org/2026fall-nyc/report/" target="_blank" rel="noopener">EvalScience Fall 2026 Symposium report</a>, on the invited talks, the industry panel, and the 74 accepted papers.</span></li><li data-news-tag="community" data-folded="false"><span class="news-date">Dec 2026</span><span class="news-label">EvalScience</span><span class="news-text">Jacob Eisenstein joined the <a href="https://evalscience.org/people/" target="_blank" rel="noopener">EvalScience advisory board</a>, together with Kathryn Hume, Csaba Szepesvári, Hanna Wallach, Eugene Wu, and Orson Xu.</span></li><li class="is-folded" data-news-tag="paper" data-folded="true"><span class="news-date">Dec 2026</span><span class="news-label">ICSE</span><span class="news-text"><a href="https://arxiv.org/abs/2609.23806" target="_blank" rel="noopener">WorkWorlds</a> was accepted to AGENT 2027 at ICSE.</span></li><li data-news-tag="community" data-folded="false"><span class="news-date">Dec 2026</span><span class="news-label">NeurIPS</span><span class="news-text">EvalScience hosted a community gathering at NeurIPS Atlanta (Dec 10). About 600 people registered and 120+ came. Thank you all for coming!</span></li><li class="is-folded" data-news-tag="paper" data-folded="true"><span class="news-date">Dec 2026</span><span class="news-label">Note</span><span class="news-text">New note: <a href="notes/leaderboard-trainability.html">What the big AI leaderboards measure</a>, on how the 69 benchmarks behind Artificial Analysis, Epoch and LMArena are scored and how many can be used directly as training rewards.</span></li><li class="is-folded" data-news-tag="paper" data-folded="true"><span class="news-date">Nov 2026</span><span class="news-label">AACL</span><span class="news-text"><a href="https://aclanthology.org/2026.aacl-long.63/" target="_blank" rel="noopener">CARE-Bench</a> was published at AACL 2026. <a href="https://arxiv.org/abs/2611.23216" target="_blank" rel="noopener">Higher-Scoring Coding Models Did Not Get More Work Done</a> is on arXiv.</span></li><li data-news-tag="community" data-folded="false"><span class="news-date">Nov 2026</span><span class="news-label">EvalScience</span><span class="news-text"><a href="https://evalscience.org/2026fall-nyc/" target="_blank" rel="noopener">NYC Symposium</a> (Nov 20): the first symposium received 1,250+ registrations and 215 submissions for 150 seats. We are glad to see the great interest in this field. See you next year!</span></li><li class="is-folded" data-news-tag="paper" data-folded="true"><span class="news-date">Nov 2026</span><span class="news-label">Benchmark</span><span class="news-text">Released <a href="https://www.raycaster.ai/blog/biopharma-bench-v02" target="_blank" rel="noopener">Biopharma Bench v0.2</a>: 81 assignments across 24 company environments. Top pharma companies are joining the next version.</span></li><li class="is-folded" data-news-tag="community" data-folded="true"><span class="news-date">Oct 2026</span><span class="news-label">EvalScience</span><span class="news-text">EvalScience hosted a closed-door gathering with 40+ <a href="https://luma.com/calendar/cal-H5Y7ZpsLoNOGB04" target="_blank" rel="noopener">agent eval experts</a> in Palo Alto. <a href="https://evalscience.org/2026fall-sf/summary/" target="_blank" rel="noopener">Summary and lessons</a>.</span></li><li class="is-folded" data-news-tag="community" data-folded="true"><span class="news-date">Sep 2026</span><span class="news-label">EvalScience</span><span class="news-text">Started the <a href="https://evalscience.org/2026fall-cambridge/" target="_blank" rel="noopener">Boston Working Group</a> at MIT (Sep 30). Summaries: <a href="https://evalscience.org/working-groups/boston/2026-09-30/" target="_blank" rel="noopener">Sep 30</a>, <a href="https://evalscience.org/working-groups/boston/2026-10-28/" target="_blank" rel="noopener">Oct 28</a>.</span></li><li class="is-folded" data-news-tag="paper" data-folded="true"><span class="news-date">Sep 2026</span><span class="news-label">Benchmark</span><span class="news-text">Released <a href="https://www.raycaster.ai/blog/biopharma-bench" target="_blank" rel="noopener">Biopharma Bench</a>: 71 professional assignments across 12 company environments, built as a real-data replay. A small side study asks how much an expert-constructed environment can skew the outcome: <a href="https://arxiv.org/abs/2609.23806" target="_blank" rel="noopener">WorkWorlds</a>.</span></li><li class="is-folded" data-news-tag="role" data-folded="true"><span class="news-date">Aug 2026</span><span class="news-label">EvalScience</span><span class="news-text">Founded <a href="https://evalscience.org/" target="_blank" rel="noopener"><strong>EvalScience</strong></a>, a nonprofit for AI agent evaluation.</span></li><li class="is-folded" data-news-tag="paper" data-folded="true"><span class="news-date">Aug 2026</span><span class="news-label">arXiv</span><span class="news-text">On arXiv: <a href="https://arxiv.org/abs/2608.18050" target="_blank" rel="noopener">StagedWorkspace</a>, <a href="https://arxiv.org/abs/2608.03731" target="_blank" rel="noopener">CARE-Bench</a>, and <a href="https://arxiv.org/abs/2608.17330" target="_blank" rel="noopener">The Preformulation Gap</a>.</span></li><li class="is-folded" data-news-tag="paper" data-folded="true"><span class="news-date">Jul 2026</span><span class="news-label">Book chapter</span><span class="news-text">Chapter "Advancing Mental Health Research With AI" in <a href="https://shop.elsevier.com/books/artificial-intelligence-in-behavioral-and-mental-health-care/luxton/978-0-443-33151-0" target="_blank" rel="noopener"><em>Artificial Intelligence in Behavioral and Mental Health Care</em></a>. <a href="mailto:yininghua@g.harvard.edu?subject=Request%20for%20Copy%3A%20Advancing%20Mental%20Health%20Research%20With%20AI&amp;body=Hello%2C%0A%0AI%20would%20like%20to%20request%20a%20copy%20of%20your%20chapter%20%27Advancing%20Mental%20Health%20Research%20With%20AI%27%20from%20%27Artificial%20Intelligence%20in%20Behavioral%20and%20Mental%20Health%20Care%20(2nd%20ed.)%27.%0A%0AThank%20you.">Request a copy</a></span></li><li class="is-folded" data-news-tag="funding" data-folded="true"><span class="news-date">Jul 2026</span><span class="news-label">Anthropic</span><span class="news-text">Selected for <a href="https://www.anthropic.com/news/claude-science-ai-workbench" target="_blank" rel="noopener">Anthropic's AI for Science Program</a>.</span></li><li class="is-folded" data-news-tag="community" data-folded="true"><span class="news-date">Jul 2026</span><span class="news-label">ACL</span><span class="news-text"><a href="https://psydefdetect-shared-task.github.io/" target="_blank" rel="noopener">PsyDefDetect Shared Task</a> at BioNLP @ ACL 2026 archived.</span></li><li class="is-folded" data-news-tag="teaching" data-folded="true"><span class="news-date">Spring 2026</span><span class="news-label">Harvard</span><span class="news-text">Taught <em>EPI 288: Intro to ML &amp; Risk Prediction</em>, Harvard T.H. Chan.</span></li>
 						</ul>
 					</div>
 				
 					<div class="news-year" hidden="">
 						<h4 class="news-year-title">2025</h4>
 						<ul class="news-list">
-							<li class="is-folded" data-news-tag="paper" data-folded="true"><span class="news-tag news-tag-paper" role="img" aria-label="Paper" title="Paper"><span class="news-tag-icon" aria-hidden="true">📄</span></span> <span class="news-date">Oct 2025</span> Systematic review of AI mental health chatbots in <a href="https://pubmed.ncbi.nlm.nih.gov/40948070/" target="_blank" rel="noopener"><em>World Psychiatry</em></a>.</li><li class="is-folded" data-news-tag="paper" data-folded="true"><span class="news-tag news-tag-paper" role="img" aria-label="Paper" title="Paper"><span class="news-tag-icon" aria-hidden="true">📄</span></span> <span class="news-date">Jul–Aug 2025</span> Papers accepted at <em>World Psychiatry</em>, <em>npj Digital Medicine</em>, <em>JMIR AI</em>, <em>Translational Psychiatry</em>, and <em>NPP-Digital Psychiatry &amp; Neuroscience</em>.</li><li class="is-folded" data-news-tag="milestone" data-folded="true"><span class="news-tag news-tag-milestone" role="img" aria-label="Milestone" title="Milestone"><span class="news-tag-icon" aria-hidden="true">🏆</span></span> <span class="news-date">Jun 2025</span> Passed PhD Qualification Exam 1.</li><li class="is-folded" data-news-tag="role" data-folded="true"><span class="news-tag news-tag-role" role="img" aria-label="Role" title="Role"><span class="news-tag-icon" aria-hidden="true">🚀</span></span> <span class="news-date">May 2025</span> Joined Dandelion Health for a summer internship.</li><li class="is-folded" data-news-tag="paper" data-folded="true"><span class="news-tag news-tag-paper" role="img" aria-label="Paper" title="Paper"><span class="news-tag-icon" aria-hidden="true">📄</span></span> <span class="news-date">Apr 2025</span> Scoping review of LLMs for mental-health tasks in <a href="https://www.nature.com/articles/s41746-025-01611-4" target="_blank" rel="noopener"><em>npj Digital Medicine</em></a>.</li><li class="is-folded" data-news-tag="paper" data-folded="true"><span class="news-tag news-tag-paper" role="img" aria-label="Paper" title="Paper"><span class="news-tag-icon" aria-hidden="true">📄</span></span> <span class="news-date">Jan 2025</span> Best Short Paper at <a href="https://aclanthology.org/2025.coling-main.616/" target="_blank" rel="noopener"><strong>COLING 2025</strong></a>.</li>
+							<li class="is-folded" data-news-tag="paper" data-folded="true"><span class="news-date">Oct 2025</span><span class="news-label">World Psychiatry</span><span class="news-text">Systematic review of AI mental health chatbots in <a href="https://pubmed.ncbi.nlm.nih.gov/40948070/" target="_blank" rel="noopener"><em>World Psychiatry</em></a>.</span></li><li class="is-folded" data-news-tag="paper" data-folded="true"><span class="news-date">Jul–Aug 2025</span><span class="news-label">Journals</span><span class="news-text">Papers accepted at <em>World Psychiatry</em>, <em>npj Digital Medicine</em>, <em>JMIR AI</em>, <em>Translational Psychiatry</em>, and <em>NPP-Digital Psychiatry &amp; Neuroscience</em>.</span></li><li class="is-folded" data-news-tag="milestone" data-folded="true"><span class="news-date">Jun 2025</span><span class="news-label">Harvard</span><span class="news-text">Passed PhD Qualification Exam 1.</span></li><li class="is-folded" data-news-tag="role" data-folded="true"><span class="news-date">May 2025</span><span class="news-label">Dandelion</span><span class="news-text">Joined Dandelion Health for a summer internship.</span></li><li class="is-folded" data-news-tag="paper" data-folded="true"><span class="news-date">Apr 2025</span><span class="news-label">npj</span><span class="news-text">Scoping review of LLMs for mental-health tasks in <a href="https://www.nature.com/articles/s41746-025-01611-4" target="_blank" rel="noopener"><em>npj Digital Medicine</em></a>.</span></li><li class="is-folded" data-news-tag="paper" data-folded="true"><span class="news-date">Jan 2025</span><span class="news-label">COLING</span><span class="news-text">Best Short Paper at <a href="https://aclanthology.org/2025.coling-main.616/" target="_blank" rel="noopener"><strong>COLING 2025</strong></a>.</span></li>
 						</ul>
 					</div>
 				<div class="news-fold-wrap"><button class="fold-toggle" type="button" aria-expanded="false" data-label-show="more" data-label-hide="less"><span class="fold-label">more</span><svg class="fold-caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 3.6 L5 6.4 L7.8 3.6" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></div></div>
@@ -1338,7 +1349,7 @@
 						
 					</div>
 			</div>
-				<div class="publication-item no-figure" data-publication-topics="Patient Records">
+				<div class="publication-item no-figure is-folded" data-publication-topics="Patient Records">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://www.auajournals.org/doi/abs/10.1097/01.JU.0001191704.13236.7f.04" target="_blank" rel="noopener">Classifying Urinary Tract Dilation and Vesicoureteral Reflux: De Novo Natural Language Processing Model Versus ChatGPT</a></strong></h5>
 						<p class="publication-authors">Wang HHS, Li M, Zhang A, Nichol S, <strong>Hua Y</strong>, Estrada C</p>
@@ -1347,7 +1358,7 @@
 						
 					</div>
 			</div>
-				<div class="publication-item" data-publication-topics="Benchmarks">
+				<div class="publication-item is-folded" data-publication-topics="Benchmarks">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://arxiv.org/abs/2504.19314" target="_blank" rel="noopener">BrowseComp-ZH: Benchmarking Web Browsing Ability of Large Language Models in Chinese</a></strong></h5>
 						<p class="publication-authors">Zhou P, Leon B, Ying X, Zhang C, Shao Y, Ye Q, Chong D, Jin Z, Xie C, Cao M, Gu Y, Hong S, Ren J, Chen J, Liu C, <strong>Hua Y</strong></p>
@@ -1360,7 +1371,7 @@
 						<img src="files/img/papers/browsecomp.png" alt="Performance of models and AI search products on the BrowseComp-ZH dataset" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item" data-publication-topics="Language Models">
+				<div class="publication-item is-folded" data-publication-topics="Language Models">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://aclanthology.org/2025.findings-emnlp.1312/" target="_blank" rel="noopener">DeKeyNLU: Enhancing Natural Language to SQL Generation through Task Decomposition and Keyword Extraction</a></strong></h5>
 						<p class="publication-authors">Chen J, Chen Z, Hu X, Zhou P, <strong>Hua Y</strong>, Fang H, Choy CHY, Ke X, Luo J, Yuan Z</p>
@@ -1373,7 +1384,7 @@
 						<img src="files/img/papers/dekey.png" alt="DeKeySQL task decomposition, keyword extraction, and performance comparison" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item" data-publication-topics="Social Media">
+				<div class="publication-item is-folded" data-publication-topics="Social Media">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://aclanthology.org/2025.clpsych-1.21/" target="_blank" rel="noopener">From Posts to Timelines: Modeling Mental Health Dynamics from Social Media Timelines with Hybrid LLMs</a></strong></h5>
 						<p class="publication-authors">Wang Z, Na H, Gao R, Ma J, <strong>Hua Y</strong>, Chen L, Wang W</p>
@@ -1386,7 +1397,7 @@
 						<img src="files/img/papers/posts-timelines.png" alt="Hybrid LLM framework for identifying adaptive and maladaptive evidence in social-media timelines" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item" data-publication-topics="Language Models">
+				<div class="publication-item is-folded" data-publication-topics="Language Models">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://aclanthology.org/2025.coling-main.616/" target="_blank" rel="noopener">Detecting Conversational Mental Manipulation with Intent-Aware Prompting</a></strong></h5>
 						<p class="publication-authors">Ma J., Na H., Wang Z., <strong>Hua Y</strong>, Liu Y., Wang W., Chen L.</p>
@@ -1399,7 +1410,7 @@
 						<img src="files/img/papers/pub5.jpg" alt="Mental manipulation detection figure" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item" data-publication-topics="Patient Records">
+				<div class="publication-item is-folded" data-publication-topics="Patient Records">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://pubmed.ncbi.nlm.nih.gov/39864108/" target="_blank" rel="noopener">Identification of an ANCA-associated vasculitis cohort using deep learning and electronic health records</a></strong></h5>
 						<p class="publication-authors">Wang L, Novoa-Laurentiev J, Cook C, Srivatsan S, <strong>Hua Y</strong>, Yang J, Miloslavsky E, Choi HK, Zhou L, Wallace ZS</p>
@@ -1412,7 +1423,7 @@
 						<img src="files/img/papers/anca.jpg" alt="Two-phase process for identifying ANCA-associated vasculitis cases from electronic health records" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item" data-publication-topics="Patient Records">
+				<div class="publication-item is-folded" data-publication-topics="Patient Records">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10984080/" target="_blank" rel="noopener">Identifying psychosis episodes in psychiatric admission notes via rule-based methods, machine learning, and pre-trained language models</a></strong></h5>
 						<p class="publication-authors"><strong>Hua Y</strong>, Blackley S.V., Shinn A.K., Skinner J.P., Moran L.V., Zhou L.</p>
@@ -1425,7 +1436,7 @@
 						<img src="files/img/papers/pub21.jpg" alt="Psychosis identification in admission notes figure" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item" data-publication-topics="Social Media">
+				<div class="publication-item is-folded" data-publication-topics="Social Media">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://www.sciencedirect.com/science/article/pii/S1532046425000073" target="_blank" rel="noopener">Analysis of longitudinal social media for monitoring symptoms during a pandemic</a></strong></h5>
 						<p class="publication-authors">Lin S, Garay L, <strong>Hua Y</strong>, Guo Z, Li W, Li M, Zhang Y, Xu X, Yang J</p>
@@ -1438,7 +1449,7 @@
 						<img src="files/img/papers/longitudinal-symptom-monitoring.png" alt="Longitudinal social-media pipeline for pandemic symptom surveillance with NER, denoising, and UMLS normalization" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item" data-publication-topics="Social Media">
+				<div class="publication-item is-folded" data-publication-topics="Social Media">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://www.jmir.org/2025/1/e63755/" target="_blank" rel="noopener">Characterizing Public Sentiments and Drug Interactions in the COVID-19 Pandemic Using Social Media</a></strong></h5>
 						<p class="publication-authors">Li W, <strong>Hua Y</strong>, Zhou P, Zhou L, Xu X, Yang J</p>
@@ -1451,7 +1462,7 @@
 						<img src="files/img/papers/drug-sentiment.png" alt="Workflow for extracting drug mentions, sentiment, topics, and co-occurrence networks from social media" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item no-figure" data-publication-topics="Benchmarks">
+				<div class="publication-item no-figure is-folded" data-publication-topics="Benchmarks">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://dl.acm.org/doi/10.1145/3711896.3737406" target="_blank" rel="noopener">ClimateIQA: A New Dataset and Benchmark to Advance Vision-Language Models in Meteorology Anomalies Analysis</a></strong></h5>
 						<p class="publication-authors">Chen J, Zhou P, <strong>Hua Y</strong>, Chong D, Cao M, Li Y, Chen W, Zhu B, Liang J, Yuan Z</p>
@@ -1460,7 +1471,7 @@
 						
 					</div>
 			</div>
-				<div class="publication-item" data-publication-topics="Benchmarks">
+				<div class="publication-item is-folded" data-publication-topics="Benchmarks">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://aclanthology.org/2024.emnlp-main.759/" target="_blank" rel="noopener">Large language models are poor clinical decision-makers: a comprehensive benchmark</a></strong></h5>
 						<p class="publication-authors">Liu F, Li Z, Zhou H, ... , <strong>Hua Y</strong>, ... , Clifton D.A.</p>
@@ -1473,7 +1484,7 @@
 						<img src="files/img/papers/pub9.jpg" alt="LLM clinical decision-making benchmark figure" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item" data-publication-topics="Benchmarks">
+				<div class="publication-item is-folded" data-publication-topics="Benchmarks">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://aclanthology.org/2024.acl-long.328/" target="_blank" rel="noopener">FinTextQA: A Dataset for Long-form Financial Question Answering</a></strong></h5>
 						<p class="publication-authors">Chen J, Zhou P, <strong>Hua Y</strong>, Loh Y, Chen K, Li Z, Zhu B, Liang J</p>
@@ -1486,7 +1497,7 @@
 						<img src="files/img/papers/fintextqa.png" alt="FinTextQA retrieval-augmented long-form question-answering workflow" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item" data-publication-topics="Social Media">
+				<div class="publication-item is-folded" data-publication-topics="Social Media">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11187427/" target="_blank" rel="noopener">Streamlining social media information retrieval for COVID-19 research with deep learning</a></strong></h5>
 						<p class="publication-authors"><strong>Hua Y</strong>, Lin S., Li M., Zhang Y., Foer D., Zhou P., Zhou L., Yang J.</p>
@@ -1499,7 +1510,7 @@
 						<img src="files/img/papers/social-media-retrieval.png" alt="Pipeline and example for colloquial symptom dictionary construction from COVID-19 tweets" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item" data-publication-topics="Patient Records">
+				<div class="publication-item is-folded" data-publication-topics="Patient Records">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://www.medrxiv.org/content/10.1101/2024.01.23.24301680v1" target="_blank" rel="noopener">High-performing Multi-task Model of Urinary Tract Dilation (UTD) Classification for Neonatal Ultrasound Reports Through Natural Language Processing</a></strong></h5>
 						<p class="publication-authors"><strong>Hua Y</strong>, Mukkamala A, Estrada C, Li ML, Wang HHS</p>
@@ -1512,7 +1523,7 @@
 						<img src="files/img/papers/utd-ultrasound.png" alt="Overall study design for multi-task UTD classification from neonatal ultrasound reports" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item" data-publication-topics="Social Media">
+				<div class="publication-item is-folded" data-publication-topics="Social Media">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://spj.science.org/doi/10.34133/hds.0127" target="_blank" rel="noopener">Sexual and Gender-Diverse Individuals Face More Health Challenges During COVID-19: A Large-Scale Social Media Analysis with Natural Language Processing</a></strong></h5>
 						<p class="publication-authors">Zhang Z, <strong>Hua Y</strong>, Zhou P, Lin S, Li M, Zhang Y, Zhou L, Liao Y, Yang J</p>
@@ -1525,7 +1536,7 @@
 						<img src="files/img/papers/sgd-covid-health.png" alt="Symptom distributions and organ-system impacts for SGD and non-SGD users who self-report COVID-19 positive" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item no-figure" data-publication-topics="Language Models">
+				<div class="publication-item no-figure is-folded" data-publication-topics="Language Models">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong>Utilizing Large Language Models to Assist in the Construction of a Rare Disease Literature Network Database</strong></h5>
 						<p class="publication-authors">He G, Shi X, Cao Y, Ding J, Wu J, Duan Y, Du J, Liang Z, <strong>Hua Y</strong>, Guo J, et al.</p>
@@ -1534,7 +1545,7 @@
 						
 					</div>
 			</div>
-				<div class="publication-item" data-publication-topics="Benchmarks">
+				<div class="publication-item is-folded" data-publication-topics="Benchmarks">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://github.com/williamliujl/CMExam" target="_blank" rel="noopener">Benchmarking Large Language Models on CMExam: A Comprehensive Chinese Medical Exam Dataset</a></strong></h5>
 						<p class="publication-authors">Liu J, Zhou P, <strong>Hua Y</strong>, Chong D, Tian Z, Liu A, Wang H, You C, Guo Z, Zhu L, Li M.L., et al.</p>
@@ -1547,7 +1558,7 @@
 						<img src="files/img/papers/pub10.jpg" alt="Overview of the CMExam Chinese medical exam benchmark and LLM evaluation results" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item" data-publication-topics="Benchmarks">
+				<div class="publication-item is-folded" data-publication-topics="Benchmarks">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://scholarworks.smith.edu/csc_facpubs/368" target="_blank" rel="noopener">Humans Against Large Language Models on Hard Paraphrase Detection Tasks</a></strong></h5>
 						<p class="publication-authors">Macbeth JC, Chang E, Chen JG, <strong>Hua Y</strong>, Grandic S, Zheng WX</p>
@@ -1560,7 +1571,7 @@
 						<img src="files/img/papers/humans-paraphrase.png" alt="Human versus model performance on hard paraphrase detection" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item" data-publication-topics="Language Models">
+				<div class="publication-item is-folded" data-publication-topics="Language Models">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://arxiv.org/abs/2310.09089" target="_blank" rel="noopener">Qilin-Med: Multi-stage Knowledge Injection Advanced Medical Large Language Model</a></strong></h5>
 						<p class="publication-authors">Ye Q, Liu J, Chong D, Zhou P, <strong>Hua Y</strong>, Liu F, Cao M, Wang Z, Cheng X, et al.</p>
@@ -1573,7 +1584,7 @@
 						<img src="files/img/papers/qilin-med.png" alt="Qilin-Med multi-stage CPT–SFT–DPO construction pipeline" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item" data-publication-topics="Language Models">
+				<div class="publication-item is-folded" data-publication-topics="Language Models">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://arxiv.org/abs/2310.17956" target="_blank" rel="noopener">Qilin-Med-VL: Towards Chinese Large Vision-Language Model for General Healthcare</a></strong></h5>
 						<p class="publication-authors">Liu J, Wang Z, Ye Q, Chong D, Zhou P, <strong>Hua Y</strong></p>
@@ -1586,7 +1597,7 @@
 						<img src="files/img/papers/qilin-med-vl.png" alt="Two-stage curriculum training scheme of Qilin-Med-VL" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item" data-publication-topics="Language Models">
+				<div class="publication-item is-folded" data-publication-topics="Language Models">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://arxiv.org/abs/2311.00204" target="_blank" rel="noopener">Continuous Training and Fine-tuning for Domain-Specific Language Models in Medical Question Answering</a></strong></h5>
 						<p class="publication-authors">Guo Z, <strong>Hua Y</strong></p>
@@ -1599,7 +1610,7 @@
 						<img src="files/img/papers/continuous-training.png" alt="Continuous training and fine-tuning results for domain-specific medical language models" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item" data-publication-topics="Language Models">
+				<div class="publication-item is-folded" data-publication-topics="Language Models">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://doi.org/10.24963/ijcai.2023/698" target="_blank" rel="noopener">GreenPLM: Cross-Lingual Transfer of Monolingual Pre-Trained Language Models at Almost No Cost</a></strong></h5>
 						<p class="publication-authors">Zeng Q, Garay L, Zhou P, Chong D, <strong>Hua Y</strong>, Wu J, Pan Y, Zhou H, Voigt R, Yang J</p>
@@ -1612,7 +1623,7 @@
 						<img src="files/img/papers/greenplm.png" alt="Trends of complexity and training cost in mainstream pretrained language models" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item" data-publication-topics="Patient Records">
+				<div class="publication-item is-folded" data-publication-topics="Patient Records">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://doi.org/10.1016/j.jbi.2023.104507" target="_blank" rel="noopener">A Deep Learning Approach for Transgender and Gender Diverse Patient Identification in Electronic Health Records</a></strong></h5>
 						<p class="publication-authors"><strong>Hua Y</strong>, Wang L., Nguyen V., Rieu-Werden M., McDowell A., Bates D.W., Foer D., Zhou L.</p>
@@ -1625,7 +1636,7 @@
 						<img src="files/img/papers/pub22.jpg" alt="Transgender patient identification pipeline" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item" data-publication-topics="Social Media">
+				<div class="publication-item is-folded" data-publication-topics="Social Media">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://arxiv.org/abs/2302.12044" target="_blank" rel="noopener">Exploring Social Media for Early Detection of Depression in COVID-19 Patients</a></strong></h5>
 						<p class="publication-authors">Wu J, Wu X, <strong>Hua Y</strong>, Lin S, Zheng Y, Yang J</p>
@@ -1638,7 +1649,7 @@
 						<img src="files/img/papers/depression.png" alt="Longitudinal social-media timeline for early depression-risk prediction" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item" data-publication-topics="Social Media">
+				<div class="publication-item is-folded" data-publication-topics="Social Media">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://www.jmir.org/2023/1/e45419/" target="_blank" rel="noopener">Trend and Co-Occurrence Network of COVID-19 Symptoms From Large-Scale Social Media Data</a></strong></h5>
 						<p class="publication-authors">Wu J, Wang L, <strong>Hua Y</strong>, Li M, Zhou L, Bates DW, Yang J</p>
@@ -1651,7 +1662,7 @@
 						<img src="files/img/papers/symptom-network.png" alt="COVID-19 symptom extraction, prevalence, and co-occurrence analysis workflow" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item no-figure" data-publication-topics="Patient Records">
+				<div class="publication-item no-figure is-folded" data-publication-topics="Patient Records">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong>Rule-based Natural Language Processing Approach to Detect Delirium on a Pre-Trained Deep Learning Model Framework</strong></h5>
 						<p class="publication-authors">Munoz R, <strong>Hua Y</strong>, Seibold EL, Ahrens E, Redaelli S, Suleiman A, et al.</p>
@@ -1660,7 +1671,7 @@
 						
 					</div>
 			</div>
-				<div class="publication-item no-figure" data-publication-topics="Benchmarks">
+				<div class="publication-item no-figure is-folded" data-publication-topics="Benchmarks">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://arxiv.org/abs/2209.13773" target="_blank" rel="noopener">METS-CoV: A Dataset of Medical Entity and Targeted Sentiment on COVID-19 Related Tweets</a></strong></h5>
 						<p class="publication-authors">Zhou P, Wang Z, Chong D, Guo Z, <strong>Hua Y</strong>, Su Z, Teng Z, Wu J, Yang J</p>
@@ -1669,7 +1680,7 @@
 						
 					</div>
 			</div>
-				<div class="publication-item" data-publication-topics="Social Media">
+				<div class="publication-item is-folded" data-publication-topics="Social Media">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://aclanthology.org/2022.lrec-1.780/" target="_blank" rel="noopener">Annotating the Tweebank Corpus on Named Entity Recognition and Building NLP Models for Social Media Analysis</a></strong></h5>
 						<p class="publication-authors">Jiang H*, <strong>Hua Y*</strong>, Beeferman D, Roy D (*co-first)</p>
@@ -1682,7 +1693,7 @@
 						<img src="files/img/papers/tweebank.png" alt="Tweebank named entity recognition annotation and models" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item" data-publication-topics="Social Media">
+				<div class="publication-item is-folded" data-publication-topics="Social Media">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9278189/" target="_blank" rel="noopener">Using Twitter to understand perceptions of approved vs. off-label COVID-19 medications</a></strong></h5>
 						<p class="publication-authors"><strong>Hua Y</strong>, Jiang H., Lin S., Yang J., Plasek J.M., Bates D.W., Zhou L.</p>
@@ -1695,7 +1706,7 @@
 						<img src="files/img/papers/pub13.jpg" alt="Twitter COVID-19 medication perceptions figure" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item" data-publication-topics="Social Media">
+				<div class="publication-item is-folded" data-publication-topics="Social Media">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://www.jmir.org/2022/10/e39676/" target="_blank" rel="noopener">Tracking the Impact of COVID-19 and Lockdown Policies on Public Mental Health Using Social Media</a></strong></h5>
 						<p class="publication-authors">Li M, <strong>Hua Y</strong>, Liao Y, Zhou L, Li X, Wang L, Yang J</p>
@@ -1708,7 +1719,7 @@
 						<img src="files/img/papers/lockdown-mental-health.png" alt="State-level mental-health discussion map and monthly heatmap during COVID-19 lockdowns" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item no-figure" data-publication-topics="Patient Records">
+				<div class="publication-item no-figure is-folded" data-publication-topics="Patient Records">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong>Identifying Transgender and Gender Diverse Individuals in Electronic Health Records: A Context-aware Natural Language Processing Approach</strong></h5>
 						<p class="publication-authors"><strong>Hua Y</strong>, Nguyen V, Wang L, Foer D, Zhou L</p>
@@ -1717,6 +1728,7 @@
 						
 					</div>
 			</div>
+					<button class="fold-toggle" type="button" aria-expanded="false" data-label-show="show all 36" data-label-hide="show fewer"><span class="fold-label">show all 36</span><svg class="fold-caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 3.6 L5 6.4 L7.8 3.6" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
 				</div>
 			
 				<div class="pub-subarea-panel research-area" id="pub-subarea-panel-1" role="tabpanel" aria-labelledby="pub-subarea-tab-1" data-filter-mode="topic" hidden="">
@@ -1789,7 +1801,7 @@
 						<img src="files/img/papers/mindbench.png" alt="MindBench.ai integrated evaluation platform and assessment components" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item no-figure" data-publication-topics="Reviews">
+				<div class="publication-item no-figure is-folded" data-publication-topics="Reviews">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12079407/" target="_blank" rel="noopener">The evolving field of digital mental health: current evidence and implementation issues for smartphone apps, generative artificial intelligence, and virtual reality</a></strong></h5>
 						<p class="publication-authors">Torous J, Linardon J, Goldberg SB, Sun S, Bell I, Nicholas J, Hassan L, <strong>Hua Y</strong>, Milton A, Firth J</p>
@@ -1798,7 +1810,7 @@
 						
 					</div>
 			</div>
-				<div class="publication-item" data-publication-topics="Reviews">
+				<div class="publication-item is-folded" data-publication-topics="Reviews">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://www.nature.com/articles/s44222-025-00279-5" target="_blank" rel="noopener">Application of large language models in medicine</a></strong></h5>
 						<p class="publication-authors">Liu F, Zhou H, <strong>Hua Y</strong>, et al.</p>
@@ -1811,7 +1823,7 @@
 						<img src="files/img/papers/medical-llms.png" alt="Development and scale of general and medical large language models" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item" data-publication-topics="Reviews">
+				<div class="publication-item is-folded" data-publication-topics="Reviews">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://doi.org/10.1007/s40501-025-00363-y" target="_blank" rel="noopener">Large Language Models in Mental Health Care: A Scoping Review</a></strong></h5>
 						<p class="publication-authors"><strong>Hua Y</strong>, Liu F, Yang K, Li Z, Na H, Sheu Y, Zhou P, Moran LV, Ananiadou S, Clifton DA, Beam A, Torous J</p>
@@ -1824,7 +1836,7 @@
 						<img src="files/img/papers/llm-mh-scoping.png" alt="Distribution of reviewed LLM mental health care studies by application area" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item" data-publication-topics="Reviews">
+				<div class="publication-item is-folded" data-publication-topics="Reviews">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11707704/" target="_blank" rel="noopener">From statistics to deep learning: Using large language models in psychiatric research</a></strong></h5>
 						<p class="publication-authors"><strong>Hua Y</strong>, Beam A, Chibnik LB, Torous J</p>
@@ -1837,7 +1849,7 @@
 						<img src="files/img/papers/llm-psychiatric-research.png" alt="Large language models implementation considerations across stages of psychiatric care" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item" data-publication-topics="Reviews">
+				<div class="publication-item is-folded" data-publication-topics="Reviews">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://aclanthology.org/2025.findings-acl.385/" target="_blank" rel="noopener">A Survey of Large Language Models in Psychotherapy: Current Landscape and Future Directions</a></strong></h5>
 						<p class="publication-authors">Na H, <strong>Hua Y</strong>, Wang Z, Shen T, Yu B, Wang L, Wang W, Torous J, Chen L</p>
@@ -1850,7 +1862,7 @@
 						<img src="files/img/papers/psychotherapy-survey.png" alt="Comparison of psychological assessment studies by input characteristics and methodology" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item" data-publication-topics="Reviews">
+				<div class="publication-item is-folded" data-publication-topics="Reviews">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://www.nature.com/articles/s41746-025-01611-4" target="_blank" rel="noopener">A scoping review of large language models for generative tasks in mental health care</a></strong></h5>
 						<p class="publication-authors"><strong>Hua Y</strong>, Na H, Li Z, Liu F, Fang X, Clifton D, Torous J</p>
@@ -1863,7 +1875,7 @@
 						<img src="files/img/papers/pub1.jpg" alt="LLM mental health care scoping review figure" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item" data-publication-topics="Reviews">
+				<div class="publication-item is-folded" data-publication-topics="Reviews">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://pubmed.ncbi.nlm.nih.gov/40948070/" target="_blank" rel="noopener">Charting the evolution of AI mental health chatbots: from rule-based to large language models</a></strong></h5>
 						<p class="publication-authors"><strong>Hua Y*</strong>, Siddals S*, Ma Z, Galatzer-Levy I, Xia W, Hau C, Na H, Flathers M, Linardon J, Ayubcha C, Torous J (*co-first)</p>
@@ -1876,6 +1888,7 @@
 						<img src="files/img/papers/pub2.jpg" alt="AI mental health chatbot evolution figure" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
+					<button class="fold-toggle" type="button" aria-expanded="false" data-label-show="show all 12" data-label-hide="show fewer"><span class="fold-label">show all 12</span><svg class="fold-caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 3.6 L5 6.4 L7.8 3.6" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
 				</div>
 			
 				<div class="pub-subarea-panel research-area" id="pub-subarea-panel-2" role="tabpanel" aria-labelledby="pub-subarea-tab-2" data-filter-mode="topic" hidden="">
@@ -1918,6 +1931,7 @@
 						
 					</div>
 			</div>
+					
 				</div>
 			
 				<div class="pub-subarea-panel research-area" id="pub-subarea-panel-3" role="tabpanel" aria-labelledby="pub-subarea-tab-3" data-filter-mode="topic" hidden="">
@@ -1981,6 +1995,7 @@
 						<img src="files/img/papers/stagedworkspace.png" alt="Workspace synchronization across parsed, native, and review views in StagedWorkspace" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
+					
 				</div>
 			
 				<div class="pub-subarea-panel research-area" id="pub-subarea-panel-4" role="tabpanel" aria-labelledby="pub-subarea-tab-4" data-filter-mode="topic" hidden="">
@@ -2037,7 +2052,7 @@
 						
 					</div>
 			</div>
-				<div class="publication-item no-figure" data-publication-topics="Drug Development">
+				<div class="publication-item no-figure is-folded" data-publication-topics="Drug Development">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://onlinelibrary.wiley.com/doi/abs/10.1002/minf.202400325" target="_blank" rel="noopener">Machine Learning in Drug Development for Neurological Diseases: A Review of Blood Brain Barrier Permeability Prediction Models</a></strong></h5>
 						<p class="publication-authors">Nabi AE, Pouladvand P, Liu L, <strong>Hua Y</strong>, Ayubcha C</p>
@@ -2046,7 +2061,7 @@
 						
 					</div>
 			</div>
-				<div class="publication-item no-figure" data-publication-topics="Recommendation">
+				<div class="publication-item no-figure is-folded" data-publication-topics="Recommendation">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://dl.acm.org/doi/10.1145/3604915.3608766" target="_blank" rel="noopener">Rethinking Multi-Interest Learning for Candidate Matching in Recommender Systems</a></strong></h5>
 						<p class="publication-authors">Xie Y, Gao J, Zhou P, Ye Q, <strong>Hua Y</strong>, Kim JB, Wu F, Kim S</p>
@@ -2055,7 +2070,7 @@
 						
 					</div>
 			</div>
-				<div class="publication-item no-figure" data-publication-topics="Recommendation">
+				<div class="publication-item no-figure is-folded" data-publication-topics="Recommendation">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://dl.acm.org/doi/10.1145/3604915.3608786" target="_blank" rel="noopener">Equivariant Contrastive Learning for Sequential Recommendation</a></strong></h5>
 						<p class="publication-authors">Zhou P, Gao J, Xie Y, Ye Q, <strong>Hua Y</strong>, Kim J, Wang S, Kim S</p>
@@ -2064,7 +2079,7 @@
 						
 					</div>
 			</div>
-				<div class="publication-item no-figure" data-publication-topics="Recommendation">
+				<div class="publication-item no-figure is-folded" data-publication-topics="Recommendation">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://arxiv.org/abs/2311.04199" target="_blank" rel="noopener">Exploring Recommendation Capabilities of GPT-4V(ision): A Preliminary Case Study</a></strong></h5>
 						<p class="publication-authors">Zhou P, Cao M, Huang YL, Ye Q, Zhang P, Liu J, Xie Y, <strong>Hua Y</strong>, Kim J</p>
@@ -2073,6 +2088,7 @@
 						
 					</div>
 			</div>
+					<button class="fold-toggle" type="button" aria-expanded="false" data-label-show="show all 9" data-label-hide="show fewer"><span class="fold-label">show all 9</span><svg class="fold-caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 3.6 L5 6.4 L7.8 3.6" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
 				</div>
 			
 				<div class="pub-subarea-panel research-area" id="pub-subarea-panel-5" role="tabpanel" aria-labelledby="pub-subarea-tab-5" data-filter-mode="section" hidden="">
@@ -2137,7 +2153,7 @@
 						
 					</div>
 			</div>
-				<div class="publication-item" data-publication-sections="Evaluation for Real Work">
+				<div class="publication-item is-folded" data-publication-sections="Evaluation for Real Work">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://arxiv.org/abs/2605.23262" target="_blank" rel="noopener">Designing Benchmarks for Knowledge Work</a></strong></h5>
 						<p class="publication-authors"><strong>Hua Y</strong>, Na H, Ayubcha C, Lian L</p>
@@ -2150,7 +2166,7 @@
 						<img src="files/img/papers/design-benchmarks.png" alt="Work-activity atlas of O*NET knowledge work across 18 top-level operations" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item" data-publication-topics="Benchmarks" data-publication-sections="NLP Benchmarks &amp; Models">
+				<div class="publication-item is-folded" data-publication-topics="Benchmarks" data-publication-sections="NLP Benchmarks &amp; Models">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://aclanthology.org/2026.findings-acl.708/" target="_blank" rel="noopener">You Never Know a Person, You Only Know Their Defenses: Detecting Levels of Psychological Defense Mechanisms in Supportive Conversations</a></strong></h5>
 						<p class="publication-authors">Na H, Wang Z, Chen Z, Zhou P, <strong>Hua Y</strong>, Zhou GZ, Zhang H, Shen T, Wang W, Torous J, Ji S, Chen L</p>
@@ -2163,7 +2179,7 @@
 						<img src="files/img/papers/psydefconv.png" alt="DMRS Co-Pilot four-stage pipeline for detecting psychological defense mechanisms" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item" data-publication-topics="Social Media" data-publication-sections="NLP Benchmarks &amp; Models">
+				<div class="publication-item is-folded" data-publication-topics="Social Media" data-publication-sections="NLP Benchmarks &amp; Models">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://www.frontiersin.org/journals/digital-health/articles/10.3389/fdgth.2026.1744855/full" target="_blank" rel="noopener">Life, Death, and 280 Characters: A Hashtag Analysis of #AssistedSuicide on X (2015–2025)</a></strong></h5>
 						<p class="publication-authors">Opriessnig E, Litvinova O, Ma Z, <strong>Hua Y</strong>, MohanaSundaram A, Kletecka-Pulker M, Atanasov AG, Wochele-Thoma T</p>
@@ -2176,7 +2192,7 @@
 						<img src="files/img/papers/assisted-suicide.png" alt="Hashtag and keyword structure of #AssistedSuicide discourse on X" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item" data-publication-topics="Social Media" data-publication-sections="NLP Benchmarks &amp; Models">
+				<div class="publication-item is-folded" data-publication-topics="Social Media" data-publication-sections="NLP Benchmarks &amp; Models">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://www.frontiersin.org/journals/digital-health/articles/10.3389/fdgth.2026.1795488/full" target="_blank" rel="noopener">Global English-Language-Dominated Discourse on Artificial Intelligence in Healthcare: A Three-Year Longitudinal Analysis of the #AIinHealthcare Movement on X</a></strong></h5>
 						<p class="publication-authors">Wochele-Thoma T, Ijinu TP, Sasidharan SP, ... , Ma Z, <strong>Hua Y</strong>, Ławiński M, ... , Atanasov AG</p>
@@ -2189,7 +2205,7 @@
 						<img src="files/img/papers/ai-healthcare.png" alt="Thematic structure of the #AIinHealthcare discourse on X" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item" data-publication-topics="Social Media" data-publication-sections="NLP Benchmarks &amp; Models">
+				<div class="publication-item is-folded" data-publication-topics="Social Media" data-publication-sections="NLP Benchmarks &amp; Models">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://doi.org/10.2478/aspr-2026-0010" target="_blank" rel="noopener">Mapping the Global Digital Discourse on Nutraceuticals: A Two-Year Hashtag Analysis of the X Platform</a></strong></h5>
 						<p class="publication-authors">Ijinu TP, Sasidharan SP, Khakimovich TF, ... , Ma Z, <strong>Hua Y</strong>, Marchewka J, ... , Atanasov AG</p>
@@ -2202,7 +2218,7 @@
 						<img src="files/img/papers/nutraceutical.png" alt="Temporal distribution of nutraceutical-related posts by month, with an October 2024 spike" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item no-figure" data-publication-topics="Benchmarks" data-publication-sections="NLP Benchmarks &amp; Models">
+				<div class="publication-item no-figure is-folded" data-publication-topics="Benchmarks" data-publication-sections="NLP Benchmarks &amp; Models">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://aclanthology.org/2026.bionlp-1.75/" target="_blank" rel="noopener">Overview of the PsyDefDetect Shared Task at BioNLP 2026: Detecting Levels of Psychological Defense Mechanisms in Supportive Conversations</a></strong></h5>
 						<p class="publication-authors">Na H, Wang Z, Chen Z, <strong>Hua Y</strong>, Gao R, Yang K, Chen L, Wang W, Ji S, Torous J, Ananiadou S</p>
@@ -2211,7 +2227,7 @@
 						
 					</div>
 			</div>
-				<div class="publication-item no-figure" data-publication-topics="Patient Records" data-publication-sections="NLP Benchmarks &amp; Models">
+				<div class="publication-item no-figure is-folded" data-publication-topics="Patient Records" data-publication-sections="NLP Benchmarks &amp; Models">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://www.auajournals.org/doi/abs/10.1097/01.JU.0001191704.13236.7f.04" target="_blank" rel="noopener">Classifying Urinary Tract Dilation and Vesicoureteral Reflux: De Novo Natural Language Processing Model Versus ChatGPT</a></strong></h5>
 						<p class="publication-authors">Wang HHS, Li M, Zhang A, Nichol S, <strong>Hua Y</strong>, Estrada C</p>
@@ -2220,7 +2236,7 @@
 						
 					</div>
 			</div>
-				<div class="publication-item" data-publication-topics="Reviews" data-publication-sections="Health Care AI Evaluation">
+				<div class="publication-item is-folded" data-publication-topics="Reviews" data-publication-sections="Health Care AI Evaluation">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://shop.elsevier.com/books/artificial-intelligence-in-behavioral-and-mental-health-care/luxton/978-0-443-33151-0" target="_blank" rel="noopener">Advancing Mental Health Research With AI</a></strong></h5>
 						<p class="publication-authors"><strong>Hua Y</strong>, Torous J</p>
@@ -2233,7 +2249,7 @@
 						<img src="files/img/papers/ai-behavioral-mental-health-care.png" alt="Cover of Artificial Intelligence in Behavioral and Mental Health Care, 2nd edition" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item" data-publication-topics="Evaluation Studies" data-publication-sections="Health Care AI Evaluation">
+				<div class="publication-item is-folded" data-publication-topics="Evaluation Studies" data-publication-sections="Health Care AI Evaluation">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://aclanthology.org/2026.aacl-long.63/" target="_blank" rel="noopener">CARE-Bench: Benchmarking Patient-Facing LLM Triage</a></strong></h5>
 						<p class="publication-authors"><strong>Hua Y</strong>, Na H, Ayubcha C</p>
@@ -2246,7 +2262,7 @@
 						<img src="files/img/papers/care-bench.png" alt="Worked example of CARE-Bench case construction from source conversation to disclosure trajectory" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item no-figure" data-publication-sections="Clinical Studies">
+				<div class="publication-item no-figure is-folded" data-publication-sections="Clinical Studies">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://jnm.snmjournals.org/content/67/supplement_1/261408.abstract" target="_blank" rel="noopener">Diagnostic Role of [18F]-FDG PET in Amyotrophic Lateral Sclerosis</a></strong></h5>
 						<p class="publication-authors">Gujral J, Gandhi O, Amanullah A, Singh S, Patil S, Lee W, <strong>Hua Y</strong>, Werner T, Revheim ME, Alavi A</p>
@@ -2255,7 +2271,7 @@
 						
 					</div>
 			</div>
-				<div class="publication-item no-figure" data-publication-topics="Emotion Recognition" data-publication-sections="Other">
+				<div class="publication-item no-figure is-folded" data-publication-topics="Emotion Recognition" data-publication-sections="Other">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://sciety.org/articles/activity/10.31234/osf.io/pny2b_v1" target="_blank" rel="noopener">A Comprehensive Review in Unimodal and Multimodal Emotion Recognition</a></strong></h5>
 						<p class="publication-authors">Luo J, Yang Q, He J, <strong>Hua Y</strong>, Lian Z, Li Y, Song S, Wu W, et al.</p>
@@ -2264,7 +2280,7 @@
 						
 					</div>
 			</div>
-				<div class="publication-item no-figure" data-publication-topics="Neuroimaging" data-publication-sections="Other">
+				<div class="publication-item no-figure is-folded" data-publication-topics="Neuroimaging" data-publication-sections="Other">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://www.pet.theclinics.com/article/S1556-8598(26)00054-4/abstract" target="_blank" rel="noopener">Fluorodeoxyglucose PET Scans in the Integrative Medicine Setting</a></strong></h5>
 						<p class="publication-authors">Newberg AB, <strong>Hua Y</strong>, Ayubcha C, Monti DA</p>
@@ -2273,7 +2289,7 @@
 						
 					</div>
 			</div>
-				<div class="publication-item no-figure" data-publication-topics="Neuroimaging" data-publication-sections="Other">
+				<div class="publication-item no-figure is-folded" data-publication-topics="Neuroimaging" data-publication-sections="Other">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://www.medrxiv.org/content/10.64898/2026.04.10.26350553" target="_blank" rel="noopener">Normal is All You Need: A Symmetry-Informed Inverse Learning Foundation Model for Neuroimaging Diagnostics</a></strong></h5>
 						<p class="publication-authors">Wang LS, Ayubcha C, <strong>Hua Y</strong>, Beam A</p>
@@ -2282,7 +2298,7 @@
 						
 					</div>
 			</div>
-				<div class="publication-item no-figure" data-publication-topics="Neuroimaging" data-publication-sections="Other">
+				<div class="publication-item no-figure is-folded" data-publication-topics="Neuroimaging" data-publication-sections="Other">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://advanced.onlinelibrary.wiley.com/doi/abs/10.1002/aisy.202500480" target="_blank" rel="noopener">Riemannian Geometry for the Classification of Brain States with Intracortical Brain Recordings</a></strong></h5>
 						<p class="publication-authors">Marin-Llobet A, Sánchez-Manso S, Manasanch A, Tresserras L, Zhang X, <strong>Hua Y</strong>, Zhao H, Torao-Angosto M, Sanchez-Vives MV, Dalla Porta L</p>
@@ -2291,7 +2307,7 @@
 						
 					</div>
 			</div>
-				<div class="publication-item" data-publication-topics="Benchmarks" data-publication-sections="NLP Benchmarks &amp; Models">
+				<div class="publication-item is-folded" data-publication-topics="Benchmarks" data-publication-sections="NLP Benchmarks &amp; Models">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://arxiv.org/abs/2504.19314" target="_blank" rel="noopener">BrowseComp-ZH: Benchmarking Web Browsing Ability of Large Language Models in Chinese</a></strong></h5>
 						<p class="publication-authors">Zhou P, Leon B, Ying X, Zhang C, Shao Y, Ye Q, Chong D, Jin Z, Xie C, Cao M, Gu Y, Hong S, Ren J, Chen J, Liu C, <strong>Hua Y</strong></p>
@@ -2304,7 +2320,7 @@
 						<img src="files/img/papers/browsecomp.png" alt="Performance of models and AI search products on the BrowseComp-ZH dataset" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item" data-publication-topics="Language Models" data-publication-sections="NLP Benchmarks &amp; Models">
+				<div class="publication-item is-folded" data-publication-topics="Language Models" data-publication-sections="NLP Benchmarks &amp; Models">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://aclanthology.org/2025.findings-emnlp.1312/" target="_blank" rel="noopener">DeKeyNLU: Enhancing Natural Language to SQL Generation through Task Decomposition and Keyword Extraction</a></strong></h5>
 						<p class="publication-authors">Chen J, Chen Z, Hu X, Zhou P, <strong>Hua Y</strong>, Fang H, Choy CHY, Ke X, Luo J, Yuan Z</p>
@@ -2317,7 +2333,7 @@
 						<img src="files/img/papers/dekey.png" alt="DeKeySQL task decomposition, keyword extraction, and performance comparison" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item" data-publication-topics="Social Media" data-publication-sections="NLP Benchmarks &amp; Models">
+				<div class="publication-item is-folded" data-publication-topics="Social Media" data-publication-sections="NLP Benchmarks &amp; Models">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://aclanthology.org/2025.clpsych-1.21/" target="_blank" rel="noopener">From Posts to Timelines: Modeling Mental Health Dynamics from Social Media Timelines with Hybrid LLMs</a></strong></h5>
 						<p class="publication-authors">Wang Z, Na H, Gao R, Ma J, <strong>Hua Y</strong>, Chen L, Wang W</p>
@@ -2330,7 +2346,7 @@
 						<img src="files/img/papers/posts-timelines.png" alt="Hybrid LLM framework for identifying adaptive and maladaptive evidence in social-media timelines" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item" data-publication-topics="Language Models" data-publication-sections="NLP Benchmarks &amp; Models">
+				<div class="publication-item is-folded" data-publication-topics="Language Models" data-publication-sections="NLP Benchmarks &amp; Models">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://aclanthology.org/2025.coling-main.616/" target="_blank" rel="noopener">Detecting Conversational Mental Manipulation with Intent-Aware Prompting</a></strong></h5>
 						<p class="publication-authors">Ma J., Na H., Wang Z., <strong>Hua Y</strong>, Liu Y., Wang W., Chen L.</p>
@@ -2343,7 +2359,7 @@
 						<img src="files/img/papers/pub5.jpg" alt="Mental manipulation detection figure" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item" data-publication-topics="Patient Records" data-publication-sections="NLP Benchmarks &amp; Models">
+				<div class="publication-item is-folded" data-publication-topics="Patient Records" data-publication-sections="NLP Benchmarks &amp; Models">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://pubmed.ncbi.nlm.nih.gov/39864108/" target="_blank" rel="noopener">Identification of an ANCA-associated vasculitis cohort using deep learning and electronic health records</a></strong></h5>
 						<p class="publication-authors">Wang L, Novoa-Laurentiev J, Cook C, Srivatsan S, <strong>Hua Y</strong>, Yang J, Miloslavsky E, Choi HK, Zhou L, Wallace ZS</p>
@@ -2356,7 +2372,7 @@
 						<img src="files/img/papers/anca.jpg" alt="Two-phase process for identifying ANCA-associated vasculitis cases from electronic health records" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item" data-publication-topics="Patient Records" data-publication-sections="NLP Benchmarks &amp; Models">
+				<div class="publication-item is-folded" data-publication-topics="Patient Records" data-publication-sections="NLP Benchmarks &amp; Models">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10984080/" target="_blank" rel="noopener">Identifying psychosis episodes in psychiatric admission notes via rule-based methods, machine learning, and pre-trained language models</a></strong></h5>
 						<p class="publication-authors"><strong>Hua Y</strong>, Blackley S.V., Shinn A.K., Skinner J.P., Moran L.V., Zhou L.</p>
@@ -2369,7 +2385,7 @@
 						<img src="files/img/papers/pub21.jpg" alt="Psychosis identification in admission notes figure" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item" data-publication-topics="Social Media" data-publication-sections="NLP Benchmarks &amp; Models">
+				<div class="publication-item is-folded" data-publication-topics="Social Media" data-publication-sections="NLP Benchmarks &amp; Models">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://www.sciencedirect.com/science/article/pii/S1532046425000073" target="_blank" rel="noopener">Analysis of longitudinal social media for monitoring symptoms during a pandemic</a></strong></h5>
 						<p class="publication-authors">Lin S, Garay L, <strong>Hua Y</strong>, Guo Z, Li W, Li M, Zhang Y, Xu X, Yang J</p>
@@ -2382,7 +2398,7 @@
 						<img src="files/img/papers/longitudinal-symptom-monitoring.png" alt="Longitudinal social-media pipeline for pandemic symptom surveillance with NER, denoising, and UMLS normalization" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item" data-publication-topics="Social Media" data-publication-sections="NLP Benchmarks &amp; Models">
+				<div class="publication-item is-folded" data-publication-topics="Social Media" data-publication-sections="NLP Benchmarks &amp; Models">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://www.jmir.org/2025/1/e63755/" target="_blank" rel="noopener">Characterizing Public Sentiments and Drug Interactions in the COVID-19 Pandemic Using Social Media</a></strong></h5>
 						<p class="publication-authors">Li W, <strong>Hua Y</strong>, Zhou P, Zhou L, Xu X, Yang J</p>
@@ -2395,7 +2411,7 @@
 						<img src="files/img/papers/drug-sentiment.png" alt="Workflow for extracting drug mentions, sentiment, topics, and co-occurrence networks from social media" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item no-figure" data-publication-topics="Benchmarks" data-publication-sections="NLP Benchmarks &amp; Models">
+				<div class="publication-item no-figure is-folded" data-publication-topics="Benchmarks" data-publication-sections="NLP Benchmarks &amp; Models">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://dl.acm.org/doi/10.1145/3711896.3737406" target="_blank" rel="noopener">ClimateIQA: A New Dataset and Benchmark to Advance Vision-Language Models in Meteorology Anomalies Analysis</a></strong></h5>
 						<p class="publication-authors">Chen J, Zhou P, <strong>Hua Y</strong>, Chong D, Cao M, Li Y, Chen W, Zhu B, Liang J, Yuan Z</p>
@@ -2404,7 +2420,7 @@
 						
 					</div>
 			</div>
-				<div class="publication-item" data-publication-topics="Frameworks" data-publication-sections="Health Care AI Evaluation">
+				<div class="publication-item is-folded" data-publication-topics="Frameworks" data-publication-sections="Health Care AI Evaluation">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://ai.jmir.org/2025/1/e69006" target="_blank" rel="noopener">Standardizing and scaffolding healthcare AI-chatbot evaluation</a></strong></h5>
 						<p class="publication-authors"><strong>Hua Y</strong>, Xia W, Bates D.W., Hartstein G.L., Kim H.T., Li M., Nelson B.W., Stromeyer C. IV, King D., Suh J., Zhou L., Torous J.</p>
@@ -2417,7 +2433,7 @@
 						<img src="files/img/papers/pub3.jpg" alt="Healthcare AI chatbot evaluation figure" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item" data-publication-topics="Frameworks" data-publication-sections="Health Care AI Evaluation">
+				<div class="publication-item is-folded" data-publication-topics="Frameworks" data-publication-sections="Health Care AI Evaluation">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://www.nature.com/articles/s44277-025-00049-6" target="_blank" rel="noopener">Mindbench.ai: an actionable platform to evaluate the profile and performance of large language models in a mental healthcare context</a></strong></h5>
 						<p class="publication-authors">Dwyer B, Flathers M, Sano A, ... , <strong>Hua Y</strong>, ... , Torous J</p>
@@ -2430,7 +2446,7 @@
 						<img src="files/img/papers/mindbench.png" alt="MindBench.ai integrated evaluation platform and assessment components" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item no-figure" data-publication-topics="Reviews" data-publication-sections="Health Care AI Evaluation">
+				<div class="publication-item no-figure is-folded" data-publication-topics="Reviews" data-publication-sections="Health Care AI Evaluation">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12079407/" target="_blank" rel="noopener">The evolving field of digital mental health: current evidence and implementation issues for smartphone apps, generative artificial intelligence, and virtual reality</a></strong></h5>
 						<p class="publication-authors">Torous J, Linardon J, Goldberg SB, Sun S, Bell I, Nicholas J, Hassan L, <strong>Hua Y</strong>, Milton A, Firth J</p>
@@ -2439,7 +2455,7 @@
 						
 					</div>
 			</div>
-				<div class="publication-item" data-publication-topics="Reviews" data-publication-sections="Health Care AI Evaluation">
+				<div class="publication-item is-folded" data-publication-topics="Reviews" data-publication-sections="Health Care AI Evaluation">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://www.nature.com/articles/s44222-025-00279-5" target="_blank" rel="noopener">Application of large language models in medicine</a></strong></h5>
 						<p class="publication-authors">Liu F, Zhou H, <strong>Hua Y</strong>, et al.</p>
@@ -2452,7 +2468,7 @@
 						<img src="files/img/papers/medical-llms.png" alt="Development and scale of general and medical large language models" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item" data-publication-topics="Reviews" data-publication-sections="Health Care AI Evaluation">
+				<div class="publication-item is-folded" data-publication-topics="Reviews" data-publication-sections="Health Care AI Evaluation">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://doi.org/10.1007/s40501-025-00363-y" target="_blank" rel="noopener">Large Language Models in Mental Health Care: A Scoping Review</a></strong></h5>
 						<p class="publication-authors"><strong>Hua Y</strong>, Liu F, Yang K, Li Z, Na H, Sheu Y, Zhou P, Moran LV, Ananiadou S, Clifton DA, Beam A, Torous J</p>
@@ -2465,7 +2481,7 @@
 						<img src="files/img/papers/llm-mh-scoping.png" alt="Distribution of reviewed LLM mental health care studies by application area" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item" data-publication-topics="Reviews" data-publication-sections="Health Care AI Evaluation">
+				<div class="publication-item is-folded" data-publication-topics="Reviews" data-publication-sections="Health Care AI Evaluation">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11707704/" target="_blank" rel="noopener">From statistics to deep learning: Using large language models in psychiatric research</a></strong></h5>
 						<p class="publication-authors"><strong>Hua Y</strong>, Beam A, Chibnik LB, Torous J</p>
@@ -2478,7 +2494,7 @@
 						<img src="files/img/papers/llm-psychiatric-research.png" alt="Large language models implementation considerations across stages of psychiatric care" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item" data-publication-topics="Reviews" data-publication-sections="Health Care AI Evaluation">
+				<div class="publication-item is-folded" data-publication-topics="Reviews" data-publication-sections="Health Care AI Evaluation">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://aclanthology.org/2025.findings-acl.385/" target="_blank" rel="noopener">A Survey of Large Language Models in Psychotherapy: Current Landscape and Future Directions</a></strong></h5>
 						<p class="publication-authors">Na H, <strong>Hua Y</strong>, Wang Z, Shen T, Yu B, Wang L, Wang W, Torous J, Chen L</p>
@@ -2491,7 +2507,7 @@
 						<img src="files/img/papers/psychotherapy-survey.png" alt="Comparison of psychological assessment studies by input characteristics and methodology" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item" data-publication-topics="Reviews" data-publication-sections="Health Care AI Evaluation">
+				<div class="publication-item is-folded" data-publication-topics="Reviews" data-publication-sections="Health Care AI Evaluation">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://www.nature.com/articles/s41746-025-01611-4" target="_blank" rel="noopener">A scoping review of large language models for generative tasks in mental health care</a></strong></h5>
 						<p class="publication-authors"><strong>Hua Y</strong>, Na H, Li Z, Liu F, Fang X, Clifton D, Torous J</p>
@@ -2504,7 +2520,7 @@
 						<img src="files/img/papers/pub1.jpg" alt="LLM mental health care scoping review figure" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item" data-publication-topics="Reviews" data-publication-sections="Health Care AI Evaluation">
+				<div class="publication-item is-folded" data-publication-topics="Reviews" data-publication-sections="Health Care AI Evaluation">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://pubmed.ncbi.nlm.nih.gov/40948070/" target="_blank" rel="noopener">Charting the evolution of AI mental health chatbots: from rule-based to large language models</a></strong></h5>
 						<p class="publication-authors"><strong>Hua Y*</strong>, Siddals S*, Ma Z, Galatzer-Levy I, Xia W, Hau C, Na H, Flathers M, Linardon J, Ayubcha C, Torous J (*co-first)</p>
@@ -2517,7 +2533,7 @@
 						<img src="files/img/papers/pub2.jpg" alt="AI mental health chatbot evolution figure" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item no-figure" data-publication-topics="Cognitive Systems" data-publication-sections="Other">
+				<div class="publication-item no-figure is-folded" data-publication-topics="Cognitive Systems" data-publication-sections="Other">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://scholarworks.smith.edu/csc_facpubs/425" target="_blank" rel="noopener">A View of the Restaurant Script Through the Lens of Hierarchical Planning</a></strong></h5>
 						<p class="publication-authors">Macbeth JC, Roberts M, Zhang B, Badhan S, Neu M, Garg T, <strong>Hua Y</strong>, Muco M, Zhou M</p>
@@ -2526,7 +2542,7 @@
 						
 					</div>
 			</div>
-				<div class="publication-item no-figure" data-publication-topics="Drug Development" data-publication-sections="Other">
+				<div class="publication-item no-figure is-folded" data-publication-topics="Drug Development" data-publication-sections="Other">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://onlinelibrary.wiley.com/doi/abs/10.1002/minf.202400325" target="_blank" rel="noopener">Machine Learning in Drug Development for Neurological Diseases: A Review of Blood Brain Barrier Permeability Prediction Models</a></strong></h5>
 						<p class="publication-authors">Nabi AE, Pouladvand P, Liu L, <strong>Hua Y</strong>, Ayubcha C</p>
@@ -2535,7 +2551,7 @@
 						
 					</div>
 			</div>
-				<div class="publication-item" data-publication-topics="Benchmarks" data-publication-sections="NLP Benchmarks &amp; Models">
+				<div class="publication-item is-folded" data-publication-topics="Benchmarks" data-publication-sections="NLP Benchmarks &amp; Models">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://aclanthology.org/2024.emnlp-main.759/" target="_blank" rel="noopener">Large language models are poor clinical decision-makers: a comprehensive benchmark</a></strong></h5>
 						<p class="publication-authors">Liu F, Li Z, Zhou H, ... , <strong>Hua Y</strong>, ... , Clifton D.A.</p>
@@ -2548,7 +2564,7 @@
 						<img src="files/img/papers/pub9.jpg" alt="LLM clinical decision-making benchmark figure" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item" data-publication-topics="Benchmarks" data-publication-sections="NLP Benchmarks &amp; Models">
+				<div class="publication-item is-folded" data-publication-topics="Benchmarks" data-publication-sections="NLP Benchmarks &amp; Models">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://aclanthology.org/2024.acl-long.328/" target="_blank" rel="noopener">FinTextQA: A Dataset for Long-form Financial Question Answering</a></strong></h5>
 						<p class="publication-authors">Chen J, Zhou P, <strong>Hua Y</strong>, Loh Y, Chen K, Li Z, Zhu B, Liang J</p>
@@ -2561,7 +2577,7 @@
 						<img src="files/img/papers/fintextqa.png" alt="FinTextQA retrieval-augmented long-form question-answering workflow" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item" data-publication-topics="Social Media" data-publication-sections="NLP Benchmarks &amp; Models">
+				<div class="publication-item is-folded" data-publication-topics="Social Media" data-publication-sections="NLP Benchmarks &amp; Models">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11187427/" target="_blank" rel="noopener">Streamlining social media information retrieval for COVID-19 research with deep learning</a></strong></h5>
 						<p class="publication-authors"><strong>Hua Y</strong>, Lin S., Li M., Zhang Y., Foer D., Zhou P., Zhou L., Yang J.</p>
@@ -2574,7 +2590,7 @@
 						<img src="files/img/papers/social-media-retrieval.png" alt="Pipeline and example for colloquial symptom dictionary construction from COVID-19 tweets" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item" data-publication-topics="Patient Records" data-publication-sections="NLP Benchmarks &amp; Models">
+				<div class="publication-item is-folded" data-publication-topics="Patient Records" data-publication-sections="NLP Benchmarks &amp; Models">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://www.medrxiv.org/content/10.1101/2024.01.23.24301680v1" target="_blank" rel="noopener">High-performing Multi-task Model of Urinary Tract Dilation (UTD) Classification for Neonatal Ultrasound Reports Through Natural Language Processing</a></strong></h5>
 						<p class="publication-authors"><strong>Hua Y</strong>, Mukkamala A, Estrada C, Li ML, Wang HHS</p>
@@ -2587,7 +2603,7 @@
 						<img src="files/img/papers/utd-ultrasound.png" alt="Overall study design for multi-task UTD classification from neonatal ultrasound reports" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item" data-publication-topics="Social Media" data-publication-sections="NLP Benchmarks &amp; Models">
+				<div class="publication-item is-folded" data-publication-topics="Social Media" data-publication-sections="NLP Benchmarks &amp; Models">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://spj.science.org/doi/10.34133/hds.0127" target="_blank" rel="noopener">Sexual and Gender-Diverse Individuals Face More Health Challenges During COVID-19: A Large-Scale Social Media Analysis with Natural Language Processing</a></strong></h5>
 						<p class="publication-authors">Zhang Z, <strong>Hua Y</strong>, Zhou P, Lin S, Li M, Zhang Y, Zhou L, Liao Y, Yang J</p>
@@ -2600,7 +2616,7 @@
 						<img src="files/img/papers/sgd-covid-health.png" alt="Symptom distributions and organ-system impacts for SGD and non-SGD users who self-report COVID-19 positive" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item no-figure" data-publication-topics="Language Models" data-publication-sections="NLP Benchmarks &amp; Models">
+				<div class="publication-item no-figure is-folded" data-publication-topics="Language Models" data-publication-sections="NLP Benchmarks &amp; Models">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong>Utilizing Large Language Models to Assist in the Construction of a Rare Disease Literature Network Database</strong></h5>
 						<p class="publication-authors">He G, Shi X, Cao Y, Ding J, Wu J, Duan Y, Du J, Liang Z, <strong>Hua Y</strong>, Guo J, et al.</p>
@@ -2609,7 +2625,7 @@
 						
 					</div>
 			</div>
-				<div class="publication-item no-figure" data-publication-sections="Clinical Studies">
+				<div class="publication-item no-figure is-folded" data-publication-sections="Clinical Studies">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://www.sciencedirect.com/science/article/pii/S0048969724054834" target="_blank" rel="noopener">PM2.5 Constituents Associated with Mortality and Kidney Failure in Childhood-Onset Lupus Nephritis: A 19-Year Cohort Study</a></strong></h5>
 						<p class="publication-authors">He G, Wang Y, Cheng C, Guo J, Lin Z, Liang Z, Jin B, Tao L, Rong L, Chen L, Lin T, <strong>Hua Y</strong>, Park S, Mo Y, Li J, Jiang X</p>
@@ -2618,7 +2634,7 @@
 						
 					</div>
 			</div>
-				<div class="publication-item no-figure" data-publication-topics="Recommendation" data-publication-sections="Other">
+				<div class="publication-item no-figure is-folded" data-publication-topics="Recommendation" data-publication-sections="Other">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://arxiv.org/abs/2311.04199" target="_blank" rel="noopener">Exploring Recommendation Capabilities of GPT-4V(ision): A Preliminary Case Study</a></strong></h5>
 						<p class="publication-authors">Zhou P, Cao M, Huang YL, Ye Q, Zhang P, Liu J, Xie Y, <strong>Hua Y</strong>, Kim J</p>
@@ -2627,7 +2643,7 @@
 						
 					</div>
 			</div>
-				<div class="publication-item" data-publication-topics="Language Models" data-publication-sections="NLP Benchmarks &amp; Models">
+				<div class="publication-item is-folded" data-publication-topics="Language Models" data-publication-sections="NLP Benchmarks &amp; Models">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://arxiv.org/abs/2311.00204" target="_blank" rel="noopener">Continuous Training and Fine-tuning for Domain-Specific Language Models in Medical Question Answering</a></strong></h5>
 						<p class="publication-authors">Guo Z, <strong>Hua Y</strong></p>
@@ -2640,7 +2656,7 @@
 						<img src="files/img/papers/continuous-training.png" alt="Continuous training and fine-tuning results for domain-specific medical language models" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item" data-publication-topics="Language Models" data-publication-sections="NLP Benchmarks &amp; Models">
+				<div class="publication-item is-folded" data-publication-topics="Language Models" data-publication-sections="NLP Benchmarks &amp; Models">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://arxiv.org/abs/2310.17956" target="_blank" rel="noopener">Qilin-Med-VL: Towards Chinese Large Vision-Language Model for General Healthcare</a></strong></h5>
 						<p class="publication-authors">Liu J, Wang Z, Ye Q, Chong D, Zhou P, <strong>Hua Y</strong></p>
@@ -2653,7 +2669,7 @@
 						<img src="files/img/papers/qilin-med-vl.png" alt="Two-stage curriculum training scheme of Qilin-Med-VL" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item" data-publication-topics="Language Models" data-publication-sections="NLP Benchmarks &amp; Models">
+				<div class="publication-item is-folded" data-publication-topics="Language Models" data-publication-sections="NLP Benchmarks &amp; Models">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://arxiv.org/abs/2310.09089" target="_blank" rel="noopener">Qilin-Med: Multi-stage Knowledge Injection Advanced Medical Large Language Model</a></strong></h5>
 						<p class="publication-authors">Ye Q, Liu J, Chong D, Zhou P, <strong>Hua Y</strong>, Liu F, Cao M, Wang Z, Cheng X, et al.</p>
@@ -2666,7 +2682,7 @@
 						<img src="files/img/papers/qilin-med.png" alt="Qilin-Med multi-stage CPT–SFT–DPO construction pipeline" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item" data-publication-topics="Social Media" data-publication-sections="NLP Benchmarks &amp; Models">
+				<div class="publication-item is-folded" data-publication-topics="Social Media" data-publication-sections="NLP Benchmarks &amp; Models">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://arxiv.org/abs/2302.12044" target="_blank" rel="noopener">Exploring Social Media for Early Detection of Depression in COVID-19 Patients</a></strong></h5>
 						<p class="publication-authors">Wu J, Wu X, <strong>Hua Y</strong>, Lin S, Zheng Y, Yang J</p>
@@ -2679,7 +2695,7 @@
 						<img src="files/img/papers/depression.png" alt="Longitudinal social-media timeline for early depression-risk prediction" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item" data-publication-topics="Benchmarks" data-publication-sections="NLP Benchmarks &amp; Models">
+				<div class="publication-item is-folded" data-publication-topics="Benchmarks" data-publication-sections="NLP Benchmarks &amp; Models">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://github.com/williamliujl/CMExam" target="_blank" rel="noopener">Benchmarking Large Language Models on CMExam: A Comprehensive Chinese Medical Exam Dataset</a></strong></h5>
 						<p class="publication-authors">Liu J, Zhou P, <strong>Hua Y</strong>, Chong D, Tian Z, Liu A, Wang H, You C, Guo Z, Zhu L, Li M.L., et al.</p>
@@ -2692,7 +2708,7 @@
 						<img src="files/img/papers/pub10.jpg" alt="Overview of the CMExam Chinese medical exam benchmark and LLM evaluation results" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item" data-publication-topics="Benchmarks" data-publication-sections="NLP Benchmarks &amp; Models">
+				<div class="publication-item is-folded" data-publication-topics="Benchmarks" data-publication-sections="NLP Benchmarks &amp; Models">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://scholarworks.smith.edu/csc_facpubs/368" target="_blank" rel="noopener">Humans Against Large Language Models on Hard Paraphrase Detection Tasks</a></strong></h5>
 						<p class="publication-authors">Macbeth JC, Chang E, Chen JG, <strong>Hua Y</strong>, Grandic S, Zheng WX</p>
@@ -2705,7 +2721,7 @@
 						<img src="files/img/papers/humans-paraphrase.png" alt="Human versus model performance on hard paraphrase detection" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item" data-publication-topics="Language Models" data-publication-sections="NLP Benchmarks &amp; Models">
+				<div class="publication-item is-folded" data-publication-topics="Language Models" data-publication-sections="NLP Benchmarks &amp; Models">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://doi.org/10.24963/ijcai.2023/698" target="_blank" rel="noopener">GreenPLM: Cross-Lingual Transfer of Monolingual Pre-Trained Language Models at Almost No Cost</a></strong></h5>
 						<p class="publication-authors">Zeng Q, Garay L, Zhou P, Chong D, <strong>Hua Y</strong>, Wu J, Pan Y, Zhou H, Voigt R, Yang J</p>
@@ -2718,7 +2734,7 @@
 						<img src="files/img/papers/greenplm.png" alt="Trends of complexity and training cost in mainstream pretrained language models" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item" data-publication-topics="Patient Records" data-publication-sections="NLP Benchmarks &amp; Models">
+				<div class="publication-item is-folded" data-publication-topics="Patient Records" data-publication-sections="NLP Benchmarks &amp; Models">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://doi.org/10.1016/j.jbi.2023.104507" target="_blank" rel="noopener">A Deep Learning Approach for Transgender and Gender Diverse Patient Identification in Electronic Health Records</a></strong></h5>
 						<p class="publication-authors"><strong>Hua Y</strong>, Wang L., Nguyen V., Rieu-Werden M., McDowell A., Bates D.W., Foer D., Zhou L.</p>
@@ -2731,7 +2747,7 @@
 						<img src="files/img/papers/pub22.jpg" alt="Transgender patient identification pipeline" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item" data-publication-topics="Social Media" data-publication-sections="NLP Benchmarks &amp; Models">
+				<div class="publication-item is-folded" data-publication-topics="Social Media" data-publication-sections="NLP Benchmarks &amp; Models">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://www.jmir.org/2023/1/e45419/" target="_blank" rel="noopener">Trend and Co-Occurrence Network of COVID-19 Symptoms From Large-Scale Social Media Data</a></strong></h5>
 						<p class="publication-authors">Wu J, Wang L, <strong>Hua Y</strong>, Li M, Zhou L, Bates DW, Yang J</p>
@@ -2744,7 +2760,7 @@
 						<img src="files/img/papers/symptom-network.png" alt="COVID-19 symptom extraction, prevalence, and co-occurrence analysis workflow" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item no-figure" data-publication-topics="Patient Records" data-publication-sections="NLP Benchmarks &amp; Models">
+				<div class="publication-item no-figure is-folded" data-publication-topics="Patient Records" data-publication-sections="NLP Benchmarks &amp; Models">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong>Rule-based Natural Language Processing Approach to Detect Delirium on a Pre-Trained Deep Learning Model Framework</strong></h5>
 						<p class="publication-authors">Munoz R, <strong>Hua Y</strong>, Seibold EL, Ahrens E, Redaelli S, Suleiman A, et al.</p>
@@ -2753,7 +2769,7 @@
 						
 					</div>
 			</div>
-				<div class="publication-item no-figure" data-publication-sections="Clinical Studies">
+				<div class="publication-item no-figure is-folded" data-publication-sections="Clinical Studies">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://www.neurology.org/doi/abs/10.1212/WNL.0000000000203563" target="_blank" rel="noopener">Application of a Validated Algorithm to Identify and Describe Contemporary Epidemiology of Privately Insured Myasthenia Gravis Patients in the United States</a></strong></h5>
 						<p class="publication-authors"><strong>Hua Y</strong>, Semenov Y, Guidon A</p>
@@ -2762,7 +2778,7 @@
 						
 					</div>
 			</div>
-				<div class="publication-item no-figure" data-publication-topics="Recommendation" data-publication-sections="Other">
+				<div class="publication-item no-figure is-folded" data-publication-topics="Recommendation" data-publication-sections="Other">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://dl.acm.org/doi/10.1145/3604915.3608766" target="_blank" rel="noopener">Rethinking Multi-Interest Learning for Candidate Matching in Recommender Systems</a></strong></h5>
 						<p class="publication-authors">Xie Y, Gao J, Zhou P, Ye Q, <strong>Hua Y</strong>, Kim JB, Wu F, Kim S</p>
@@ -2771,7 +2787,7 @@
 						
 					</div>
 			</div>
-				<div class="publication-item no-figure" data-publication-topics="Recommendation" data-publication-sections="Other">
+				<div class="publication-item no-figure is-folded" data-publication-topics="Recommendation" data-publication-sections="Other">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://dl.acm.org/doi/10.1145/3604915.3608786" target="_blank" rel="noopener">Equivariant Contrastive Learning for Sequential Recommendation</a></strong></h5>
 						<p class="publication-authors">Zhou P, Gao J, Xie Y, Ye Q, <strong>Hua Y</strong>, Kim J, Wang S, Kim S</p>
@@ -2780,7 +2796,7 @@
 						
 					</div>
 			</div>
-				<div class="publication-item no-figure" data-publication-topics="Benchmarks" data-publication-sections="NLP Benchmarks &amp; Models">
+				<div class="publication-item no-figure is-folded" data-publication-topics="Benchmarks" data-publication-sections="NLP Benchmarks &amp; Models">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://arxiv.org/abs/2209.13773" target="_blank" rel="noopener">METS-CoV: A Dataset of Medical Entity and Targeted Sentiment on COVID-19 Related Tweets</a></strong></h5>
 						<p class="publication-authors">Zhou P, Wang Z, Chong D, Guo Z, <strong>Hua Y</strong>, Su Z, Teng Z, Wu J, Yang J</p>
@@ -2789,7 +2805,7 @@
 						
 					</div>
 			</div>
-				<div class="publication-item" data-publication-topics="Social Media" data-publication-sections="NLP Benchmarks &amp; Models">
+				<div class="publication-item is-folded" data-publication-topics="Social Media" data-publication-sections="NLP Benchmarks &amp; Models">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://aclanthology.org/2022.lrec-1.780/" target="_blank" rel="noopener">Annotating the Tweebank Corpus on Named Entity Recognition and Building NLP Models for Social Media Analysis</a></strong></h5>
 						<p class="publication-authors">Jiang H*, <strong>Hua Y*</strong>, Beeferman D, Roy D (*co-first)</p>
@@ -2802,7 +2818,7 @@
 						<img src="files/img/papers/tweebank.png" alt="Tweebank named entity recognition annotation and models" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item" data-publication-topics="Social Media" data-publication-sections="NLP Benchmarks &amp; Models">
+				<div class="publication-item is-folded" data-publication-topics="Social Media" data-publication-sections="NLP Benchmarks &amp; Models">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9278189/" target="_blank" rel="noopener">Using Twitter to understand perceptions of approved vs. off-label COVID-19 medications</a></strong></h5>
 						<p class="publication-authors"><strong>Hua Y</strong>, Jiang H., Lin S., Yang J., Plasek J.M., Bates D.W., Zhou L.</p>
@@ -2815,7 +2831,7 @@
 						<img src="files/img/papers/pub13.jpg" alt="Twitter COVID-19 medication perceptions figure" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item" data-publication-topics="Social Media" data-publication-sections="NLP Benchmarks &amp; Models">
+				<div class="publication-item is-folded" data-publication-topics="Social Media" data-publication-sections="NLP Benchmarks &amp; Models">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://www.jmir.org/2022/10/e39676/" target="_blank" rel="noopener">Tracking the Impact of COVID-19 and Lockdown Policies on Public Mental Health Using Social Media</a></strong></h5>
 						<p class="publication-authors">Li M, <strong>Hua Y</strong>, Liao Y, Zhou L, Li X, Wang L, Yang J</p>
@@ -2828,7 +2844,7 @@
 						<img src="files/img/papers/lockdown-mental-health.png" alt="State-level mental-health discussion map and monthly heatmap during COVID-19 lockdowns" loading="lazy" onerror="this.style.display='none'">
 					</div>
 				</div>
-				<div class="publication-item no-figure" data-publication-topics="Patient Records" data-publication-sections="NLP Benchmarks &amp; Models">
+				<div class="publication-item no-figure is-folded" data-publication-topics="Patient Records" data-publication-sections="NLP Benchmarks &amp; Models">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong>Identifying Transgender and Gender Diverse Individuals in Electronic Health Records: A Context-aware Natural Language Processing Approach</strong></h5>
 						<p class="publication-authors"><strong>Hua Y</strong>, Nguyen V, Wang L, Foer D, Zhou L</p>
@@ -2837,7 +2853,7 @@
 						
 					</div>
 			</div>
-				<div class="publication-item no-figure" data-publication-sections="Clinical Studies">
+				<div class="publication-item no-figure is-folded" data-publication-sections="Clinical Studies">
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://doi.org/10.1038/s41698-022-00321-4" target="_blank" rel="noopener">Prediction of early-stage melanoma recurrence using clinical and histopathologic features</a></strong></h5>
 						<p class="publication-authors">Wan G, Nguyen N, Liu F, DeSimone MS, Leung BW, ... , <strong>Hua Y</strong>, ... , Yu KH, Semenov YR</p>
@@ -2846,6 +2862,7 @@
 						
 					</div>
 			</div>
+					<button class="fold-toggle" type="button" aria-expanded="false" data-label-show="show all 66" data-label-hide="show fewer"><span class="fold-label">show all 66</span><svg class="fold-caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 3.6 L5 6.4 L7.8 3.6" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
 				</div>
 			
 			</div>
@@ -3412,98 +3429,117 @@
         {
           "date": "Dec 2026",
           "text": "Published the <a href=\"https://evalscience.org/2026fall-nyc/report/\" target=\"_blank\" rel=\"noopener\">EvalScience Fall 2026 Symposium report</a>, on the invited talks, the industry panel, and the 74 accepted papers.",
-          "tag": "paper"
+          "tag": "community",
+          "label": "EvalScience"
+        },
+        {
+          "date": "Dec 2026",
+          "text": "Jacob Eisenstein joined the <a href=\"https://evalscience.org/people/\" target=\"_blank\" rel=\"noopener\">EvalScience advisory board</a>, together with Kathryn Hume, Csaba Szepesvári, Hanna Wallach, Eugene Wu, and Orson Xu.",
+          "tag": "community",
+          "label": "EvalScience"
         },
         {
           "date": "Dec 2026",
           "text": "<a href=\"https://arxiv.org/abs/2609.23806\" target=\"_blank\" rel=\"noopener\">WorkWorlds</a> was accepted to AGENT 2027 at ICSE.",
-          "tag": "paper"
+          "tag": "paper",
+          "label": "ICSE",
+          "fold": true
         },
         {
           "date": "Dec 2026",
           "text": "EvalScience hosted a community gathering at NeurIPS Atlanta (Dec 10). About 600 people registered and 120+ came. Thank you all for coming!",
           "tag": "community",
-          "fold": true
+          "label": "NeurIPS"
         },
         {
           "date": "Dec 2026",
           "text": "New note: <a href=\"notes/leaderboard-trainability.html\">What the big AI leaderboards measure</a>, on how the 69 benchmarks behind Artificial Analysis, Epoch and LMArena are scored and how many can be used directly as training rewards.",
           "tag": "paper",
-          "fold": true
+          "fold": true,
+          "label": "Note"
         },
         {
           "date": "Nov 2026",
           "text": "<a href=\"https://aclanthology.org/2026.aacl-long.63/\" target=\"_blank\" rel=\"noopener\">CARE-Bench</a> was published at AACL 2026. <a href=\"https://arxiv.org/abs/2611.23216\" target=\"_blank\" rel=\"noopener\">Higher-Scoring Coding Models Did Not Get More Work Done</a> is on arXiv.",
-          "tag": "paper"
-        },
-        {
-          "date": "Nov 2026",
-          "text": "Kathryn Hume, Csaba Szepesvári, Hanna Wallach, Eugene Wu, and Orson Xu joined the <a href=\"https://evalscience.org/people/\" target=\"_blank\" rel=\"noopener\"><strong>EvalScience</strong></a> advisory board.",
-          "tag": "community"
+          "tag": "paper",
+          "label": "AACL",
+          "fold": true
         },
         {
           "date": "Nov 2026",
           "text": "<a href=\"https://evalscience.org/2026fall-nyc/\" target=\"_blank\" rel=\"noopener\">NYC Symposium</a> (Nov 20): the first symposium received 1,250+ registrations and 215 submissions for 150 seats. We are glad to see the great interest in this field. See you next year!",
-          "tag": "community"
+          "tag": "community",
+          "label": "EvalScience"
         },
         {
           "date": "Nov 2026",
           "text": "Released <a href=\"https://www.raycaster.ai/blog/biopharma-bench-v02\" target=\"_blank\" rel=\"noopener\">Biopharma Bench v0.2</a>: 81 assignments across 24 company environments. Top pharma companies are joining the next version.",
           "tag": "paper",
-          "fold": true
+          "fold": true,
+          "label": "Benchmark"
         },
         {
           "date": "Oct 2026",
           "text": "EvalScience hosted a closed-door gathering with 40+ <a href=\"https://luma.com/calendar/cal-H5Y7ZpsLoNOGB04\" target=\"_blank\" rel=\"noopener\">agent eval experts</a> in Palo Alto. <a href=\"https://evalscience.org/2026fall-sf/summary/\" target=\"_blank\" rel=\"noopener\">Summary and lessons</a>.",
           "tag": "community",
-          "fold": true
+          "fold": true,
+          "label": "EvalScience"
         },
         {
           "date": "Sep 2026",
           "text": "Started the <a href=\"https://evalscience.org/2026fall-cambridge/\" target=\"_blank\" rel=\"noopener\">Boston Working Group</a> at MIT (Sep 30). Summaries: <a href=\"https://evalscience.org/working-groups/boston/2026-09-30/\" target=\"_blank\" rel=\"noopener\">Sep 30</a>, <a href=\"https://evalscience.org/working-groups/boston/2026-10-28/\" target=\"_blank\" rel=\"noopener\">Oct 28</a>.",
           "tag": "community",
-          "fold": true
+          "fold": true,
+          "label": "EvalScience"
         },
         {
           "date": "Sep 2026",
           "text": "Released <a href=\"https://www.raycaster.ai/blog/biopharma-bench\" target=\"_blank\" rel=\"noopener\">Biopharma Bench</a>: 71 professional assignments across 12 company environments, built as a real-data replay. A small side study asks how much an expert-constructed environment can skew the outcome: <a href=\"https://arxiv.org/abs/2609.23806\" target=\"_blank\" rel=\"noopener\">WorkWorlds</a>.",
           "tag": "paper",
-          "fold": true
+          "fold": true,
+          "label": "Benchmark"
         },
         {
           "date": "Aug 2026",
           "text": "Founded <a href=\"https://evalscience.org/\" target=\"_blank\" rel=\"noopener\"><strong>EvalScience</strong></a>, a nonprofit for AI agent evaluation.",
           "tag": "role",
-          "fold": true
+          "fold": true,
+          "label": "EvalScience"
         },
         {
           "date": "Aug 2026",
           "text": "On arXiv: <a href=\"https://arxiv.org/abs/2608.18050\" target=\"_blank\" rel=\"noopener\">StagedWorkspace</a>, <a href=\"https://arxiv.org/abs/2608.03731\" target=\"_blank\" rel=\"noopener\">CARE-Bench</a>, and <a href=\"https://arxiv.org/abs/2608.17330\" target=\"_blank\" rel=\"noopener\">The Preformulation Gap</a>.",
           "tag": "paper",
-          "fold": true
+          "fold": true,
+          "label": "arXiv"
         },
         {
           "date": "Jul 2026",
           "text": "Chapter \"Advancing Mental Health Research With AI\" in <a href=\"https://shop.elsevier.com/books/artificial-intelligence-in-behavioral-and-mental-health-care/luxton/978-0-443-33151-0\" target=\"_blank\" rel=\"noopener\"><em>Artificial Intelligence in Behavioral and Mental Health Care</em></a>. <a href=\"mailto:yininghua@g.harvard.edu?subject=Request%20for%20Copy%3A%20Advancing%20Mental%20Health%20Research%20With%20AI&body=Hello%2C%0A%0AI%20would%20like%20to%20request%20a%20copy%20of%20your%20chapter%20%27Advancing%20Mental%20Health%20Research%20With%20AI%27%20from%20%27Artificial%20Intelligence%20in%20Behavioral%20and%20Mental%20Health%20Care%20(2nd%20ed.)%27.%0A%0AThank%20you.\">Request a copy</a>",
           "tag": "paper",
-          "fold": true
+          "fold": true,
+          "label": "Book chapter"
         },
         {
           "date": "Jul 2026",
           "text": "Selected for <a href=\"https://www.anthropic.com/news/claude-science-ai-workbench\" target=\"_blank\" rel=\"noopener\">Anthropic's AI for Science Program</a>.",
-          "tag": "funding"
+          "tag": "funding",
+          "label": "Anthropic",
+          "fold": true
         },
         {
           "date": "Jul 2026",
           "text": "<a href=\"https://psydefdetect-shared-task.github.io/\" target=\"_blank\" rel=\"noopener\">PsyDefDetect Shared Task</a> at BioNLP @ ACL 2026 archived.",
           "tag": "community",
-          "fold": true
+          "fold": true,
+          "label": "ACL"
         },
         {
           "date": "Spring 2026",
           "text": "Taught <em>EPI 288: Intro to ML & Risk Prediction</em>, Harvard T.H. Chan.",
           "tag": "teaching",
-          "fold": true
+          "fold": true,
+          "label": "Harvard"
         }
       ]
     },
@@ -3514,37 +3550,43 @@
           "date": "Oct 2025",
           "text": "Systematic review of AI mental health chatbots in <a href=\"https://pubmed.ncbi.nlm.nih.gov/40948070/\" target=\"_blank\" rel=\"noopener\"><em>World Psychiatry</em></a>.",
           "tag": "paper",
-          "fold": true
+          "fold": true,
+          "label": "World Psychiatry"
         },
         {
           "date": "Jul–Aug 2025",
           "text": "Papers accepted at <em>World Psychiatry</em>, <em>npj Digital Medicine</em>, <em>JMIR AI</em>, <em>Translational Psychiatry</em>, and <em>NPP-Digital Psychiatry & Neuroscience</em>.",
           "tag": "paper",
-          "fold": true
+          "fold": true,
+          "label": "Journals"
         },
         {
           "date": "Jun 2025",
           "text": "Passed PhD Qualification Exam 1.",
           "tag": "milestone",
-          "fold": true
+          "fold": true,
+          "label": "Harvard"
         },
         {
           "date": "May 2025",
           "text": "Joined Dandelion Health for a summer internship.",
           "tag": "role",
-          "fold": true
+          "fold": true,
+          "label": "Dandelion"
         },
         {
           "date": "Apr 2025",
           "text": "Scoping review of LLMs for mental-health tasks in <a href=\"https://www.nature.com/articles/s41746-025-01611-4\" target=\"_blank\" rel=\"noopener\"><em>npj Digital Medicine</em></a>.",
           "tag": "paper",
-          "fold": true
+          "fold": true,
+          "label": "npj"
         },
         {
           "date": "Jan 2025",
           "text": "Best Short Paper at <a href=\"https://aclanthology.org/2025.coling-main.616/\" target=\"_blank\" rel=\"noopener\"><strong>COLING 2025</strong></a>.",
           "tag": "paper",
-          "fold": true
+          "fold": true,
+          "label": "COLING"
         }
       ]
     }
@@ -5316,12 +5358,12 @@
 		function renderNews(news, spotlight) {
 			const newsContent = document.getElementById('news-content');
 			const newsTags = {
-				paper: { icon: '📄', label: 'Paper' },
-				funding: { icon: '💰', label: 'Funding' },
-				role: { icon: '🚀', label: 'Role' },
-				teaching: { icon: '📚', label: 'Teaching' },
-				milestone: { icon: '🏆', label: 'Milestone' },
-				community: { icon: '🤝', label: 'Community' }
+				paper: { label: 'Paper' },
+				funding: { label: 'Funding' },
+				role: { label: 'Role' },
+				teaching: { label: 'Teaching' },
+				milestone: { label: 'Milestone' },
+				community: { label: 'Community' }
 			};
 
 			const usedTags = [];
@@ -5347,7 +5389,7 @@
 					<button class="news-tag news-tag-all" type="button" data-filter-value="all" aria-pressed="true">All</button>
 					${usedTags.map(tag => {
 						const meta = newsTags[tag];
-						return `<button class="news-tag news-tag-${tag}" type="button" data-filter-value="${tag}" aria-pressed="false"><span class="news-tag-icon" aria-hidden="true">${meta.icon}</span>${meta.label}</button>`;
+						return `<button class="news-tag news-tag-${tag}" type="button" data-filter-value="${tag}" aria-pressed="false">${meta.label}</button>`;
 					}).join('')}
 				</div>
 			`;
@@ -5366,7 +5408,7 @@
 									item.fold ? 'is-folded' : ''
 								].filter(Boolean).join(' ');
 								const classAttr = classes ? ` class="${classes}"` : '';
-								return `<li${classAttr} data-news-tag="${tag}" data-folded="${item.fold ? 'true' : 'false'}"><span class="news-tag news-tag-${tag}" role="img" aria-label="${meta.label}" title="${meta.label}"><span class="news-tag-icon" aria-hidden="true">${meta.icon}</span></span> <span class="news-date">${item.date}</span> ${item.text}</li>`;
+								return `<li${classAttr} data-news-tag="${tag}" data-folded="${item.fold ? 'true' : 'false'}"><span class="news-date">${item.date}</span><span class="news-label">${item.label || meta.label}</span><span class="news-text">${item.text}</span></li>`;
 							}).join('')}
 						</ul>
 					</div>
@@ -5515,6 +5557,8 @@
 				const tab = [...document.querySelectorAll('.pub-subarea-tab')].find(t => t.textContent.trim() === button.dataset.openArea);
 				if (!tab) return;
 				tab.click();
+				const more = document.querySelector('.pub-subarea-panel:not([hidden]) .fold-toggle[aria-expanded="false"]');
+				if (more && !more.hidden) more.click();
 				tab.scrollIntoView({ block: 'center' });
 			}));
 		}
@@ -5592,6 +5636,7 @@
 				<button class="pub-subarea-tab" type="button" role="tab" id="pub-subarea-tab-${index}" aria-controls="pub-subarea-panel-${index}" aria-selected="${index === 0 ? 'true' : 'false'}">${area.area}</button>
 			`).join('');
 
+			const papersShown = 5;
 			const panels = researchSections.map((area, index) => {
 				const ordered = [...area.publications].sort((a, b) => area.area === 'View all'
 					? publicationTime(b) - publicationTime(a)
@@ -5613,6 +5658,7 @@
 					<p class="research-area-desc">${area.description}</p>
 					${legend}
 					${ordered.map(pub => renderPublication(pub)).join('')}
+					${ordered.length > papersShown ? foldToggleHtml(`show all ${ordered.length}`, 'show fewer') : ''}
 				</div>
 			`;
 			}).join('');
@@ -5635,7 +5681,24 @@
 			});
 
 			panelEls.forEach(panel => {
+				const items = Array.from(panel.querySelectorAll('.publication-item'));
+				const foldBtn = panel.querySelector('.fold-toggle');
+				let expanded = false;
+				const applyFold = (selected) => {
+					items.forEach((item, i) => item.classList.toggle('is-folded', selected === 'all' && !expanded && i >= papersShown));
+					if (!foldBtn) return;
+					foldBtn.hidden = selected !== 'all';
+					foldBtn.setAttribute('aria-expanded', String(expanded));
+					foldBtn.querySelector('.fold-label').textContent = expanded ? foldBtn.dataset.labelHide : foldBtn.dataset.labelShow;
+				};
+				foldBtn?.addEventListener('click', () => {
+					expanded = !expanded;
+					applyFold('all');
+					adjustFigureHeights();
+				});
+				applyFold('all');
 				wireLegendFilter({
+					afterApply: selected => { applyFold(selected); adjustFigureHeights(); },
 					root: panel,
 					buttonSelector: '.research-topic-legend [data-filter-value]',
 					itemSelector: '.publication-item',
