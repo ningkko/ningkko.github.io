@@ -1022,6 +1022,13 @@
 		.publication-item.no-figure { grid-template-columns: minmax(0, 1fr); }
 		#Projects .project-card.no-metrics .project-body, #Projects .project-card.no-metrics .visual-box { align-self: center; }
 
+		.publication-cite { margin: 0.5rem 0 0; font-size: 0.9rem; }
+		.publication-cite > summary { display: inline-block; cursor: pointer; list-style: none; color: var(--klein, #0044FF); }
+		.publication-cite > summary::-webkit-details-marker { display: none; }
+		.publication-cite > summary:hover { text-decoration: underline; }
+		.publication-cite pre { margin: 0.5rem 0; padding: 0.8rem 1rem; border: 1px solid #e6eaee; border-radius: 0.35rem; background: #f8fafc; font-size: 0.78rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+		.publication-cite button { border: 1px solid #cfd8df; border-radius: 0.35rem; background: #fff; color: #40505d; padding: 0.25rem 0.6rem; font: inherit; font-size: 0.82rem; cursor: pointer; }
+
 		/* Notes */
 		.note-row { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1.6rem; align-items: center; padding: 1.3rem 0; border-bottom: 1px solid #e6eaee !important; text-decoration: none !important; }
 		.note-pic svg { display: block; width: 100%; height: 4.2rem; }
@@ -1320,6 +1327,7 @@
 						<p class="publication-authors">Na H, Wang Z, Chen Z, Zhou P, <strong>Hua Y</strong>, Zhou GZ, Zhang H, Shen T, Wang W, Torous J, Ji S, Chen L</p>
 						<p class="publication-venue"><em>Findings of ACL</em> 2026, pp. 14428–14448</p>
 						<p class="publication-desc">We introduce PsyDefConv, a corpus of 200 dialogues and 4,709 utterances, including 2,336 help-seeker turns labeled for defense level with Cohen’s κ of 0.639. DMRS Co-Pilot provides evidence-based pre-annotations through a four-stage pipeline and reduced average annotation time by 24.0%. The best benchmark macro-F1 remained near 30%, showing substantial headroom for fine-grained clinical-language modeling.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -1333,6 +1341,7 @@
 						<p class="publication-authors">Opriessnig E, Litvinova O, Ma Z, <strong>Hua Y</strong>, MohanaSundaram A, Kletecka-Pulker M, Atanasov AG, Wochele-Thoma T</p>
 						<p class="publication-venue"><em>Frontiers in Digital Health</em> 8:1744855 (2026)</p>
 						<p class="publication-desc">We analyze 105,130 posts with #AssistedSuicide from 28,314 users (2015–2025), mapping geography, sentiment, and legislative themes. The discourse is concentrated in a few English-speaking countries and closely tracks end-of-life policy debates.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -1346,6 +1355,7 @@
 						<p class="publication-authors">Wochele-Thoma T, Ijinu TP, Sasidharan SP, ... , Ma Z, <strong>Hua Y</strong>, Ławiński M, ... , Atanasov AG</p>
 						<p class="publication-venue"><em>Frontiers in Digital Health</em> 8:1795488 (2026)</p>
 						<p class="publication-desc">We study 57,880 #AIinHealthcare posts from 17,991 users across 141 countries (2022–2025). English dominates the discourse, engagement concentrates in a few countries, and themes shift from generative-AI enthusiasm toward implementation, governance, and ethics.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -1359,6 +1369,7 @@
 						<p class="publication-authors">Ijinu TP, Sasidharan SP, Khakimovich TF, ... , Ma Z, <strong>Hua Y</strong>, Marchewka J, ... , Atanasov AG</p>
 						<p class="publication-venue"><em>Animal Science Papers and Reports</em> 44(2):145–168 (2026)</p>
 						<p class="publication-desc">I conducted the NLP analysis for this two-year study of 82,804 posts from 61,527 accounts across 170 countries. We map the topics, geography, and engagement structure of online nutraceutical discourse and identify where commercial, scientific, and public-health narratives intersect.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -1372,6 +1383,7 @@
 						<p class="publication-authors">Na H, Wang Z, Chen Z, <strong>Hua Y</strong>, Gao R, Yang K, Chen L, Wang W, Ji S, Torous J, Ananiadou S</p>
 						<p class="publication-venue"><em>BioNLP</em> 2026, pp. 932–943</p>
 						<p class="publication-desc">A shared task on classifying psychological defense levels in emotional support dialogues, with 172 participants and 563 submissions. The best system reached a macro F1 of 0.420.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			</div>
@@ -1381,6 +1393,7 @@
 						<p class="publication-authors">Zhou P, Leon B, Ying X, Zhang C, Shao Y, Ye Q, Chong D, Jin Z, Xie C, Cao M, Gu Y, Hong S, Ren J, Chen J, Liu C, <strong>Hua Y</strong></p>
 						<p class="publication-venue"><em>arXiv preprint</em> arXiv:2504.19314 (2025)</p>
 						<p class="publication-desc">We introduce a Chinese benchmark of 289 multi-hop questions across 11 domains to test whether language models can find and integrate dispersed web evidence. Most of the 20-plus evaluated models score below 10%, while the strongest deep-research system reaches 42.9%, showing a large gap in Chinese web-browsing performance.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -1394,6 +1407,7 @@
 						<p class="publication-authors">Chen J, Chen Z, Hu X, Zhou P, <strong>Hua Y</strong>, Fang H, Choy CHY, Ke X, Luo J, Yuan Z</p>
 						<p class="publication-venue"><em>Findings of EMNLP</em> 2025, pp. 24160–24176</p>
 						<p class="publication-desc">We introduce DeKeyNLU, a dataset of 1,500 annotated question-answer pairs for task decomposition and keyword extraction in natural-language-to-SQL systems. DeKeySQL uses the dataset in a three-module RAG pipeline and improves execution accuracy from 62.31% to 69.10% on BIRD and from 84.2% to 88.7% on Spider.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -1407,6 +1421,7 @@
 						<p class="publication-authors">Wang Z, Na H, Gao R, Ma J, <strong>Hua Y</strong>, Chen L, Wang W</p>
 						<p class="publication-venue"><em>CLPsych at ACL</em> 2025, pp. 249–255</p>
 						<p class="publication-desc">We combine classification and generation to identify adaptive and maladaptive evidence, predict well-being, and summarize changes across social-media timelines. The generative approach better captures longitudinal context, showing the value of evaluating mental-health language at the timeline level instead of treating posts as isolated observations.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -1420,6 +1435,7 @@
 						<p class="publication-authors">Ma J., Na H., Wang Z., <strong>Hua Y</strong>, Liu Y., Wang W., Chen L.</p>
 						<p class="publication-venue"><em>COLING</em> 2025, pp. 9176–9183</p>
 						<p class="publication-desc"><strong>Best Short Paper</strong>. This paper introduces Intent-Aware Prompting (IAP), a two-stage prompting strategy where an LLM first summarizes each speaker’s intent in a dialogue and then uses those intent summaries to decide whether mental manipulation is present, targeting improved Theory-of-Mind–like reasoning. Evaluated with GPT-4 on the MentalManip dataset, IAP outperforms zero-shot, few-shot, and chain-of-thought prompting, most notably reducing false negatives by 30.5% while improving accuracy and F1 scores.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -1433,6 +1449,7 @@
 						<p class="publication-authors">Lin S, Garay L, <strong>Hua Y</strong>, Guo Z, Li W, Li M, Zhang Y, Xu X, Yang J</p>
 						<p class="publication-venue"><em>Journal of Biomedical Informatics</em> 162:104778 (2025)</p>
 						<p class="publication-desc">We develop a longitudinal social-media pipeline for pandemic symptom surveillance using named-entity recognition, GCN-BERT denoising, and UMLS normalization. From 191,096 self-reported COVID-19 cases and 811 million historical tweets, the pipeline retained 832,287 user-experienced symptom posts and achieved 0.927 F1. The resulting cohort supports comparison of symptom prevalence, duration, and co-occurrence across pandemic variants.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -1446,6 +1463,7 @@
 						<p class="publication-authors">Li W, <strong>Hua Y</strong>, Zhou P, Zhou L, Xu X, Yang J</p>
 						<p class="publication-venue"><em>Journal of Medical Internet Research</em> 27:e63755 (2025)</p>
 						<p class="publication-desc">We combine medical-entity extraction, targeted sentiment analysis, topic modeling, and network analysis to examine public discussion of COVID-19 drugs. The study connects sentiment toward specific treatments with co-mentioned medications and interaction patterns, supporting more precise monitoring of fast-changing public perceptions.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -1459,6 +1477,7 @@
 						<p class="publication-authors">Chen J, Zhou P, <strong>Hua Y</strong>, Chong D, Cao M, Li Y, Chen W, Zhu B, Liang J, Yuan Z</p>
 						<p class="publication-venue"><em>KDD</em> 2025, pp. 5322–5333</p>
 						<p class="publication-desc">A visual question answering benchmark on reading weather heatmaps, with an algorithm (SPOT) that finds irregular colored regions in the maps.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			</div>
@@ -1468,6 +1487,7 @@
 						<p class="publication-authors">Chen J, Zhou P, <strong>Hua Y</strong>, Loh Y, Chen K, Li Z, Zhu B, Liang J</p>
 						<p class="publication-venue"><em>ACL</em> 2024, pp. 6025–6047</p>
 						<p class="publication-desc">We introduce FinTextQA, a dataset of 1,262 source-attributed, long-form financial question-answer pairs drawn from textbooks and government websites. We also develop a retrieval-augmented generation pipeline with embedding, retrieval, reranking, and generation components, then compare configurations using human rankings, automatic metrics, and GPT-4 scoring under noisy-context conditions.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -1477,10 +1497,11 @@
 				</div>
 				<div class="publication-item is-folded" data-publication-topics="Social Media">
 					<div class="publication-content">
-						<h5 class="publication-title"><strong><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11187427/" target="_blank" rel="noopener">Streamlining social media information retrieval for COVID-19 research with deep learning</a></strong></h5>
-						<p class="publication-authors"><strong>Hua Y</strong>, Lin S., Li M., Zhang Y., Foer D., Zhou P., Zhou L., Yang J.</p>
+						<h5 class="publication-title"><strong><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11187427/" target="_blank" rel="noopener">Streamlining social media information retrieval for public health research with deep learning</a></strong></h5>
+						<p class="publication-authors"><strong>Hua Y</strong>, Wu J, Lin S, Li M, Zhang Y, Foer D, Wang S, Zhou P, Yang J, Zhou L</p>
 						<p class="publication-venue"><em>JAMIA</em> 31(7):1569–1577 (2024)</p>
 						<p class="publication-desc">We present a three-step NLP pipeline (medical NER → entity normalization → UMLS mapping) to automatically curate a colloquial symptom dictionary from 18M+ COVID-19–related English tweets. The final lexicon links 38k lay symptom expressions to 966 UMLS concepts with 95% accuracy, and captures many more symptoms, especially mental health symptoms like anxiety and depression, than traditional keyword lists, improving social media–based public health surveillance and information retrieval.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -1494,6 +1515,7 @@
 						<p class="publication-authors">Zhang Z, <strong>Hua Y</strong>, Zhou P, Lin S, Li M, Zhang Y, Zhou L, Liao Y, Yang J</p>
 						<p class="publication-venue"><em>Health Data Science</em> 4:0127 (2024)</p>
 						<p class="publication-desc">We use profile-based cohort identification, topic modeling, sentiment analysis, and symptom extraction to compare sexual and gender-diverse users with other users during the COVID-19 pandemic. The analysis finds greater burdens across self-reported symptoms and several mental-health measures and illustrates both the value and limits of social-media cohorts for health-equity research.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -1505,8 +1527,9 @@
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://github.com/williamliujl/CMExam" target="_blank" rel="noopener">Benchmarking Large Language Models on CMExam: A Comprehensive Chinese Medical Exam Dataset</a></strong></h5>
 						<p class="publication-authors">Liu J, Zhou P, <strong>Hua Y</strong>, Chong D, Tian Z, Liu A, Wang H, You C, Guo Z, Zhu L, Li M.L., et al.</p>
-						<p class="publication-venue"><em>NeurIPS</em> 2023 (Datasets and Benchmarks Track)</p>
+						<p class="publication-venue"><em>NeurIPS</em> 2023 (Datasets and Benchmarks Track), pp. 52430–52452</p>
 						<p class="publication-desc">We introduce CMExam, a 60K+ Chinese medical QA benchmark built from the National Medical Licensing Examination, with multiple-choice questions, solution explanations, and five expert-verified test labels (ICD-11 group, department, discipline, competency, difficulty). Across general and medical LLMs, GPT-4 reaches 61.6% accuracy vs. 71.6% for humans, while current Chinese medical LLMs perform poorly zero-shot. Finetuning lightweight LLMs on CMExam narrows the gap to GPT-3.5 and yields better explanations, but still falls short of clinically reliable performance. Alibaba DAMO <a href="https://github.com/alibaba-damo-academy/MedEvalKit" target="_blank" rel="noopener">MedEvalKit</a> includes CMExam in its medical evaluation suite, and Baichuan's official <a href="https://huggingface.co/baichuan-inc/Baichuan-M1-14B-Instruct" target="_blank" rel="noopener">M1-14B model card</a> reports CMExam results.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -1520,6 +1543,7 @@
 						<p class="publication-authors">Macbeth JC, Chang E, Chen JG, <strong>Hua Y</strong>, Grandic S, Zheng WX</p>
 						<p class="publication-venue"><em>Advances in Cognitive Systems</em> 10:85–102 (2023)</p>
 						<p class="publication-desc">We build a hard paraphrase corpus from a system with non-linguistic meaning representations, then compare human and neural-model paraphrase detection. Unlike humans, models fail when sentences use different words and syntax for the same meaning, highlighting evaluation gaps tied to surface-form similarity.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -1533,6 +1557,7 @@
 						<p class="publication-authors">Zeng Q, Garay L, Zhou P, Chong D, <strong>Hua Y</strong>, Wu J, Pan Y, Zhou H, Voigt R, Yang J</p>
 						<p class="publication-venue"><em>IJCAI</em> 2023, pp. 6290–6298</p>
 						<p class="publication-desc">We propose GreenPLM, an energy-efficient framework that uses bilingual lexicons to transfer monolingual pretrained language models into new languages at almost no additional cost. Across 18 languages, GreenPLM matches or beats costly heuristics, and light continued pre-training (GreenPLM+) outperforms original monolingual PLMs in six of seven tested languages with up to 200× less pre-training effort.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -1546,6 +1571,7 @@
 						<p class="publication-authors">Wu J, Wu X, <strong>Hua Y</strong>, Lin S, Zheng Y, Yang J</p>
 						<p class="publication-venue"><em>Proceedings of the ACM Web Conference</em> 2023, pp. 3968–3977</p>
 						<p class="publication-desc">We construct a longitudinal social-media dataset covering activity before and after self-reported COVID-19 infection and examine signals associated with later depression risk. The proposed model combines textual and emotional features with daily mood variation through knowledge distillation, reaching an AUROC of 0.9317 and an AUPRC of 0.8116 for early depression-risk detection.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -1559,6 +1585,7 @@
 						<p class="publication-authors">Wu J, Wang L, <strong>Hua Y</strong>, Li M, Zhou L, Bates DW, Yang J</p>
 						<p class="publication-venue"><em>Journal of Medical Internet Research</em> 25:e45419 (2023)</p>
 						<p class="publication-desc">We extract 201 symptoms from 471.6 million tweets and model their temporal and co-occurrence patterns. Weekly symptom signals lead reported infections by one week with a correlation of 0.8802, showing how large-scale language data can complement conventional public-health surveillance.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -1572,6 +1599,7 @@
 						<p class="publication-authors">Zhou P, Wang Z, Chong D, Guo Z, <strong>Hua Y</strong>, Su Z, Teng Z, Wu J, Yang J</p>
 						<p class="publication-venue"><em>NeurIPS</em> 2022 (Datasets and Benchmarks Track), pp. 21916–21932</p>
 						<p class="publication-desc">We release 10,000 COVID-19 tweets annotated with seven types of entities (including disease, drug, symptom and vaccine) and targeted sentiment.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			</div>
@@ -1581,6 +1609,7 @@
 						<p class="publication-authors">Jiang H*, <strong>Hua Y*</strong>, Beeferman D, Roy D (*co-first)</p>
 						<p class="publication-venue"><em>LREC</em> 2022, pp. 7199–7208</p>
 						<p class="publication-desc">We annotated named entities on the Tweebank corpus and built NLP models for analyzing social media text.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -1590,10 +1619,11 @@
 				</div>
 				<div class="publication-item is-folded" data-publication-topics="Social Media">
 					<div class="publication-content">
-						<h5 class="publication-title"><strong><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9278189/" target="_blank" rel="noopener">Using Twitter to understand perceptions of approved vs. off-label COVID-19 medications</a></strong></h5>
+						<h5 class="publication-title"><strong><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9278189/" target="_blank" rel="noopener">Using Twitter data to understand public perceptions of approved versus off-label use for COVID-19-related medications</a></strong></h5>
 						<p class="publication-authors"><strong>Hua Y</strong>, Jiang H., Lin S., Yang J., Plasek J.M., Bates D.W., Zhou L.</p>
 						<p class="publication-venue"><em>JAMIA</em> 29(10):1668–1678 (2022)</p>
 						<p class="publication-desc">We biult a BERT-based Twitter analysis pipeline to track public stance toward four COVID-19 drugs (off-label: Hydroxychloroquine, Ivermectin; FDA-authorized: Remdesivir, Molnupiravir) across two years of U.S. tweets. Off-label drugs dominated discussion and support, heavily shaped by politics, celebrity influence, and misinformation, while FDA-authorized drugs were less discussed; stance patterns varied sharply by party, geography, and healthcare background, highlighting targets for public health communication.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -1607,6 +1637,7 @@
 						<p class="publication-authors">Li M, <strong>Hua Y</strong>, Liao Y, Zhou L, Li X, Wang L, Yang J</p>
 						<p class="publication-venue"><em>Journal of Medical Internet Research</em> 24(10):e39676 (2022)</p>
 						<p class="publication-desc">We analyze 4.21 million mental-health-related tweets from 2.32 million users and use topic modeling and interrupted time-series analysis to study changes associated with state lockdown policies. The results distinguish short-term shifts in anxiety, depression, substance use, and related concerns across policy settings.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -1632,6 +1663,7 @@
 						<p class="publication-authors">Wang HHS, Li M, Zhang A, Nichol S, <strong>Hua Y</strong>, Estrada C</p>
 						<p class="publication-venue"><em>The Journal of Urology</em> 215(5S):e1402 (2026), abstract</p>
 						<p class="publication-desc">We trained models to classify urinary tract dilation and reflux from infant radiology reports, and compared them with ChatGPT.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			</div>
@@ -1641,6 +1673,7 @@
 						<p class="publication-authors">Wang L, Novoa-Laurentiev J, Cook C, Srivatsan S, <strong>Hua Y</strong>, Yang J, Miloslavsky E, Choi HK, Zhou L, Wallace ZS</p>
 						<p class="publication-venue"><em>International Journal of Medical Informatics</em> 196:105797 (2025)</p>
 						<p class="publication-desc">We developed a deep-learning pipeline to identify patients with ANCA-associated vasculitis from longitudinal electronic health records. A hierarchical attention network achieved AUROCs of 0.983–0.991 across three labeled clinical-note datasets and an estimated sensitivity of 0.975 in a 2,000-patient test cohort. Compared with the strongest rule-based method, it identified six additional cases, representing 13% of confirmed cases.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -1654,6 +1687,7 @@
 						<p class="publication-authors"><strong>Hua Y</strong>, Blackley S.V., Shinn A.K., Skinner J.P., Moran L.V., Zhou L.</p>
 						<p class="publication-venue"><em>Translational Psychiatry</em> 15:520 (2025)</p>
 						<p class="publication-desc">This study systematically compares rule-based, machine learning, and transformer-based NLP approaches for identifying psychosis from 4,629 psychiatric admission notes at McLean Hospital (2005–2019). We introduce a keyword-assisted pipeline that first filters notes using expert-curated psychosis terms, then applies TF-IDF + XGBoost and fine-tuned BERT models for classification. We demonstrate how keyword preselection reduces noise, enables analysis of long clinical texts, and provides a reproducible framework for automating psychosis detection from unstructured EHR data.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -1667,6 +1701,7 @@
 						<p class="publication-authors">Liu F, Li Z, Zhou H, ... , <strong>Hua Y</strong>, ... , Clifton D.A.</p>
 						<p class="publication-venue"><em>EMNLP</em> 2024, pp. 13696–13710</p>
 						<p class="publication-desc">We introduce ClinicBench, a benchmark spanning 3 scenarios, 11 tasks, and 17 datasets to evaluate 22 general and medical LLMs in zero- and few-shot settings. Commercial models like GPT-4 match or surpass SOTA and humans on close-ended QA but underperform on real-world tasks such as treatment recommendation and long-record summarization. Expert review finds medical LLMs more factual and safer but less complete and preferred, and domain-specific fine-tuning improves reliability yet remains insufficient for clinical decision-making.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -1680,6 +1715,7 @@
 						<p class="publication-authors"><strong>Hua Y</strong>, Mukkamala A, Estrada C, Li ML, Wang HHS</p>
 						<p class="publication-venue"><em>medRxiv preprint</em> (2024)</p>
 						<p class="publication-desc">We develop a multi-task Bio_ClinicalBERT model for 11 urinary-tract-dilation classification tasks on 2,460 neonatal ultrasound reports. Shared representations with iterative label correction reach weighted F1 &gt; 0.9 across UTD components and outperform GPT-3.5 by 20–30% accuracy, supporting scalable extraction from unstructured radiology text.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -1693,6 +1729,7 @@
 						<p class="publication-authors">He G, Shi X, Cao Y, Ding J, Wu J, Duan Y, Du J, Liang Z, <strong>Hua Y</strong>, Guo J, et al.</p>
 						<p class="publication-venue"><em>OSF preprint</em> (2024)</p>
 						<p class="publication-desc">We used LLMs to help build a literature network database for rare diseases.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			</div>
@@ -1702,6 +1739,7 @@
 						<p class="publication-authors">Ye Q, Liu J, Chong D, Zhou P, <strong>Hua Y</strong>, Liu F, Cao M, Wang Z, Cheng X, et al.</p>
 						<p class="publication-venue"><em>arXiv preprint</em> arXiv:2310.09089 (2023)</p>
 						<p class="publication-desc">We develop Qilin-Med, a Chinese medical LLM trained with a multi-stage knowledge-injection pipeline: domain continued pre-training, supervised fine-tuning, and direct preference optimization, plus RAG. We also release ChiMed, covering QA, plain text, knowledge graphs, and dialogues. On CMExam, Qilin-Med reaches 38.4–40.0% accuracy after CPT/SFT (vs. 33.5% for Baichuan-7B), and Qilin-Med-RAG reaches 42.8%.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -1715,6 +1753,7 @@
 						<p class="publication-authors">Liu J, Wang Z, Ye Q, Chong D, Zhou P, <strong>Hua Y</strong></p>
 						<p class="publication-venue"><em>arXiv preprint</em> arXiv:2310.17956 (2023)</p>
 						<p class="publication-desc">We introduce Qilin-Med-VL, the first Chinese large vision-language model for general healthcare, combining a Vision Transformer with a Chinese LLM through feature alignment and instruction tuning. We also release ChiMed-VL, with more than 1M image–text pairs for medical captioning and multimodal question answering.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -1728,6 +1767,7 @@
 						<p class="publication-authors">Guo Z, <strong>Hua Y</strong></p>
 						<p class="publication-venue"><em>arXiv preprint</em> arXiv:2311.00204 (2023)</p>
 						<p class="publication-desc">We adapt Llama 2 models to Chinese medical QA with continuous training on ~1B medical tokens followed by instruction fine-tuning on 54K CMExam examples. Continual training plus fine-tuning lifts Llama-2-13B and Chinese-Llama-2-13B to 43.3% and 45.7% F1 on CMExam, approaching GPT-3.5-turbo with far less compute.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -1741,6 +1781,7 @@
 						<p class="publication-authors"><strong>Hua Y</strong>, Wang L., Nguyen V., Rieu-Werden M., McDowell A., Bates D.W., Foer D., Zhou L.</p>
 						<p class="publication-venue"><em>Journal of Biomedical Informatics</em> 147 (Nov 2023): 104507</p>
 						<p class="publication-desc">We developed a deep learning–based NLP pipeline combining structured EHR data and clinical notes to identify transgender and gender diverse patients. The workflow integrates curated and model-expanded gender-related keywords, text-converted structured fields, and a ClinicalBERT classifier that outperforms rule-based and traditional ML methods for patient-level identification.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -1754,6 +1795,7 @@
 						<p class="publication-authors">Munoz R, <strong>Hua Y</strong>, Seibold EL, Ahrens E, Redaelli S, Suleiman A, et al.</p>
 						<p class="publication-venue"><em>Anesthesia &amp; Analgesia</em> 136:1028–1030 (2023), abstract</p>
 						<p class="publication-desc">A rule-based NLP approach to detect delirium, built on a pre-trained deep learning framework.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			</div>
@@ -1763,6 +1805,7 @@
 						<p class="publication-authors"><strong>Hua Y</strong>, Nguyen V, Wang L, Foer D, Zhou L</p>
 						<p class="publication-venue"><em>AMIA</em> 2022</p>
 						<p class="publication-desc">A context-aware NLP approach to identify transgender and gender diverse patients in health records, extended in our 2023 paper.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			</div>
@@ -1784,6 +1827,7 @@
 						<p class="publication-authors"><strong>Hua Y</strong>, Torous J</p>
 						<p class="publication-venue">Invited chapter 10 in D. D. Luxton (Ed.), <em>Artificial Intelligence in Behavioral and Mental Health Care</em> (2nd ed.). Elsevier (published 30 July 2026)</p>
 						<p class="publication-desc">This invited chapter reviews how AI has been used in mental health research, from earlier statistical and rule-based methods to current language-model systems. We survey key application areas, discuss evidence, evaluation, safety, and translation challenges, and outline directions for more valid and clinically useful work. The publisher version is not posted here; I am happy to share an author copy on request.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						<p class="publication-request"><a href="mailto:yininghua@g.harvard.edu?subject=Request%20for%20Copy%3A%20Advancing%20Mental%20Health%20Research%20With%20AI&amp;body=Hello%2C%0A%0AI%20would%20like%20to%20request%20a%20copy%20of%20your%20chapter%20%27Advancing%20Mental%20Health%20Research%20With%20AI%27%20from%20%27Artificial%20Intelligence%20in%20Behavioral%20and%20Mental%20Health%20Care%20(2nd%20ed.)%27.%0A%0AThank%20you.">Request a copy</a></p>
 					</div>
 			
@@ -1795,8 +1839,9 @@
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://aclanthology.org/2026.aacl-long.63/" target="_blank" rel="noopener">CARE-Bench: Benchmarking Patient-Facing LLM Triage</a></strong></h5>
 						<p class="publication-authors"><strong>Hua Y</strong>, Na H, Ayubcha C</p>
-						<p class="publication-venue"><em>AACL</em> 2026 (Long Papers)</p>
+						<p class="publication-venue"><em>AACL</em> 2026 (Long Papers), pp. 1340–1363</p>
 						<p class="publication-desc">We introduce CARE-Bench, a source-grounded benchmark for sequential patient-facing triage across four current actions: ask for clarification, self-care, nonurgent care, or urgent escalation, with 500 cases and 1,059 labeled disclosure prefixes. Across 11 models on 269 held-out rounds, unprompted macro-F1 ranges from 31.2 to 50.4 and prompted from 46.9 to 63.4; even after prompting, models often recommend care before clarifying, preserving the ask-for-information step in only 33.5% of those cases.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -1810,15 +1855,17 @@
 						<p class="publication-authors"><strong>Hua Y</strong>, Ayubcha C, Na H, Lian L, Gorenshtein A, Barash Y, Klang E</p>
 						<p class="publication-venue"><em>arXiv preprint</em> arXiv:2608.17330 (2026)</p>
 						<p class="publication-desc">LLMs for medical consultation are usually tested after the clinical problem is already clear, while real consultations often start with a vague concern. Physicians wrote four multi-turn cases, and we looked at what three models do at first contact. Without instruction, models gave self-care advice before any patient answer in 9 of 12 case-model pairs.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			</div>
 				<div class="publication-item" data-publication-topics="Frameworks">
 					<div class="publication-content">
-						<h5 class="publication-title"><strong><a href="https://ai.jmir.org/2025/1/e69006" target="_blank" rel="noopener">Standardizing and scaffolding healthcare AI-chatbot evaluation</a></strong></h5>
+						<h5 class="publication-title"><strong><a href="https://ai.jmir.org/2025/1/e69006" target="_blank" rel="noopener">Standardizing and Scaffolding Health Care AI-Chatbot Evaluation: Systematic Review</a></strong></h5>
 						<p class="publication-authors"><strong>Hua Y</strong>, Xia W, Bates D.W., Hartstein G.L., Kim H.T., Li M., Nelson B.W., Stromeyer C. IV, King D., Suh J., Zhou L., Torous J.</p>
 						<p class="publication-venue"><em>JMIR AI</em>. 4:e69006 (2025)</p>
 						<p class="publication-desc">A PRISMA-guided systematic review of 11 evaluation frameworks (from 266 records) for health care AI chatbots that develops HAICEF, the Health Care AI Chatbot Evaluation Framework. HAICEF maps 271 evaluation questions into 3 priority domains (safety/privacy/fairness; trustworthiness/usefulness; design and operational effectiveness), 18 subdomains, and 60 constructs to scaffold standardized, stakeholder-informed assessment. <a href="https://com2.ai/blog/haicef-evaluation-framework-healthcare-ai-chatbots" target="_blank" rel="noopener">Companion</a> states that its prompting architecture was built on HAICEF.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -1830,8 +1877,9 @@
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://www.nature.com/articles/s44277-025-00049-6" target="_blank" rel="noopener">Mindbench.ai: an actionable platform to evaluate the profile and performance of large language models in a mental healthcare context</a></strong></h5>
 						<p class="publication-authors">Dwyer B, Flathers M, Sano A, ... , <strong>Hua Y</strong>, ... , Torous J</p>
-						<p class="publication-venue"><em>NPP-Digital Psychiatry and Neuroscience</em> (2025)</p>
+						<p class="publication-venue"><em>NPP-Digital Psychiatry and Neuroscience</em> 3:28 (2025)</p>
 						<p class="publication-desc">We introduce MindBench.ai, an open platform for transparent evaluation of language models and LLM-based tools in mental health. Developed with the National Alliance on Mental Illness, experts, and people with lived experience, the platform combines technical profiles, conversational dynamics, benchmark leaderboards, and reasoning analyses so patients, clinicians, researchers, and regulators can examine model safety and clinical performance using traceable evidence.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -1845,6 +1893,7 @@
 						<p class="publication-authors">Torous J, Linardon J, Goldberg SB, Sun S, Bell I, Nicholas J, Hassan L, <strong>Hua Y</strong>, Milton A, Firth J</p>
 						<p class="publication-venue"><em>World Psychiatry</em> 24(2):156–174 (2025)</p>
 						<p class="publication-desc">This review covers the evidence and implementation issues for smartphone apps, generative AI and virtual reality in mental health care.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			</div>
@@ -1854,6 +1903,7 @@
 						<p class="publication-authors">Liu F, Zhou H, <strong>Hua Y</strong>, et al.</p>
 						<p class="publication-venue"><em>Nature Reviews Bioengineering</em> 3:445–464 (2025)</p>
 						<p class="publication-desc">We review how medical language models are developed, adapted, evaluated, and deployed across clinical and research settings. The paper connects model architecture and data choices with practical applications, safety concerns, and the evidence required for responsible medical use.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -1867,6 +1917,7 @@
 						<p class="publication-authors"><strong>Hua Y</strong>, Liu F, Yang K, Li Z, Na H, Sheu Y, Zhou P, Moran LV, Ananiadou S, Clifton DA, Beam A, Torous J</p>
 						<p class="publication-venue"><em>Current Treatment Options in Psychiatry</em> 12(1):27 (2025)</p>
 						<p class="publication-desc">We review 34 studies on LLMs in mental health care spanning diagnostics, therapy, and patient engagement. The review maps current applications and highlights gaps in data quality, evaluation methods, clinical applicability, and ethical standards needed before safe deployment.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -1880,6 +1931,7 @@
 						<p class="publication-authors"><strong>Hua Y</strong>, Beam A, Chibnik LB, Torous J</p>
 						<p class="publication-venue"><em>International Journal of Methods in Psychiatric Research</em> 34(1):e70007 (2025)</p>
 						<p class="publication-desc">We describe how large language models can support psychiatric research, from statistical programming and literature synthesis to analysis of clinical language. We also identify reliability, privacy, and reproducibility limits and explain where expert review remains necessary.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -1893,6 +1945,7 @@
 						<p class="publication-authors">Na H, <strong>Hua Y</strong>, Wang Z, Shen T, Yu B, Wang L, Wang W, Torous J, Chen L</p>
 						<p class="publication-venue"><em>Findings of ACL</em> 2025, pp. 7362–7376</p>
 						<p class="publication-desc">We organize LLM research in psychotherapy around the connected stages of assessment, diagnosis, and treatment. The review identifies persistent gaps in dynamic symptom modeling, linguistic and cultural coverage, diagnostic reliability, and integration with psychological theory. It outlines priorities for continuous multi-stage modeling, real-time adaptation, and broader evaluation across disorders and therapeutic approaches.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -1906,6 +1959,7 @@
 						<p class="publication-authors"><strong>Hua Y</strong>, Na H, Li Z, Liu F, Fang X, Clifton D, Torous J</p>
 						<p class="publication-venue"><em>npj Digital Medicine</em> 8:230 (2025)</p>
 						<p class="publication-desc">This scoping review of 16 studies (from 726 screened) maps how large language models are currently used for generative tasks in mental health care, covering target disorders/constructs, input-output modalities, model types, and user groups. It systematically reviews the mental health measures (validated vs ad-hoc), underlying LLMs and deployment setups, and the evaluation constructs/scales used to assess safety, privacy/fairness, trustworthiness/usefulness, and design/operational effectiveness.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -1915,10 +1969,11 @@
 				</div>
 				<div class="publication-item is-folded" data-publication-topics="Reviews">
 					<div class="publication-content">
-						<h5 class="publication-title"><strong><a href="https://pubmed.ncbi.nlm.nih.gov/40948070/" target="_blank" rel="noopener">Charting the evolution of AI mental health chatbots: from rule-based to large language models</a></strong></h5>
+						<h5 class="publication-title"><strong><a href="https://pubmed.ncbi.nlm.nih.gov/40948070/" target="_blank" rel="noopener">Charting the evolution of artificial intelligence mental health chatbots from rule-based systems to large language models: a systematic review</a></strong></h5>
 						<p class="publication-authors"><strong>Hua Y*</strong>, Siddals S*, Ma Z, Galatzer-Levy I, Xia W, Hau C, Na H, Flathers M, Linardon J, Ayubcha C, Torous J (*co-first)</p>
 						<p class="publication-venue"><em>World Psychiatry</em> 24(3):383–394 (2025)</p>
 						<p class="publication-desc">This systematic review of 160 studies (2020–2024) maps the evolution of mental health chatbots across three architectural paradigms: rule-based, machine learning-based, and large language model-based systems, and three evaluation tiers: technical validation, pilot feasibility, and clinical efficacy. It reviews chatbot functions (emotional support, therapy, education, assessment), target conditions (depression, anxiety, general well-being), evaluation outcomes (usability, clinical benefit, safety), and participant types. While LLM-based systems now dominate technical research, only 16% of the LLM studies tested clinical efficacy and 77% were still in early validation.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -1939,6 +1994,7 @@
 						<p class="publication-authors"><strong>Hua Y</strong>, Lian L</p>
 						<p class="publication-venue"><em>AGENT</em> 2027 (International Workshop on Agentic Engineering, at ICSE 2027), to appear; arXiv:2609.23806</p>
 						<p class="publication-desc">An evaluation infrastructure that fixes organizational state before introducing tasks, enabling controlled study of how workplace context affects agent performance. A world first fixes a revision, date, and employee seat and materializes the organizational state that the employee can access; tasks are introduced only afterward. Across 192 matched evaluations in a synthetic pharmaceutical company, moving from task-curated context to the full role-visible workplace reduced evidence access from 90.4% to 74.5% and criterion pass from 79.4% to 68.2%, while pass conditional on evidence access remained nearly unchanged.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -1952,6 +2008,7 @@
 						<p class="publication-authors"><strong>Hua Y</strong>, Cherep M, Na H, Singh N, Wu E, Maes P</p>
 						<p class="publication-venue"><em>CHI</em> 2027 Extended Abstracts (workshop proposal), to appear</p>
 						<p class="publication-desc">A CHI workshop on how professional work is turned into tasks and environments for AI agents, and what these choices change.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			</div>
@@ -1961,6 +2018,7 @@
 						<p class="publication-authors"><strong>Hua Y</strong></p>
 						<p class="publication-venue"><em>arXiv preprint</em> arXiv:2611.23216 (2026)</p>
 						<p class="publication-desc">We used the suspension of a coding model as a natural experiment to check if benchmark gains show up in real GitHub pull requests. We compared 297 developers who used the model with 8,908 developers who kept using another model. Having access to the model changed the 7-day merge rate by 1.4 percentage points (95% CI −1.4 to +4.3), which was not statistically significant.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			</div>
@@ -1970,6 +2028,7 @@
 						<p class="publication-authors"><strong>Hua Y</strong>, Na H, Ayubcha C, Lian L</p>
 						<p class="publication-venue"><em>arXiv preprint</em> arXiv:2605.23262 (2026)</p>
 						<p class="publication-desc">We propose a three-step approach for evaluating knowledge-work agents: define the work activity, specify the tested setting, and score the work product left by the system. This terminology supports horizontal comparison across benchmarks by distinguishing what work is evaluated, under which setting, and through which scored output. Drawing on work studies and an inventory of 18 activities derived from O*NET, we analyze GDPval, OfficeQA Pro, and APEX-SWE to show how task, setting, and scoring choices limit the strongest real-world claim a benchmark score can support.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -1983,6 +2042,7 @@
 						<p class="publication-authors"><strong>Hua Y</strong>, Na H, Zhou Y, Kalose A, Ayubcha C, Lian L</p>
 						<p class="publication-venue"><em>arXiv preprint</em> arXiv:2608.18050 (2026)</p>
 						<p class="publication-desc">We propose StagedWorkspace, a versioned workspace that binds parsed records, review diffs, and submitted artifacts to the same evolving file state for knowledge-work agents. In fixed-harness ablations on OfficeQA Pro and APEX-Agents, dual parsed/native access improves OfficeQA Pass@1 by 8.3–12.1 points and APEX mean rubric score by 4.7–9.2 points relative to a more limiting single view.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -2003,6 +2063,7 @@
 						<p class="publication-authors">Gujral J, Gandhi O, Amanullah A, Singh S, Patil S, Lee W, <strong>Hua Y</strong>, Werner T, Revheim ME, Alavi A</p>
 						<p class="publication-venue"><em>Journal of Nuclear Medicine</em> 67(Suppl 1):261408 (2026), abstract</p>
 						<p class="publication-desc">A review of FDG PET for diagnosing ALS. It separates ALS from healthy controls well, but not from similar motor neuron diseases.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			</div>
@@ -2012,6 +2073,7 @@
 						<p class="publication-authors">He G, Wang Y, Cheng C, Guo J, Lin Z, Liang Z, Jin B, Tao L, Rong L, Chen L, Lin T, <strong>Hua Y</strong>, Park S, Mo Y, Li J, Jiang X</p>
 						<p class="publication-venue"><em>Science of The Total Environment</em> 949:175333 (2024)</p>
 						<p class="publication-desc">A cohort study in seven provinces in China on long-term air pollution exposure and the risk of death and kidney failure in childhood-onset lupus nephritis.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			</div>
@@ -2021,6 +2083,7 @@
 						<p class="publication-authors"><strong>Hua Y</strong>, Semenov Y, Guidon A</p>
 						<p class="publication-venue"><em>Neurology</em> 100(17 Suppl 2) (2023), abstract</p>
 						<p class="publication-desc">A retrospective cohort study of adults with myasthenia gravis in US insurance claims (2017–2020), using a case algorithm validated in Medicare patients.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			</div>
@@ -2030,6 +2093,7 @@
 						<p class="publication-authors">Wan G, Nguyen N, Liu F, DeSimone MS, Leung BW, ... , <strong>Hua Y</strong>, ... , Yu KH, Semenov YR</p>
 						<p class="publication-venue"><em>npj Precision Oncology</em> 6:79 (2022)</p>
 						<p class="publication-desc">We used 36 clinical and histopathologic features from electronic health records to predict recurrence in 1,720 early-stage melanomas from Mass General Brigham and Dana-Farber.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			</div>
@@ -2051,6 +2115,7 @@
 						<p class="publication-authors">Luo J, Yang Q, He J, <strong>Hua Y</strong>, Lian Z, Li Y, Song S, Wu W, et al.</p>
 						<p class="publication-venue"><em>OSF preprint</em> (2026)</p>
 						<p class="publication-desc">A review of emotion recognition from face, speech, and text, covering datasets, models, fusion methods, fairness, and evaluation.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			</div>
@@ -2060,6 +2125,7 @@
 						<p class="publication-authors">Newberg AB, <strong>Hua Y</strong>, Ayubcha C, Monti DA</p>
 						<p class="publication-venue"><em>PET Clinics</em> 21(4):573–585 (2026)</p>
 						<p class="publication-desc">A review of how brain FDG PET scans can be used in clinical care.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			</div>
@@ -2069,6 +2135,7 @@
 						<p class="publication-authors">Wang LS, Ayubcha C, <strong>Hua Y</strong>, Beam A</p>
 						<p class="publication-venue"><em>medRxiv preprint</em> (2026)</p>
 						<p class="publication-desc">An anomaly detection model for brain MRI, trained only on healthy scans.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			</div>
@@ -2078,6 +2145,7 @@
 						<p class="publication-authors">Marin-Llobet A, Sánchez-Manso S, Manasanch A, Tresserras L, Zhang X, <strong>Hua Y</strong>, Zhao H, Torao-Angosto M, Sanchez-Vives MV, Dalla Porta L</p>
 						<p class="publication-venue"><em>Advanced Intelligent Systems</em> 8(2):e202500480 (2026)</p>
 						<p class="publication-desc">A geometry-based classifier of brain states from recordings inside the brain, compared with neural networks.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			</div>
@@ -2087,6 +2155,7 @@
 						<p class="publication-authors">Macbeth JC, Roberts M, Zhang B, Badhan S, Neu M, Garg T, <strong>Hua Y</strong>, Muco M, Zhou M</p>
 						<p class="publication-venue"><em>Advances in Cognitive Systems</em> 2025, pp. 132–154</p>
 						<p class="publication-desc">We build the classic restaurant script as a hierarchical planning problem, so the same knowledge can be used for language understanding and planning.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			</div>
@@ -2096,6 +2165,7 @@
 						<p class="publication-authors">Nabi AE, Pouladvand P, Liu L, <strong>Hua Y</strong>, Ayubcha C</p>
 						<p class="publication-venue"><em>Molecular Informatics</em> 44(3):e202400325 (2025)</p>
 						<p class="publication-desc">A review of machine learning models that predict if a drug can cross the blood brain barrier.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			</div>
@@ -2105,6 +2175,7 @@
 						<p class="publication-authors">Xie Y, Gao J, Zhou P, Ye Q, <strong>Hua Y</strong>, Kim JB, Wu F, Kim S</p>
 						<p class="publication-venue"><em>RecSys</em> 2023, pp. 283–293</p>
 						<p class="publication-desc">We found two training problems in multi-interest recommendation models (easy negative samples and routing collapse), and propose REMI to fix them.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			</div>
@@ -2114,6 +2185,7 @@
 						<p class="publication-authors">Zhou P, Gao J, Xie Y, Ye Q, <strong>Hua Y</strong>, Kim J, Wang S, Kim S</p>
 						<p class="publication-venue"><em>RecSys</em> 2023, pp. 129–140</p>
 						<p class="publication-desc">A contrastive learning method for sequential recommendation that separates data augmentations that change user intent from those that do not.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			</div>
@@ -2123,6 +2195,7 @@
 						<p class="publication-authors">Zhou P, Cao M, Huang YL, Ye Q, Zhang P, Liu J, Xie Y, <strong>Hua Y</strong>, Kim J</p>
 						<p class="publication-venue"><em>arXiv preprint</em> arXiv:2311.04199 (2023)</p>
 						<p class="publication-desc">A case study of how GPT-4V makes recommendations from images in several domains, and where it falls short.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			</div>
@@ -2144,6 +2217,7 @@
 						<p class="publication-authors"><strong>Hua Y</strong>, Cherep M, Na H, Singh N, Wu E, Maes P</p>
 						<p class="publication-venue"><em>CHI</em> 2027 Extended Abstracts (workshop proposal), to appear</p>
 						<p class="publication-desc">A CHI workshop on how professional work is turned into tasks and environments for AI agents, and what these choices change.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			</div>
@@ -2153,6 +2227,7 @@
 						<p class="publication-authors"><strong>Hua Y</strong></p>
 						<p class="publication-venue"><em>arXiv preprint</em> arXiv:2611.23216 (2026)</p>
 						<p class="publication-desc">We used the suspension of a coding model as a natural experiment to check if benchmark gains show up in real GitHub pull requests. We compared 297 developers who used the model with 8,908 developers who kept using another model. Having access to the model changed the 7-day merge rate by 1.4 percentage points (95% CI −1.4 to +4.3), which was not statistically significant.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			</div>
@@ -2162,6 +2237,7 @@
 						<p class="publication-authors"><strong>Hua Y</strong>, Lian L</p>
 						<p class="publication-venue"><em>AGENT</em> 2027 (International Workshop on Agentic Engineering, at ICSE 2027), to appear; arXiv:2609.23806</p>
 						<p class="publication-desc">An evaluation infrastructure that fixes organizational state before introducing tasks, enabling controlled study of how workplace context affects agent performance. A world first fixes a revision, date, and employee seat and materializes the organizational state that the employee can access; tasks are introduced only afterward. Across 192 matched evaluations in a synthetic pharmaceutical company, moving from task-curated context to the full role-visible workplace reduced evidence access from 90.4% to 74.5% and criterion pass from 79.4% to 68.2%, while pass conditional on evidence access remained nearly unchanged.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -2175,6 +2251,7 @@
 						<p class="publication-authors"><strong>Hua Y</strong>, Na H, Zhou Y, Kalose A, Ayubcha C, Lian L</p>
 						<p class="publication-venue"><em>arXiv preprint</em> arXiv:2608.18050 (2026)</p>
 						<p class="publication-desc">We propose StagedWorkspace, a versioned workspace that binds parsed records, review diffs, and submitted artifacts to the same evolving file state for knowledge-work agents. In fixed-harness ablations on OfficeQA Pro and APEX-Agents, dual parsed/native access improves OfficeQA Pass@1 by 8.3–12.1 points and APEX mean rubric score by 4.7–9.2 points relative to a more limiting single view.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -2188,6 +2265,7 @@
 						<p class="publication-authors"><strong>Hua Y</strong>, Ayubcha C, Na H, Lian L, Gorenshtein A, Barash Y, Klang E</p>
 						<p class="publication-venue"><em>arXiv preprint</em> arXiv:2608.17330 (2026)</p>
 						<p class="publication-desc">LLMs for medical consultation are usually tested after the clinical problem is already clear, while real consultations often start with a vague concern. Physicians wrote four multi-turn cases, and we looked at what three models do at first contact. Without instruction, models gave self-care advice before any patient answer in 9 of 12 case-model pairs.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			</div>
@@ -2197,6 +2275,7 @@
 						<p class="publication-authors"><strong>Hua Y</strong>, Na H, Ayubcha C, Lian L</p>
 						<p class="publication-venue"><em>arXiv preprint</em> arXiv:2605.23262 (2026)</p>
 						<p class="publication-desc">We propose a three-step approach for evaluating knowledge-work agents: define the work activity, specify the tested setting, and score the work product left by the system. This terminology supports horizontal comparison across benchmarks by distinguishing what work is evaluated, under which setting, and through which scored output. Drawing on work studies and an inventory of 18 activities derived from O*NET, we analyze GDPval, OfficeQA Pro, and APEX-SWE to show how task, setting, and scoring choices limit the strongest real-world claim a benchmark score can support.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -2210,6 +2289,7 @@
 						<p class="publication-authors">Na H, Wang Z, Chen Z, Zhou P, <strong>Hua Y</strong>, Zhou GZ, Zhang H, Shen T, Wang W, Torous J, Ji S, Chen L</p>
 						<p class="publication-venue"><em>Findings of ACL</em> 2026, pp. 14428–14448</p>
 						<p class="publication-desc">We introduce PsyDefConv, a corpus of 200 dialogues and 4,709 utterances, including 2,336 help-seeker turns labeled for defense level with Cohen’s κ of 0.639. DMRS Co-Pilot provides evidence-based pre-annotations through a four-stage pipeline and reduced average annotation time by 24.0%. The best benchmark macro-F1 remained near 30%, showing substantial headroom for fine-grained clinical-language modeling.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -2223,6 +2303,7 @@
 						<p class="publication-authors">Opriessnig E, Litvinova O, Ma Z, <strong>Hua Y</strong>, MohanaSundaram A, Kletecka-Pulker M, Atanasov AG, Wochele-Thoma T</p>
 						<p class="publication-venue"><em>Frontiers in Digital Health</em> 8:1744855 (2026)</p>
 						<p class="publication-desc">We analyze 105,130 posts with #AssistedSuicide from 28,314 users (2015–2025), mapping geography, sentiment, and legislative themes. The discourse is concentrated in a few English-speaking countries and closely tracks end-of-life policy debates.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -2236,6 +2317,7 @@
 						<p class="publication-authors">Wochele-Thoma T, Ijinu TP, Sasidharan SP, ... , Ma Z, <strong>Hua Y</strong>, Ławiński M, ... , Atanasov AG</p>
 						<p class="publication-venue"><em>Frontiers in Digital Health</em> 8:1795488 (2026)</p>
 						<p class="publication-desc">We study 57,880 #AIinHealthcare posts from 17,991 users across 141 countries (2022–2025). English dominates the discourse, engagement concentrates in a few countries, and themes shift from generative-AI enthusiasm toward implementation, governance, and ethics.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -2249,6 +2331,7 @@
 						<p class="publication-authors">Ijinu TP, Sasidharan SP, Khakimovich TF, ... , Ma Z, <strong>Hua Y</strong>, Marchewka J, ... , Atanasov AG</p>
 						<p class="publication-venue"><em>Animal Science Papers and Reports</em> 44(2):145–168 (2026)</p>
 						<p class="publication-desc">I conducted the NLP analysis for this two-year study of 82,804 posts from 61,527 accounts across 170 countries. We map the topics, geography, and engagement structure of online nutraceutical discourse and identify where commercial, scientific, and public-health narratives intersect.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -2262,6 +2345,7 @@
 						<p class="publication-authors">Na H, Wang Z, Chen Z, <strong>Hua Y</strong>, Gao R, Yang K, Chen L, Wang W, Ji S, Torous J, Ananiadou S</p>
 						<p class="publication-venue"><em>BioNLP</em> 2026, pp. 932–943</p>
 						<p class="publication-desc">A shared task on classifying psychological defense levels in emotional support dialogues, with 172 participants and 563 submissions. The best system reached a macro F1 of 0.420.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			</div>
@@ -2271,6 +2355,7 @@
 						<p class="publication-authors">Wang HHS, Li M, Zhang A, Nichol S, <strong>Hua Y</strong>, Estrada C</p>
 						<p class="publication-venue"><em>The Journal of Urology</em> 215(5S):e1402 (2026), abstract</p>
 						<p class="publication-desc">We trained models to classify urinary tract dilation and reflux from infant radiology reports, and compared them with ChatGPT.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			</div>
@@ -2280,6 +2365,7 @@
 						<p class="publication-authors"><strong>Hua Y</strong>, Torous J</p>
 						<p class="publication-venue">Invited chapter 10 in D. D. Luxton (Ed.), <em>Artificial Intelligence in Behavioral and Mental Health Care</em> (2nd ed.). Elsevier (published 30 July 2026)</p>
 						<p class="publication-desc">This invited chapter reviews how AI has been used in mental health research, from earlier statistical and rule-based methods to current language-model systems. We survey key application areas, discuss evidence, evaluation, safety, and translation challenges, and outline directions for more valid and clinically useful work. The publisher version is not posted here; I am happy to share an author copy on request.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						<p class="publication-request"><a href="mailto:yininghua@g.harvard.edu?subject=Request%20for%20Copy%3A%20Advancing%20Mental%20Health%20Research%20With%20AI&amp;body=Hello%2C%0A%0AI%20would%20like%20to%20request%20a%20copy%20of%20your%20chapter%20%27Advancing%20Mental%20Health%20Research%20With%20AI%27%20from%20%27Artificial%20Intelligence%20in%20Behavioral%20and%20Mental%20Health%20Care%20(2nd%20ed.)%27.%0A%0AThank%20you.">Request a copy</a></p>
 					</div>
 			
@@ -2291,8 +2377,9 @@
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://aclanthology.org/2026.aacl-long.63/" target="_blank" rel="noopener">CARE-Bench: Benchmarking Patient-Facing LLM Triage</a></strong></h5>
 						<p class="publication-authors"><strong>Hua Y</strong>, Na H, Ayubcha C</p>
-						<p class="publication-venue"><em>AACL</em> 2026 (Long Papers)</p>
+						<p class="publication-venue"><em>AACL</em> 2026 (Long Papers), pp. 1340–1363</p>
 						<p class="publication-desc">We introduce CARE-Bench, a source-grounded benchmark for sequential patient-facing triage across four current actions: ask for clarification, self-care, nonurgent care, or urgent escalation, with 500 cases and 1,059 labeled disclosure prefixes. Across 11 models on 269 held-out rounds, unprompted macro-F1 ranges from 31.2 to 50.4 and prompted from 46.9 to 63.4; even after prompting, models often recommend care before clarifying, preserving the ask-for-information step in only 33.5% of those cases.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -2306,6 +2393,7 @@
 						<p class="publication-authors">Gujral J, Gandhi O, Amanullah A, Singh S, Patil S, Lee W, <strong>Hua Y</strong>, Werner T, Revheim ME, Alavi A</p>
 						<p class="publication-venue"><em>Journal of Nuclear Medicine</em> 67(Suppl 1):261408 (2026), abstract</p>
 						<p class="publication-desc">A review of FDG PET for diagnosing ALS. It separates ALS from healthy controls well, but not from similar motor neuron diseases.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			</div>
@@ -2315,6 +2403,7 @@
 						<p class="publication-authors">Luo J, Yang Q, He J, <strong>Hua Y</strong>, Lian Z, Li Y, Song S, Wu W, et al.</p>
 						<p class="publication-venue"><em>OSF preprint</em> (2026)</p>
 						<p class="publication-desc">A review of emotion recognition from face, speech, and text, covering datasets, models, fusion methods, fairness, and evaluation.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			</div>
@@ -2324,6 +2413,7 @@
 						<p class="publication-authors">Newberg AB, <strong>Hua Y</strong>, Ayubcha C, Monti DA</p>
 						<p class="publication-venue"><em>PET Clinics</em> 21(4):573–585 (2026)</p>
 						<p class="publication-desc">A review of how brain FDG PET scans can be used in clinical care.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			</div>
@@ -2333,6 +2423,7 @@
 						<p class="publication-authors">Wang LS, Ayubcha C, <strong>Hua Y</strong>, Beam A</p>
 						<p class="publication-venue"><em>medRxiv preprint</em> (2026)</p>
 						<p class="publication-desc">An anomaly detection model for brain MRI, trained only on healthy scans.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			</div>
@@ -2342,6 +2433,7 @@
 						<p class="publication-authors">Marin-Llobet A, Sánchez-Manso S, Manasanch A, Tresserras L, Zhang X, <strong>Hua Y</strong>, Zhao H, Torao-Angosto M, Sanchez-Vives MV, Dalla Porta L</p>
 						<p class="publication-venue"><em>Advanced Intelligent Systems</em> 8(2):e202500480 (2026)</p>
 						<p class="publication-desc">A geometry-based classifier of brain states from recordings inside the brain, compared with neural networks.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			</div>
@@ -2351,6 +2443,7 @@
 						<p class="publication-authors">Zhou P, Leon B, Ying X, Zhang C, Shao Y, Ye Q, Chong D, Jin Z, Xie C, Cao M, Gu Y, Hong S, Ren J, Chen J, Liu C, <strong>Hua Y</strong></p>
 						<p class="publication-venue"><em>arXiv preprint</em> arXiv:2504.19314 (2025)</p>
 						<p class="publication-desc">We introduce a Chinese benchmark of 289 multi-hop questions across 11 domains to test whether language models can find and integrate dispersed web evidence. Most of the 20-plus evaluated models score below 10%, while the strongest deep-research system reaches 42.9%, showing a large gap in Chinese web-browsing performance.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -2364,6 +2457,7 @@
 						<p class="publication-authors">Chen J, Chen Z, Hu X, Zhou P, <strong>Hua Y</strong>, Fang H, Choy CHY, Ke X, Luo J, Yuan Z</p>
 						<p class="publication-venue"><em>Findings of EMNLP</em> 2025, pp. 24160–24176</p>
 						<p class="publication-desc">We introduce DeKeyNLU, a dataset of 1,500 annotated question-answer pairs for task decomposition and keyword extraction in natural-language-to-SQL systems. DeKeySQL uses the dataset in a three-module RAG pipeline and improves execution accuracy from 62.31% to 69.10% on BIRD and from 84.2% to 88.7% on Spider.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -2377,6 +2471,7 @@
 						<p class="publication-authors">Wang Z, Na H, Gao R, Ma J, <strong>Hua Y</strong>, Chen L, Wang W</p>
 						<p class="publication-venue"><em>CLPsych at ACL</em> 2025, pp. 249–255</p>
 						<p class="publication-desc">We combine classification and generation to identify adaptive and maladaptive evidence, predict well-being, and summarize changes across social-media timelines. The generative approach better captures longitudinal context, showing the value of evaluating mental-health language at the timeline level instead of treating posts as isolated observations.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -2390,6 +2485,7 @@
 						<p class="publication-authors">Ma J., Na H., Wang Z., <strong>Hua Y</strong>, Liu Y., Wang W., Chen L.</p>
 						<p class="publication-venue"><em>COLING</em> 2025, pp. 9176–9183</p>
 						<p class="publication-desc"><strong>Best Short Paper</strong>. This paper introduces Intent-Aware Prompting (IAP), a two-stage prompting strategy where an LLM first summarizes each speaker’s intent in a dialogue and then uses those intent summaries to decide whether mental manipulation is present, targeting improved Theory-of-Mind–like reasoning. Evaluated with GPT-4 on the MentalManip dataset, IAP outperforms zero-shot, few-shot, and chain-of-thought prompting, most notably reducing false negatives by 30.5% while improving accuracy and F1 scores.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -2403,6 +2499,7 @@
 						<p class="publication-authors">Lin S, Garay L, <strong>Hua Y</strong>, Guo Z, Li W, Li M, Zhang Y, Xu X, Yang J</p>
 						<p class="publication-venue"><em>Journal of Biomedical Informatics</em> 162:104778 (2025)</p>
 						<p class="publication-desc">We develop a longitudinal social-media pipeline for pandemic symptom surveillance using named-entity recognition, GCN-BERT denoising, and UMLS normalization. From 191,096 self-reported COVID-19 cases and 811 million historical tweets, the pipeline retained 832,287 user-experienced symptom posts and achieved 0.927 F1. The resulting cohort supports comparison of symptom prevalence, duration, and co-occurrence across pandemic variants.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -2416,6 +2513,7 @@
 						<p class="publication-authors">Li W, <strong>Hua Y</strong>, Zhou P, Zhou L, Xu X, Yang J</p>
 						<p class="publication-venue"><em>Journal of Medical Internet Research</em> 27:e63755 (2025)</p>
 						<p class="publication-desc">We combine medical-entity extraction, targeted sentiment analysis, topic modeling, and network analysis to examine public discussion of COVID-19 drugs. The study connects sentiment toward specific treatments with co-mentioned medications and interaction patterns, supporting more precise monitoring of fast-changing public perceptions.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -2429,6 +2527,7 @@
 						<p class="publication-authors">Chen J, Zhou P, <strong>Hua Y</strong>, Chong D, Cao M, Li Y, Chen W, Zhu B, Liang J, Yuan Z</p>
 						<p class="publication-venue"><em>KDD</em> 2025, pp. 5322–5333</p>
 						<p class="publication-desc">A visual question answering benchmark on reading weather heatmaps, with an algorithm (SPOT) that finds irregular colored regions in the maps.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			</div>
@@ -2438,6 +2537,7 @@
 						<p class="publication-authors">Wang L, Novoa-Laurentiev J, Cook C, Srivatsan S, <strong>Hua Y</strong>, Yang J, Miloslavsky E, Choi HK, Zhou L, Wallace ZS</p>
 						<p class="publication-venue"><em>International Journal of Medical Informatics</em> 196:105797 (2025)</p>
 						<p class="publication-desc">We developed a deep-learning pipeline to identify patients with ANCA-associated vasculitis from longitudinal electronic health records. A hierarchical attention network achieved AUROCs of 0.983–0.991 across three labeled clinical-note datasets and an estimated sensitivity of 0.975 in a 2,000-patient test cohort. Compared with the strongest rule-based method, it identified six additional cases, representing 13% of confirmed cases.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -2451,6 +2551,7 @@
 						<p class="publication-authors"><strong>Hua Y</strong>, Blackley S.V., Shinn A.K., Skinner J.P., Moran L.V., Zhou L.</p>
 						<p class="publication-venue"><em>Translational Psychiatry</em> 15:520 (2025)</p>
 						<p class="publication-desc">This study systematically compares rule-based, machine learning, and transformer-based NLP approaches for identifying psychosis from 4,629 psychiatric admission notes at McLean Hospital (2005–2019). We introduce a keyword-assisted pipeline that first filters notes using expert-curated psychosis terms, then applies TF-IDF + XGBoost and fine-tuned BERT models for classification. We demonstrate how keyword preselection reduces noise, enables analysis of long clinical texts, and provides a reproducible framework for automating psychosis detection from unstructured EHR data.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -2460,10 +2561,11 @@
 				</div>
 				<div class="publication-item is-folded" data-publication-topics="Frameworks" data-publication-sections="Evaluation in health care AI">
 					<div class="publication-content">
-						<h5 class="publication-title"><strong><a href="https://ai.jmir.org/2025/1/e69006" target="_blank" rel="noopener">Standardizing and scaffolding healthcare AI-chatbot evaluation</a></strong></h5>
+						<h5 class="publication-title"><strong><a href="https://ai.jmir.org/2025/1/e69006" target="_blank" rel="noopener">Standardizing and Scaffolding Health Care AI-Chatbot Evaluation: Systematic Review</a></strong></h5>
 						<p class="publication-authors"><strong>Hua Y</strong>, Xia W, Bates D.W., Hartstein G.L., Kim H.T., Li M., Nelson B.W., Stromeyer C. IV, King D., Suh J., Zhou L., Torous J.</p>
 						<p class="publication-venue"><em>JMIR AI</em>. 4:e69006 (2025)</p>
 						<p class="publication-desc">A PRISMA-guided systematic review of 11 evaluation frameworks (from 266 records) for health care AI chatbots that develops HAICEF, the Health Care AI Chatbot Evaluation Framework. HAICEF maps 271 evaluation questions into 3 priority domains (safety/privacy/fairness; trustworthiness/usefulness; design and operational effectiveness), 18 subdomains, and 60 constructs to scaffold standardized, stakeholder-informed assessment. <a href="https://com2.ai/blog/haicef-evaluation-framework-healthcare-ai-chatbots" target="_blank" rel="noopener">Companion</a> states that its prompting architecture was built on HAICEF.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -2475,8 +2577,9 @@
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://www.nature.com/articles/s44277-025-00049-6" target="_blank" rel="noopener">Mindbench.ai: an actionable platform to evaluate the profile and performance of large language models in a mental healthcare context</a></strong></h5>
 						<p class="publication-authors">Dwyer B, Flathers M, Sano A, ... , <strong>Hua Y</strong>, ... , Torous J</p>
-						<p class="publication-venue"><em>NPP-Digital Psychiatry and Neuroscience</em> (2025)</p>
+						<p class="publication-venue"><em>NPP-Digital Psychiatry and Neuroscience</em> 3:28 (2025)</p>
 						<p class="publication-desc">We introduce MindBench.ai, an open platform for transparent evaluation of language models and LLM-based tools in mental health. Developed with the National Alliance on Mental Illness, experts, and people with lived experience, the platform combines technical profiles, conversational dynamics, benchmark leaderboards, and reasoning analyses so patients, clinicians, researchers, and regulators can examine model safety and clinical performance using traceable evidence.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -2490,6 +2593,7 @@
 						<p class="publication-authors">Torous J, Linardon J, Goldberg SB, Sun S, Bell I, Nicholas J, Hassan L, <strong>Hua Y</strong>, Milton A, Firth J</p>
 						<p class="publication-venue"><em>World Psychiatry</em> 24(2):156–174 (2025)</p>
 						<p class="publication-desc">This review covers the evidence and implementation issues for smartphone apps, generative AI and virtual reality in mental health care.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			</div>
@@ -2499,6 +2603,7 @@
 						<p class="publication-authors">Liu F, Zhou H, <strong>Hua Y</strong>, et al.</p>
 						<p class="publication-venue"><em>Nature Reviews Bioengineering</em> 3:445–464 (2025)</p>
 						<p class="publication-desc">We review how medical language models are developed, adapted, evaluated, and deployed across clinical and research settings. The paper connects model architecture and data choices with practical applications, safety concerns, and the evidence required for responsible medical use.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -2512,6 +2617,7 @@
 						<p class="publication-authors"><strong>Hua Y</strong>, Liu F, Yang K, Li Z, Na H, Sheu Y, Zhou P, Moran LV, Ananiadou S, Clifton DA, Beam A, Torous J</p>
 						<p class="publication-venue"><em>Current Treatment Options in Psychiatry</em> 12(1):27 (2025)</p>
 						<p class="publication-desc">We review 34 studies on LLMs in mental health care spanning diagnostics, therapy, and patient engagement. The review maps current applications and highlights gaps in data quality, evaluation methods, clinical applicability, and ethical standards needed before safe deployment.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -2525,6 +2631,7 @@
 						<p class="publication-authors"><strong>Hua Y</strong>, Beam A, Chibnik LB, Torous J</p>
 						<p class="publication-venue"><em>International Journal of Methods in Psychiatric Research</em> 34(1):e70007 (2025)</p>
 						<p class="publication-desc">We describe how large language models can support psychiatric research, from statistical programming and literature synthesis to analysis of clinical language. We also identify reliability, privacy, and reproducibility limits and explain where expert review remains necessary.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -2538,6 +2645,7 @@
 						<p class="publication-authors">Na H, <strong>Hua Y</strong>, Wang Z, Shen T, Yu B, Wang L, Wang W, Torous J, Chen L</p>
 						<p class="publication-venue"><em>Findings of ACL</em> 2025, pp. 7362–7376</p>
 						<p class="publication-desc">We organize LLM research in psychotherapy around the connected stages of assessment, diagnosis, and treatment. The review identifies persistent gaps in dynamic symptom modeling, linguistic and cultural coverage, diagnostic reliability, and integration with psychological theory. It outlines priorities for continuous multi-stage modeling, real-time adaptation, and broader evaluation across disorders and therapeutic approaches.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -2551,6 +2659,7 @@
 						<p class="publication-authors"><strong>Hua Y</strong>, Na H, Li Z, Liu F, Fang X, Clifton D, Torous J</p>
 						<p class="publication-venue"><em>npj Digital Medicine</em> 8:230 (2025)</p>
 						<p class="publication-desc">This scoping review of 16 studies (from 726 screened) maps how large language models are currently used for generative tasks in mental health care, covering target disorders/constructs, input-output modalities, model types, and user groups. It systematically reviews the mental health measures (validated vs ad-hoc), underlying LLMs and deployment setups, and the evaluation constructs/scales used to assess safety, privacy/fairness, trustworthiness/usefulness, and design/operational effectiveness.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -2560,10 +2669,11 @@
 				</div>
 				<div class="publication-item is-folded" data-publication-topics="Reviews" data-publication-sections="Evaluation in health care AI">
 					<div class="publication-content">
-						<h5 class="publication-title"><strong><a href="https://pubmed.ncbi.nlm.nih.gov/40948070/" target="_blank" rel="noopener">Charting the evolution of AI mental health chatbots: from rule-based to large language models</a></strong></h5>
+						<h5 class="publication-title"><strong><a href="https://pubmed.ncbi.nlm.nih.gov/40948070/" target="_blank" rel="noopener">Charting the evolution of artificial intelligence mental health chatbots from rule-based systems to large language models: a systematic review</a></strong></h5>
 						<p class="publication-authors"><strong>Hua Y*</strong>, Siddals S*, Ma Z, Galatzer-Levy I, Xia W, Hau C, Na H, Flathers M, Linardon J, Ayubcha C, Torous J (*co-first)</p>
 						<p class="publication-venue"><em>World Psychiatry</em> 24(3):383–394 (2025)</p>
 						<p class="publication-desc">This systematic review of 160 studies (2020–2024) maps the evolution of mental health chatbots across three architectural paradigms: rule-based, machine learning-based, and large language model-based systems, and three evaluation tiers: technical validation, pilot feasibility, and clinical efficacy. It reviews chatbot functions (emotional support, therapy, education, assessment), target conditions (depression, anxiety, general well-being), evaluation outcomes (usability, clinical benefit, safety), and participant types. While LLM-based systems now dominate technical research, only 16% of the LLM studies tested clinical efficacy and 77% were still in early validation.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -2577,6 +2687,7 @@
 						<p class="publication-authors">Macbeth JC, Roberts M, Zhang B, Badhan S, Neu M, Garg T, <strong>Hua Y</strong>, Muco M, Zhou M</p>
 						<p class="publication-venue"><em>Advances in Cognitive Systems</em> 2025, pp. 132–154</p>
 						<p class="publication-desc">We build the classic restaurant script as a hierarchical planning problem, so the same knowledge can be used for language understanding and planning.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			</div>
@@ -2586,6 +2697,7 @@
 						<p class="publication-authors">Nabi AE, Pouladvand P, Liu L, <strong>Hua Y</strong>, Ayubcha C</p>
 						<p class="publication-venue"><em>Molecular Informatics</em> 44(3):e202400325 (2025)</p>
 						<p class="publication-desc">A review of machine learning models that predict if a drug can cross the blood brain barrier.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			</div>
@@ -2595,6 +2707,7 @@
 						<p class="publication-authors">Chen J, Zhou P, <strong>Hua Y</strong>, Loh Y, Chen K, Li Z, Zhu B, Liang J</p>
 						<p class="publication-venue"><em>ACL</em> 2024, pp. 6025–6047</p>
 						<p class="publication-desc">We introduce FinTextQA, a dataset of 1,262 source-attributed, long-form financial question-answer pairs drawn from textbooks and government websites. We also develop a retrieval-augmented generation pipeline with embedding, retrieval, reranking, and generation components, then compare configurations using human rankings, automatic metrics, and GPT-4 scoring under noisy-context conditions.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -2604,10 +2717,11 @@
 				</div>
 				<div class="publication-item is-folded" data-publication-topics="Social Media" data-publication-sections="NLP">
 					<div class="publication-content">
-						<h5 class="publication-title"><strong><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11187427/" target="_blank" rel="noopener">Streamlining social media information retrieval for COVID-19 research with deep learning</a></strong></h5>
-						<p class="publication-authors"><strong>Hua Y</strong>, Lin S., Li M., Zhang Y., Foer D., Zhou P., Zhou L., Yang J.</p>
+						<h5 class="publication-title"><strong><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11187427/" target="_blank" rel="noopener">Streamlining social media information retrieval for public health research with deep learning</a></strong></h5>
+						<p class="publication-authors"><strong>Hua Y</strong>, Wu J, Lin S, Li M, Zhang Y, Foer D, Wang S, Zhou P, Yang J, Zhou L</p>
 						<p class="publication-venue"><em>JAMIA</em> 31(7):1569–1577 (2024)</p>
 						<p class="publication-desc">We present a three-step NLP pipeline (medical NER → entity normalization → UMLS mapping) to automatically curate a colloquial symptom dictionary from 18M+ COVID-19–related English tweets. The final lexicon links 38k lay symptom expressions to 966 UMLS concepts with 95% accuracy, and captures many more symptoms, especially mental health symptoms like anxiety and depression, than traditional keyword lists, improving social media–based public health surveillance and information retrieval.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -2621,6 +2735,7 @@
 						<p class="publication-authors">Zhang Z, <strong>Hua Y</strong>, Zhou P, Lin S, Li M, Zhang Y, Zhou L, Liao Y, Yang J</p>
 						<p class="publication-venue"><em>Health Data Science</em> 4:0127 (2024)</p>
 						<p class="publication-desc">We use profile-based cohort identification, topic modeling, sentiment analysis, and symptom extraction to compare sexual and gender-diverse users with other users during the COVID-19 pandemic. The analysis finds greater burdens across self-reported symptoms and several mental-health measures and illustrates both the value and limits of social-media cohorts for health-equity research.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -2634,6 +2749,7 @@
 						<p class="publication-authors">Liu F, Li Z, Zhou H, ... , <strong>Hua Y</strong>, ... , Clifton D.A.</p>
 						<p class="publication-venue"><em>EMNLP</em> 2024, pp. 13696–13710</p>
 						<p class="publication-desc">We introduce ClinicBench, a benchmark spanning 3 scenarios, 11 tasks, and 17 datasets to evaluate 22 general and medical LLMs in zero- and few-shot settings. Commercial models like GPT-4 match or surpass SOTA and humans on close-ended QA but underperform on real-world tasks such as treatment recommendation and long-record summarization. Expert review finds medical LLMs more factual and safer but less complete and preferred, and domain-specific fine-tuning improves reliability yet remains insufficient for clinical decision-making.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -2647,6 +2763,7 @@
 						<p class="publication-authors"><strong>Hua Y</strong>, Mukkamala A, Estrada C, Li ML, Wang HHS</p>
 						<p class="publication-venue"><em>medRxiv preprint</em> (2024)</p>
 						<p class="publication-desc">We develop a multi-task Bio_ClinicalBERT model for 11 urinary-tract-dilation classification tasks on 2,460 neonatal ultrasound reports. Shared representations with iterative label correction reach weighted F1 &gt; 0.9 across UTD components and outperform GPT-3.5 by 20–30% accuracy, supporting scalable extraction from unstructured radiology text.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -2660,6 +2777,7 @@
 						<p class="publication-authors">He G, Shi X, Cao Y, Ding J, Wu J, Duan Y, Du J, Liang Z, <strong>Hua Y</strong>, Guo J, et al.</p>
 						<p class="publication-venue"><em>OSF preprint</em> (2024)</p>
 						<p class="publication-desc">We used LLMs to help build a literature network database for rare diseases.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			</div>
@@ -2669,6 +2787,7 @@
 						<p class="publication-authors">He G, Wang Y, Cheng C, Guo J, Lin Z, Liang Z, Jin B, Tao L, Rong L, Chen L, Lin T, <strong>Hua Y</strong>, Park S, Mo Y, Li J, Jiang X</p>
 						<p class="publication-venue"><em>Science of The Total Environment</em> 949:175333 (2024)</p>
 						<p class="publication-desc">A cohort study in seven provinces in China on long-term air pollution exposure and the risk of death and kidney failure in childhood-onset lupus nephritis.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			</div>
@@ -2678,6 +2797,7 @@
 						<p class="publication-authors">Zhou P, Cao M, Huang YL, Ye Q, Zhang P, Liu J, Xie Y, <strong>Hua Y</strong>, Kim J</p>
 						<p class="publication-venue"><em>arXiv preprint</em> arXiv:2311.04199 (2023)</p>
 						<p class="publication-desc">A case study of how GPT-4V makes recommendations from images in several domains, and where it falls short.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			</div>
@@ -2687,6 +2807,7 @@
 						<p class="publication-authors">Guo Z, <strong>Hua Y</strong></p>
 						<p class="publication-venue"><em>arXiv preprint</em> arXiv:2311.00204 (2023)</p>
 						<p class="publication-desc">We adapt Llama 2 models to Chinese medical QA with continuous training on ~1B medical tokens followed by instruction fine-tuning on 54K CMExam examples. Continual training plus fine-tuning lifts Llama-2-13B and Chinese-Llama-2-13B to 43.3% and 45.7% F1 on CMExam, approaching GPT-3.5-turbo with far less compute.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -2700,6 +2821,7 @@
 						<p class="publication-authors">Liu J, Wang Z, Ye Q, Chong D, Zhou P, <strong>Hua Y</strong></p>
 						<p class="publication-venue"><em>arXiv preprint</em> arXiv:2310.17956 (2023)</p>
 						<p class="publication-desc">We introduce Qilin-Med-VL, the first Chinese large vision-language model for general healthcare, combining a Vision Transformer with a Chinese LLM through feature alignment and instruction tuning. We also release ChiMed-VL, with more than 1M image–text pairs for medical captioning and multimodal question answering.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -2713,6 +2835,7 @@
 						<p class="publication-authors">Ye Q, Liu J, Chong D, Zhou P, <strong>Hua Y</strong>, Liu F, Cao M, Wang Z, Cheng X, et al.</p>
 						<p class="publication-venue"><em>arXiv preprint</em> arXiv:2310.09089 (2023)</p>
 						<p class="publication-desc">We develop Qilin-Med, a Chinese medical LLM trained with a multi-stage knowledge-injection pipeline: domain continued pre-training, supervised fine-tuning, and direct preference optimization, plus RAG. We also release ChiMed, covering QA, plain text, knowledge graphs, and dialogues. On CMExam, Qilin-Med reaches 38.4–40.0% accuracy after CPT/SFT (vs. 33.5% for Baichuan-7B), and Qilin-Med-RAG reaches 42.8%.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -2726,6 +2849,7 @@
 						<p class="publication-authors">Wu J, Wu X, <strong>Hua Y</strong>, Lin S, Zheng Y, Yang J</p>
 						<p class="publication-venue"><em>Proceedings of the ACM Web Conference</em> 2023, pp. 3968–3977</p>
 						<p class="publication-desc">We construct a longitudinal social-media dataset covering activity before and after self-reported COVID-19 infection and examine signals associated with later depression risk. The proposed model combines textual and emotional features with daily mood variation through knowledge distillation, reaching an AUROC of 0.9317 and an AUPRC of 0.8116 for early depression-risk detection.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -2737,8 +2861,9 @@
 					<div class="publication-content">
 						<h5 class="publication-title"><strong><a href="https://github.com/williamliujl/CMExam" target="_blank" rel="noopener">Benchmarking Large Language Models on CMExam: A Comprehensive Chinese Medical Exam Dataset</a></strong></h5>
 						<p class="publication-authors">Liu J, Zhou P, <strong>Hua Y</strong>, Chong D, Tian Z, Liu A, Wang H, You C, Guo Z, Zhu L, Li M.L., et al.</p>
-						<p class="publication-venue"><em>NeurIPS</em> 2023 (Datasets and Benchmarks Track)</p>
+						<p class="publication-venue"><em>NeurIPS</em> 2023 (Datasets and Benchmarks Track), pp. 52430–52452</p>
 						<p class="publication-desc">We introduce CMExam, a 60K+ Chinese medical QA benchmark built from the National Medical Licensing Examination, with multiple-choice questions, solution explanations, and five expert-verified test labels (ICD-11 group, department, discipline, competency, difficulty). Across general and medical LLMs, GPT-4 reaches 61.6% accuracy vs. 71.6% for humans, while current Chinese medical LLMs perform poorly zero-shot. Finetuning lightweight LLMs on CMExam narrows the gap to GPT-3.5 and yields better explanations, but still falls short of clinically reliable performance. Alibaba DAMO <a href="https://github.com/alibaba-damo-academy/MedEvalKit" target="_blank" rel="noopener">MedEvalKit</a> includes CMExam in its medical evaluation suite, and Baichuan's official <a href="https://huggingface.co/baichuan-inc/Baichuan-M1-14B-Instruct" target="_blank" rel="noopener">M1-14B model card</a> reports CMExam results.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -2752,6 +2877,7 @@
 						<p class="publication-authors">Macbeth JC, Chang E, Chen JG, <strong>Hua Y</strong>, Grandic S, Zheng WX</p>
 						<p class="publication-venue"><em>Advances in Cognitive Systems</em> 10:85–102 (2023)</p>
 						<p class="publication-desc">We build a hard paraphrase corpus from a system with non-linguistic meaning representations, then compare human and neural-model paraphrase detection. Unlike humans, models fail when sentences use different words and syntax for the same meaning, highlighting evaluation gaps tied to surface-form similarity.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -2765,6 +2891,7 @@
 						<p class="publication-authors">Zeng Q, Garay L, Zhou P, Chong D, <strong>Hua Y</strong>, Wu J, Pan Y, Zhou H, Voigt R, Yang J</p>
 						<p class="publication-venue"><em>IJCAI</em> 2023, pp. 6290–6298</p>
 						<p class="publication-desc">We propose GreenPLM, an energy-efficient framework that uses bilingual lexicons to transfer monolingual pretrained language models into new languages at almost no additional cost. Across 18 languages, GreenPLM matches or beats costly heuristics, and light continued pre-training (GreenPLM+) outperforms original monolingual PLMs in six of seven tested languages with up to 200× less pre-training effort.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -2778,6 +2905,7 @@
 						<p class="publication-authors">Wu J, Wang L, <strong>Hua Y</strong>, Li M, Zhou L, Bates DW, Yang J</p>
 						<p class="publication-venue"><em>Journal of Medical Internet Research</em> 25:e45419 (2023)</p>
 						<p class="publication-desc">We extract 201 symptoms from 471.6 million tweets and model their temporal and co-occurrence patterns. Weekly symptom signals lead reported infections by one week with a correlation of 0.8802, showing how large-scale language data can complement conventional public-health surveillance.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -2791,6 +2919,7 @@
 						<p class="publication-authors"><strong>Hua Y</strong>, Wang L., Nguyen V., Rieu-Werden M., McDowell A., Bates D.W., Foer D., Zhou L.</p>
 						<p class="publication-venue"><em>Journal of Biomedical Informatics</em> 147 (Nov 2023): 104507</p>
 						<p class="publication-desc">We developed a deep learning–based NLP pipeline combining structured EHR data and clinical notes to identify transgender and gender diverse patients. The workflow integrates curated and model-expanded gender-related keywords, text-converted structured fields, and a ClinicalBERT classifier that outperforms rule-based and traditional ML methods for patient-level identification.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -2804,6 +2933,7 @@
 						<p class="publication-authors">Munoz R, <strong>Hua Y</strong>, Seibold EL, Ahrens E, Redaelli S, Suleiman A, et al.</p>
 						<p class="publication-venue"><em>Anesthesia &amp; Analgesia</em> 136:1028–1030 (2023), abstract</p>
 						<p class="publication-desc">A rule-based NLP approach to detect delirium, built on a pre-trained deep learning framework.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			</div>
@@ -2813,6 +2943,7 @@
 						<p class="publication-authors"><strong>Hua Y</strong>, Semenov Y, Guidon A</p>
 						<p class="publication-venue"><em>Neurology</em> 100(17 Suppl 2) (2023), abstract</p>
 						<p class="publication-desc">A retrospective cohort study of adults with myasthenia gravis in US insurance claims (2017–2020), using a case algorithm validated in Medicare patients.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			</div>
@@ -2822,6 +2953,7 @@
 						<p class="publication-authors">Xie Y, Gao J, Zhou P, Ye Q, <strong>Hua Y</strong>, Kim JB, Wu F, Kim S</p>
 						<p class="publication-venue"><em>RecSys</em> 2023, pp. 283–293</p>
 						<p class="publication-desc">We found two training problems in multi-interest recommendation models (easy negative samples and routing collapse), and propose REMI to fix them.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			</div>
@@ -2831,6 +2963,7 @@
 						<p class="publication-authors">Zhou P, Gao J, Xie Y, Ye Q, <strong>Hua Y</strong>, Kim J, Wang S, Kim S</p>
 						<p class="publication-venue"><em>RecSys</em> 2023, pp. 129–140</p>
 						<p class="publication-desc">A contrastive learning method for sequential recommendation that separates data augmentations that change user intent from those that do not.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			</div>
@@ -2840,6 +2973,7 @@
 						<p class="publication-authors">Zhou P, Wang Z, Chong D, Guo Z, <strong>Hua Y</strong>, Su Z, Teng Z, Wu J, Yang J</p>
 						<p class="publication-venue"><em>NeurIPS</em> 2022 (Datasets and Benchmarks Track), pp. 21916–21932</p>
 						<p class="publication-desc">We release 10,000 COVID-19 tweets annotated with seven types of entities (including disease, drug, symptom and vaccine) and targeted sentiment.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			</div>
@@ -2849,6 +2983,7 @@
 						<p class="publication-authors">Jiang H*, <strong>Hua Y*</strong>, Beeferman D, Roy D (*co-first)</p>
 						<p class="publication-venue"><em>LREC</em> 2022, pp. 7199–7208</p>
 						<p class="publication-desc">We annotated named entities on the Tweebank corpus and built NLP models for analyzing social media text.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -2858,10 +2993,11 @@
 				</div>
 				<div class="publication-item is-folded" data-publication-topics="Social Media" data-publication-sections="NLP">
 					<div class="publication-content">
-						<h5 class="publication-title"><strong><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9278189/" target="_blank" rel="noopener">Using Twitter to understand perceptions of approved vs. off-label COVID-19 medications</a></strong></h5>
+						<h5 class="publication-title"><strong><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9278189/" target="_blank" rel="noopener">Using Twitter data to understand public perceptions of approved versus off-label use for COVID-19-related medications</a></strong></h5>
 						<p class="publication-authors"><strong>Hua Y</strong>, Jiang H., Lin S., Yang J., Plasek J.M., Bates D.W., Zhou L.</p>
 						<p class="publication-venue"><em>JAMIA</em> 29(10):1668–1678 (2022)</p>
 						<p class="publication-desc">We biult a BERT-based Twitter analysis pipeline to track public stance toward four COVID-19 drugs (off-label: Hydroxychloroquine, Ivermectin; FDA-authorized: Remdesivir, Molnupiravir) across two years of U.S. tweets. Off-label drugs dominated discussion and support, heavily shaped by politics, celebrity influence, and misinformation, while FDA-authorized drugs were less discussed; stance patterns varied sharply by party, geography, and healthcare background, highlighting targets for public health communication.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -2875,6 +3011,7 @@
 						<p class="publication-authors">Li M, <strong>Hua Y</strong>, Liao Y, Zhou L, Li X, Wang L, Yang J</p>
 						<p class="publication-venue"><em>Journal of Medical Internet Research</em> 24(10):e39676 (2022)</p>
 						<p class="publication-desc">We analyze 4.21 million mental-health-related tweets from 2.32 million users and use topic modeling and interrupted time-series analysis to study changes associated with state lockdown policies. The results distinguish short-term shifts in anxiety, depression, substance use, and related concerns across policy settings.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			
@@ -2888,6 +3025,7 @@
 						<p class="publication-authors"><strong>Hua Y</strong>, Nguyen V, Wang L, Foer D, Zhou L</p>
 						<p class="publication-venue"><em>AMIA</em> 2022</p>
 						<p class="publication-desc">A context-aware NLP approach to identify transgender and gender diverse patients in health records, extended in our 2023 paper.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			</div>
@@ -2897,6 +3035,7 @@
 						<p class="publication-authors">Wan G, Nguyen N, Liu F, DeSimone MS, Leung BW, ... , <strong>Hua Y</strong>, ... , Yu KH, Semenov YR</p>
 						<p class="publication-venue"><em>npj Precision Oncology</em> 6:79 (2022)</p>
 						<p class="publication-desc">We used 36 clinical and histopathologic features from electronic health records to predict recurrence in 1,720 early-stage melanomas from Mass General Brigham and Dana-Farber.</p>
+						<details class="publication-cite"><summary>Cite</summary></details>
 						
 					</div>
 			</div>
@@ -3705,7 +3844,17 @@
           "description": "We release 10,000 COVID-19 tweets annotated with seven types of entities (including disease, drug, symptom and vaccine) and targeted sentiment.",
           "topics": [
             "Benchmarks"
-          ]
+          ],
+          "cite": {
+            "type": "inproceedings",
+            "key": "zhou2022mets",
+            "title": "METS-CoV: A Dataset of Medical Entity and Targeted Sentiment on COVID-19 Related Tweets",
+            "author": "Zhou, Peilin and Wang, Zeqiang and Chong, Dading and Guo, Zhijiang and Hua, Yining and Su, Zichang and Teng, Zhiyang and Wu, Jiageng and Yang, Jie",
+            "booktitle": "Advances in Neural Information Processing Systems 35",
+            "pages": "21916--21932",
+            "year": "2022",
+            "doi": "10.52202/068431-1593"
+          }
         },
         {
           "title": "You Never Know a Person, You Only Know Their Defenses: Detecting Levels of Psychological Defense Mechanisms in Supportive Conversations",
@@ -3719,7 +3868,17 @@
           },
           "topics": [
             "Benchmarks"
-          ]
+          ],
+          "cite": {
+            "type": "inproceedings",
+            "key": "na2026never",
+            "title": "You Never Know a Person, You Only Know Their Defenses: Detecting Levels of Psychological Defense Mechanisms in Supportive Conversations",
+            "author": "Na, Hongbin and Wang, Zimu and Chen, Zhaoming and Zhou, Peilin and Hua, Yining and Zhou, Grace Ziqi and Zhang, Haiyang and Shen, Tao and Wang, Wei and Torous, John and Ji, Shaoxiong and Chen, Ling",
+            "booktitle": "Findings of the Association for Computational Linguistics: ACL 2026",
+            "pages": "14428--14448",
+            "year": "2026",
+            "doi": "10.18653/v1/2026.findings-acl.708"
+          }
         },
         {
           "title": "BrowseComp-ZH: Benchmarking Web Browsing Ability of Large Language Models in Chinese",
@@ -3733,7 +3892,17 @@
           },
           "topics": [
             "Benchmarks"
-          ]
+          ],
+          "cite": {
+            "type": "misc",
+            "key": "zhou2025browsecomp",
+            "title": "BrowseComp-ZH: Benchmarking Web Browsing Ability of Large Language Models in Chinese",
+            "author": "Zhou, Peilin and Leon, Bruce and Ying, Xiang and Zhang, Can and Shao, Yifan and Ye, Qichen and Chong, Dading and Jin, Zhiling and Xie, Chenxuan and Cao, Meng and Gu, Yuxin and Hong, Sixin and Ren, Jing and Chen, Jian and Liu, Chao and Hua, Yining",
+            "eprint": "2504.19314",
+            "archivePrefix": "arXiv",
+            "year": "2025",
+            "url": "https://arxiv.org/abs/2504.19314"
+          }
         },
         {
           "title": "FinTextQA: A Dataset for Long-form Financial Question Answering",
@@ -3747,13 +3916,23 @@
           },
           "topics": [
             "Benchmarks"
-          ]
+          ],
+          "cite": {
+            "type": "inproceedings",
+            "key": "chen2024fintextqa",
+            "title": "FinTextQA: A Dataset for Long-form Financial Question Answering",
+            "author": "Chen, Jian and Zhou, Peilin and Hua, Yining and Xin, Loh and Chen, Kehui and Li, Ziyuan and Zhu, Bing and Liang, Junwei",
+            "booktitle": "Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
+            "pages": "6025--6047",
+            "year": "2024",
+            "doi": "10.18653/v1/2024.acl-long.328"
+          }
         },
         {
           "title": "Benchmarking Large Language Models on CMExam: A Comprehensive Chinese Medical Exam Dataset",
           "url": "https://github.com/williamliujl/CMExam",
           "authors": "Liu J, Zhou P, <strong>Hua Y</strong>, Chong D, Tian Z, Liu A, Wang H, You C, Guo Z, Zhu L, Li M.L., et al.",
-          "venue": "<em>NeurIPS</em> 2023 (Datasets and Benchmarks Track)",
+          "venue": "<em>NeurIPS</em> 2023 (Datasets and Benchmarks Track), pp. 52430–52452",
           "description": "We introduce CMExam, a 60K+ Chinese medical QA benchmark built from the National Medical Licensing Examination, with multiple-choice questions, solution explanations, and five expert-verified test labels (ICD-11 group, department, discipline, competency, difficulty). Across general and medical LLMs, GPT-4 reaches 61.6% accuracy vs. 71.6% for humans, while current Chinese medical LLMs perform poorly zero-shot. Finetuning lightweight LLMs on CMExam narrows the gap to GPT-3.5 and yields better explanations, but still falls short of clinically reliable performance. Alibaba DAMO <a href=\"https://github.com/alibaba-damo-academy/MedEvalKit\" target=\"_blank\" rel=\"noopener\">MedEvalKit</a> includes CMExam in its medical evaluation suite, and Baichuan's official <a href=\"https://huggingface.co/baichuan-inc/Baichuan-M1-14B-Instruct\" target=\"_blank\" rel=\"noopener\">M1-14B model card</a> reports CMExam results.",
           "figure": {
             "src": "files/img/papers/pub10.jpg",
@@ -3761,7 +3940,17 @@
           },
           "topics": [
             "Benchmarks"
-          ]
+          ],
+          "cite": {
+            "type": "inproceedings",
+            "key": "liu2023benchmarking",
+            "title": "Benchmarking Large Language Models on CMExam - A Comprehensive Chinese Medical Exam Dataset",
+            "author": "Liu, Junling and Zhou, Peilin and Hua, Yining and Chong, Dading and Tian, Zhongyu and Liu, Andrew and Wang, Helin and You, Chenyu and Guo, Zhenhua and Zhu, Lei and Li, Michael Lingzhi",
+            "booktitle": "Advances in Neural Information Processing Systems 36",
+            "pages": "52430--52452",
+            "year": "2023",
+            "doi": "10.52202/075280-2283"
+          }
         },
         {
           "title": "Humans Against Large Language Models on Hard Paraphrase Detection Tasks",
@@ -3775,7 +3964,18 @@
           },
           "topics": [
             "Benchmarks"
-          ]
+          ],
+          "cite": {
+            "type": "article",
+            "key": "macbeth2023humans",
+            "title": "Humans Against Large Language Models on Hard Paraphrase Detection Tasks",
+            "author": "Macbeth, J. C. and Chang, E. and Chen, J. G. and Hua, Y. and Grandic, S. and Zheng, W. X.",
+            "journal": "Advances in Cognitive Systems",
+            "volume": "10",
+            "pages": "85--102",
+            "year": "2023",
+            "url": "https://scholarworks.smith.edu/csc_facpubs/368"
+          }
         },
         {
           "title": "DeKeyNLU: Enhancing Natural Language to SQL Generation through Task Decomposition and Keyword Extraction",
@@ -3789,7 +3989,17 @@
           },
           "topics": [
             "Language Models"
-          ]
+          ],
+          "cite": {
+            "type": "inproceedings",
+            "key": "chen2025dekeynlu",
+            "title": "DeKeyNLU: Enhancing Natural Language to SQL Generation through Task Decomposition and Keyword Extraction",
+            "author": "Chen, Jian and Chen, Zhenyan and Hu, Xuming and Zhou, Peilin and Hua, Yining and Fang, Han and Choy, Cissy Hing Yee and Ke, Xinmei and Luo, Jingfeng and Yuan, Zixuan",
+            "booktitle": "Findings of the Association for Computational Linguistics: EMNLP 2025",
+            "pages": "24160--24176",
+            "year": "2025",
+            "doi": "10.18653/v1/2025.findings-emnlp.1312"
+          }
         },
         {
           "title": "GreenPLM: Cross-Lingual Transfer of Monolingual Pre-Trained Language Models at Almost No Cost",
@@ -3803,7 +4013,17 @@
           },
           "topics": [
             "Language Models"
-          ]
+          ],
+          "cite": {
+            "type": "inproceedings",
+            "key": "zeng2023greenplm",
+            "title": "GreenPLM: Cross-Lingual Transfer of Monolingual Pre-Trained Language Models at Almost No Cost",
+            "author": "Zeng, Qingcheng and Garay, Lucas and Zhou, Peilin and Chong, Dading and Hua, Yining and Wu, Jiageng and Pan, Yikang and Zhou, Han and Voigt, Rob and Yang, Jie",
+            "booktitle": "Proceedings of the Thirty-Second International Joint Conference on Artificial Intelligence",
+            "pages": "6290--6298",
+            "year": "2023",
+            "doi": "10.24963/ijcai.2023/698"
+          }
         },
         {
           "title": "Annotating the Tweebank Corpus on Named Entity Recognition and Building NLP Models for Social Media Analysis",
@@ -3817,7 +4037,17 @@
           },
           "topics": [
             "Social Media"
-          ]
+          ],
+          "cite": {
+            "type": "inproceedings",
+            "key": "jiang2022annotating",
+            "title": "Annotating the Tweebank Corpus on Named Entity Recognition and Building NLP Models for Social Media Analysis",
+            "author": "Jiang, Hang and Hua, Yining and Beeferman, Doug and Roy, Deb",
+            "booktitle": "Proceedings of the Thirteenth Language Resources and Evaluation Conference",
+            "pages": "7199--7208",
+            "year": "2022",
+            "url": "https://aclanthology.org/2022.lrec-1.780/"
+          }
         },
         {
           "title": "From Posts to Timelines: Modeling Mental Health Dynamics from Social Media Timelines with Hybrid LLMs",
@@ -3831,7 +4061,17 @@
           },
           "topics": [
             "Social Media"
-          ]
+          ],
+          "cite": {
+            "type": "inproceedings",
+            "key": "wang2025posts",
+            "title": "From Posts to Timelines: Modeling Mental Health Dynamics from Social Media Timelines with Hybrid LLMs",
+            "author": "Wang, Zimu and Na, Hongbin and Gao, Rena and Ma, Jiayuan and Hua, Yining and Chen, Ling and Wang, Wei",
+            "booktitle": "Proceedings of the 10th Workshop on Computational Linguistics and Clinical Psychology (CLPsych 2025)",
+            "pages": "249--255",
+            "year": "2025",
+            "doi": "10.18653/v1/2025.clpsych-1.21"
+          }
         },
         {
           "title": "Detecting Conversational Mental Manipulation with Intent-Aware Prompting",
@@ -3845,7 +4085,17 @@
           },
           "topics": [
             "Language Models"
-          ]
+          ],
+          "cite": {
+            "type": "inproceedings",
+            "key": "ma2025detecting",
+            "title": "Detecting Conversational Mental Manipulation with Intent-Aware Prompting",
+            "author": "Ma, Jiayuan and Na, Hongbin and Wang, Zimu and Hua, Yining and Liu, Yue and Wang, Wei and Chen, Ling",
+            "booktitle": "Proceedings of the 31st International Conference on Computational Linguistics",
+            "pages": "9176--9183",
+            "year": "2025",
+            "url": "https://aclanthology.org/2025.coling-main.616/"
+          }
         },
         {
           "title": "Analysis of longitudinal social media for monitoring symptoms during a pandemic",
@@ -3859,12 +4109,23 @@
           },
           "topics": [
             "Social Media"
-          ]
+          ],
+          "cite": {
+            "type": "article",
+            "key": "lin2025analysis",
+            "title": "Analysis of longitudinal social media for monitoring symptoms during a pandemic",
+            "author": "Lin, Shixu and Garay, Lucas and Hua, Yining and Guo, Zhijiang and Li, Wanxin and Li, Minghui and Zhang, Yujie and Xu, Xiaolin and Yang, Jie",
+            "journal": "Journal of Biomedical Informatics",
+            "volume": "162",
+            "pages": "104778",
+            "year": "2025",
+            "doi": "10.1016/j.jbi.2025.104778"
+          }
         },
         {
-          "title": "Streamlining social media information retrieval for COVID-19 research with deep learning",
+          "title": "Streamlining social media information retrieval for public health research with deep learning",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11187427/",
-          "authors": "<strong>Hua Y</strong>, Lin S., Li M., Zhang Y., Foer D., Zhou P., Zhou L., Yang J.",
+          "authors": "<strong>Hua Y</strong>, Wu J, Lin S, Li M, Zhang Y, Foer D, Wang S, Zhou P, Yang J, Zhou L",
           "venue": "<em>JAMIA</em> 31(7):1569–1577 (2024)",
           "description": "We present a three-step NLP pipeline (medical NER → entity normalization → UMLS mapping) to automatically curate a colloquial symptom dictionary from 18M+ COVID-19–related English tweets. The final lexicon links 38k lay symptom expressions to 966 UMLS concepts with 95% accuracy, and captures many more symptoms, especially mental health symptoms like anxiety and depression, than traditional keyword lists, improving social media–based public health surveillance and information retrieval.",
           "figure": {
@@ -3873,7 +4134,19 @@
           },
           "topics": [
             "Social Media"
-          ]
+          ],
+          "cite": {
+            "type": "article",
+            "key": "hua2024streamlining",
+            "title": "Streamlining social media information retrieval for public health research with deep learning",
+            "author": "Hua, Yining and Wu, Jiageng and Lin, Shixu and Li, Minghui and Zhang, Yujie and Foer, Dinah and Wang, Siwen and Zhou, Peilin and Yang, Jie and Zhou, Li",
+            "journal": "Journal of the American Medical Informatics Association",
+            "volume": "31",
+            "number": "7",
+            "pages": "1569--1577",
+            "year": "2024",
+            "doi": "10.1093/jamia/ocae118"
+          }
         },
         {
           "title": "Exploring Social Media for Early Detection of Depression in COVID-19 Patients",
@@ -3887,10 +4160,20 @@
           },
           "topics": [
             "Social Media"
-          ]
+          ],
+          "cite": {
+            "type": "inproceedings",
+            "key": "wu2023exploring",
+            "title": "Exploring Social Media for Early Detection of Depression in COVID-19 Patients",
+            "author": "Wu, Jiageng and Wu, Xian and Hua, Yining and Lin, Shixu and Zheng, Yefeng and Yang, Jie",
+            "booktitle": "Proceedings of the ACM Web Conference 2023",
+            "pages": "3968--3977",
+            "year": "2023",
+            "doi": "10.1145/3543507.3583867"
+          }
         },
         {
-          "title": "Using Twitter to understand perceptions of approved vs. off-label COVID-19 medications",
+          "title": "Using Twitter data to understand public perceptions of approved versus off-label use for COVID-19-related medications",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9278189/",
           "authors": "<strong>Hua Y</strong>, Jiang H., Lin S., Yang J., Plasek J.M., Bates D.W., Zhou L.",
           "venue": "<em>JAMIA</em> 29(10):1668–1678 (2022)",
@@ -3901,7 +4184,19 @@
           },
           "topics": [
             "Social Media"
-          ]
+          ],
+          "cite": {
+            "type": "article",
+            "key": "hua2022twitter",
+            "title": "Using Twitter data to understand public perceptions of approved versus off-label use for COVID-19-related medications",
+            "author": "Hua, Yining and Jiang, Hang and Lin, Shixu and Yang, Jie and Plasek, Joseph M. and Bates, David W. and Zhou, Li",
+            "journal": "Journal of the American Medical Informatics Association",
+            "volume": "29",
+            "number": "10",
+            "pages": "1668--1678",
+            "year": "2022",
+            "doi": "10.1093/jamia/ocac114"
+          }
         },
         {
           "title": "Life, Death, and 280 Characters: A Hashtag Analysis of #AssistedSuicide on X (2015–2025)",
@@ -3915,7 +4210,18 @@
           },
           "topics": [
             "Social Media"
-          ]
+          ],
+          "cite": {
+            "type": "article",
+            "key": "opriessnig2026life",
+            "title": "Life, Death, and 280 Characters: A Hashtag Analysis of #AssistedSuicide on X (2015–2025)",
+            "author": "Opriessnig, Elisa and Litvinova, Olena and Ma, Zilin and Hua, Yining and MohanaSundaram, ArunSundar and Kletecka-Pulker, Maria and Atanasov, Atanas G. and Wochele-Thoma, Thomas",
+            "journal": "Frontiers in Digital Health",
+            "volume": "8",
+            "pages": "1744855",
+            "year": "2026",
+            "doi": "10.3389/fdgth.2026.1744855"
+          }
         },
         {
           "title": "Global English-Language-Dominated Discourse on Artificial Intelligence in Healthcare: A Three-Year Longitudinal Analysis of the #AIinHealthcare Movement on X",
@@ -3929,7 +4235,18 @@
           },
           "topics": [
             "Social Media"
-          ]
+          ],
+          "cite": {
+            "type": "article",
+            "key": "wochelethoma2026global",
+            "title": "Global English-Language-Dominated Discourse on Artificial Intelligence in Healthcare: A Three-Year Longitudinal Analysis of the #AIinHealthcare Movement on X",
+            "author": "Wochele-Thoma, Thomas and Ijinu, Thadiyan Parambil and Sasidharan, Sreejith Pongillyathundi and Manakkadan, Anoop and Shine, Lathikakumariamma Sahadevakurup and Krishnakumar, Neenthamadathil Mohandas and Aruna, Selvaraj Indira and Pasupuleti, Nagarjuna and Aswany, Thomas and Deepthi, Divakaran Chandramathi and Ma, Zilin and Hua, Yining and Ławiński, Michał and Litvinova, Olena and Kletecka-Pulker, Maria and Atanasov, Atanas G.",
+            "journal": "Frontiers in Digital Health",
+            "volume": "8",
+            "pages": "1795488",
+            "year": "2026",
+            "doi": "10.3389/fdgth.2026.1795488"
+          }
         },
         {
           "title": "Mapping the Global Digital Discourse on Nutraceuticals: A Two-Year Hashtag Analysis of the X Platform",
@@ -3943,7 +4260,19 @@
           },
           "topics": [
             "Social Media"
-          ]
+          ],
+          "cite": {
+            "type": "article",
+            "key": "ijinu2026mapping",
+            "title": "Mapping the global digital discourse on nutraceuticals: a two-year hashtag analysis of the X platform (formerly Twitter)",
+            "author": "Ijinu, Thadiyan Parambil and Sasidharan, Sreejith Pongillyathundi and Khakimovich, Tukhtaev Farkhodjon and Krishnakumar, Neenthamadathil Mohandas and Akhilesh, Valpasseri Purakkat and Varghese, Vijesh and Pasupuleti, Nagarjuna and Deepthi, Divakaran Chandramathi and Ma, Zilin and Hua, Yining and others",
+            "journal": "Animal Science Papers and Reports",
+            "volume": "44",
+            "number": "2",
+            "pages": "145--168",
+            "year": "2026",
+            "doi": "10.2478/aspr-2026-0010"
+          }
         },
         {
           "title": "Characterizing Public Sentiments and Drug Interactions in the COVID-19 Pandemic Using Social Media",
@@ -3957,7 +4286,18 @@
           },
           "topics": [
             "Social Media"
-          ]
+          ],
+          "cite": {
+            "type": "article",
+            "key": "li2025characterizing",
+            "title": "Characterizing Public Sentiments and Drug Interactions in the COVID-19 Pandemic Using Social Media: Natural Language Processing and Network Analysis",
+            "author": "Li, Wanxin and Hua, Yining and Zhou, Peilin and Zhou, Li and Xu, Xin and Yang, Jie",
+            "journal": "Journal of Medical Internet Research",
+            "volume": "27",
+            "pages": "e63755",
+            "year": "2025",
+            "doi": "10.2196/63755"
+          }
         },
         {
           "title": "Sexual and Gender-Diverse Individuals Face More Health Challenges During COVID-19: A Large-Scale Social Media Analysis with Natural Language Processing",
@@ -3971,7 +4311,18 @@
           },
           "topics": [
             "Social Media"
-          ]
+          ],
+          "cite": {
+            "type": "article",
+            "key": "zhang2024sexual",
+            "title": "Sexual and Gender-Diverse Individuals Face More Health Challenges During COVID-19: A Large-Scale Social Media Analysis with Natural Language Processing",
+            "author": "Zhang, Zhiyun and Hua, Yining and Zhou, Peilin and Lin, Shixu and Li, Minghui and Zhang, Yujie and Zhou, Li and Liao, Yanhui and Yang, Jie",
+            "journal": "Health Data Science",
+            "volume": "4",
+            "pages": "0127",
+            "year": "2024",
+            "doi": "10.34133/hds.0127"
+          }
         },
         {
           "title": "Trend and Co-Occurrence Network of COVID-19 Symptoms From Large-Scale Social Media Data",
@@ -3985,7 +4336,18 @@
           },
           "topics": [
             "Social Media"
-          ]
+          ],
+          "cite": {
+            "type": "article",
+            "key": "wu2023trend",
+            "title": "Trend and Co-occurrence Network of COVID-19 Symptoms From Large-Scale Social Media Data: Infoveillance Study",
+            "author": "Wu, Jiageng and Wang, Lumin and Hua, Yining and Li, Minghui and Zhou, Li and Bates, David W. and Yang, Jie",
+            "journal": "Journal of Medical Internet Research",
+            "volume": "25",
+            "pages": "e45419",
+            "year": "2023",
+            "doi": "10.2196/45419"
+          }
         },
         {
           "title": "Tracking the Impact of COVID-19 and Lockdown Policies on Public Mental Health Using Social Media",
@@ -3999,7 +4361,19 @@
           },
           "topics": [
             "Social Media"
-          ]
+          ],
+          "cite": {
+            "type": "article",
+            "key": "li2022tracking",
+            "title": "Tracking the Impact of COVID-19 and Lockdown Policies on Public Mental Health Using Social Media: Infoveillance Study",
+            "author": "Li, Minghui and Hua, Yining and Liao, Yanhui and Zhou, Li and Li, Xue and Wang, Ling and Yang, Jie",
+            "journal": "Journal of Medical Internet Research",
+            "volume": "24",
+            "number": "10",
+            "pages": "e39676",
+            "year": "2022",
+            "doi": "10.2196/39676"
+          }
         },
         {
           "title": "ClimateIQA: A New Dataset and Benchmark to Advance Vision-Language Models in Meteorology Anomalies Analysis",
@@ -4009,7 +4383,17 @@
           "description": "A visual question answering benchmark on reading weather heatmaps, with an algorithm (SPOT) that finds irregular colored regions in the maps.",
           "topics": [
             "Benchmarks"
-          ]
+          ],
+          "cite": {
+            "type": "inproceedings",
+            "key": "chen2025climateiqa",
+            "title": "ClimateIQA: A New Dataset and Benchmark to Advance Vision-Language Models in Meteorology Anomalies Analysis",
+            "author": "Chen, Jian and Zhou, Peilin and Hua, Yining and Chong, Dading and Cao, Meng and Li, Yaowei and Chen, Wei and Zhu, Bing and Liang, Junwei and Yuan, Zixuan",
+            "booktitle": "Proceedings of the 31st ACM SIGKDD Conference on Knowledge Discovery and Data Mining V.2",
+            "pages": "5322--5333",
+            "year": "2025",
+            "doi": "10.1145/3711896.3737406"
+          }
         },
         {
           "title": "Overview of the PsyDefDetect Shared Task at BioNLP 2026: Detecting Levels of Psychological Defense Mechanisms in Supportive Conversations",
@@ -4019,7 +4403,17 @@
           "description": "A shared task on classifying psychological defense levels in emotional support dialogues, with 172 participants and 563 submissions. The best system reached a macro F1 of 0.420.",
           "topics": [
             "Benchmarks"
-          ]
+          ],
+          "cite": {
+            "type": "inproceedings",
+            "key": "na2026overview",
+            "title": "Overview of the PsyDefDetect Shared Task at BioNLP 2026: Detecting Levels of Psychological Defense Mechanisms in Supportive Conversations",
+            "author": "Na, Hongbin and Wang, Zimu and Chen, Zhaoming and Hua, Yining and Gao, Rena and Yang, Kailai and Chen, Ling and Wang, Wei and Ji, Shaoxiong and Torous, John and Ananiadou, Sophia",
+            "booktitle": "BioNLP 2026",
+            "pages": "932--943",
+            "year": "2026",
+            "doi": "10.18653/v1/2026.bionlp-1.75"
+          }
         }
       ]
     },
@@ -4038,7 +4432,17 @@
           },
           "topics": [
             "Medical LLMs"
-          ]
+          ],
+          "cite": {
+            "type": "inproceedings",
+            "key": "liu2024large",
+            "title": "Large Language Models Are Poor Clinical Decision-Makers: A Comprehensive Benchmark",
+            "author": "Liu, Fenglin and Li, Zheng and Zhou, Hongjian and Yin, Qingyu and Yang, Jingfeng and Tang, Xianfeng and Luo, Chen and Zeng, Ming and Jiang, Haoming and Gao, Yifan and Nigam, Priyanka and Nag, Sreyashi and Yin, Bing and Hua, Yining and Zhou, Xuan and Rohanian, Omid and Thakur, Anshul and Clifton, Lei and Clifton, David A.",
+            "booktitle": "Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing",
+            "pages": "13696--13710",
+            "year": "2024",
+            "doi": "10.18653/v1/2024.emnlp-main.759"
+          }
         },
         {
           "title": "Qilin-Med: Multi-stage Knowledge Injection Advanced Medical Large Language Model",
@@ -4052,7 +4456,17 @@
           },
           "topics": [
             "Medical LLMs"
-          ]
+          ],
+          "cite": {
+            "type": "misc",
+            "key": "ye2023qilin",
+            "title": "Qilin-Med: Multi-stage Knowledge Injection Advanced Medical Large Language Model",
+            "author": "Ye, Qichen and Liu, Junling and Chong, Dading and Zhou, Peilin and Hua, Yining and Liu, Fenglin and Cao, Meng and Wang, Ziming and Cheng, Xuxin and Lei, Zhu and Guo, Zhenhua",
+            "eprint": "2310.09089",
+            "archivePrefix": "arXiv",
+            "year": "2023",
+            "url": "https://arxiv.org/abs/2310.09089"
+          }
         },
         {
           "title": "Qilin-Med-VL: Towards Chinese Large Vision-Language Model for General Healthcare",
@@ -4066,7 +4480,17 @@
           },
           "topics": [
             "Medical LLMs"
-          ]
+          ],
+          "cite": {
+            "type": "misc",
+            "key": "liu2023qilin",
+            "title": "Qilin-Med-VL: Towards Chinese Large Vision-Language Model for General Healthcare",
+            "author": "Liu, Junling and Wang, Ziming and Ye, Qichen and Chong, Dading and Zhou, Peilin and Hua, Yining",
+            "eprint": "2310.17956",
+            "archivePrefix": "arXiv",
+            "year": "2023",
+            "url": "https://arxiv.org/abs/2310.17956"
+          }
         },
         {
           "title": "Continuous Training and Fine-tuning for Domain-Specific Language Models in Medical Question Answering",
@@ -4080,7 +4504,17 @@
           },
           "topics": [
             "Medical LLMs"
-          ]
+          ],
+          "cite": {
+            "type": "misc",
+            "key": "guo2023continuous",
+            "title": "Continuous Training and Fine-tuning for Domain-Specific Language Models in Medical Question Answering",
+            "author": "Guo, Zhen and Hua, Yining",
+            "eprint": "2311.00204",
+            "archivePrefix": "arXiv",
+            "year": "2023",
+            "url": "https://arxiv.org/abs/2311.00204"
+          }
         },
         {
           "title": "Identification of an ANCA-associated vasculitis cohort using deep learning and electronic health records",
@@ -4094,7 +4528,18 @@
           },
           "topics": [
             "Patient Records"
-          ]
+          ],
+          "cite": {
+            "type": "article",
+            "key": "wang2025identification",
+            "title": "Identification of an ANCA-associated vasculitis cohort using deep learning and electronic health records",
+            "author": "Wang, Liqin and Novoa-Laurentiev, John and Cook, Claire and Srivatsan, Shruthi and Hua, Yining and Yang, Jie and Miloslavsky, Eli and Choi, Hyon K. and Zhou, Li and Wallace, Zachary S.",
+            "journal": "International Journal of Medical Informatics",
+            "volume": "196",
+            "pages": "105797",
+            "year": "2025",
+            "doi": "10.1016/j.ijmedinf.2025.105797"
+          }
         },
         {
           "title": "Identifying psychosis episodes in psychiatric admission notes via rule-based methods, machine learning, and pre-trained language models",
@@ -4108,7 +4553,19 @@
           },
           "topics": [
             "Patient Records"
-          ]
+          ],
+          "cite": {
+            "type": "article",
+            "key": "hua2025identifying",
+            "title": "Identifying psychosis episodes in psychiatric admission notes via rule-based methods, machine learning, and pre-trained language models",
+            "author": "Hua, Yining and Blackley, Suzanne V. and Shinn, Ann K. and Skinner, Joseph P. and Moran, Lauren V. and Zhou, Li",
+            "journal": "Translational Psychiatry",
+            "volume": "15",
+            "number": "1",
+            "pages": "520",
+            "year": "2025",
+            "doi": "10.1038/s41398-025-03629-4"
+          }
         },
         {
           "title": "High-performing Multi-task Model of Urinary Tract Dilation (UTD) Classification for Neonatal Ultrasound Reports Through Natural Language Processing",
@@ -4122,7 +4579,16 @@
           },
           "topics": [
             "Patient Records"
-          ]
+          ],
+          "cite": {
+            "type": "misc",
+            "key": "hua2024high",
+            "title": "High-performing Multi-task Model of Urinary Tract Dilation (UTD) Classification for Neonatal Ultrasound Reports Through Natural Language Processing",
+            "author": "Hua, Yining and Mukkamala, Anudeep and Estrada, Carlos and Li, Michael Lingzhi and Wang, Hsin-Hsiao Scott",
+            "howpublished": "medRxiv",
+            "year": "2024",
+            "doi": "10.1101/2024.01.23.24301680"
+          }
         },
         {
           "title": "A Deep Learning Approach for Transgender and Gender Diverse Patient Identification in Electronic Health Records",
@@ -4136,7 +4602,18 @@
           },
           "topics": [
             "Patient Records"
-          ]
+          ],
+          "cite": {
+            "type": "article",
+            "key": "hua2023deep",
+            "title": "A Deep Learning Approach for Transgender and Gender Diverse Patient Identification in Electronic Health Records",
+            "author": "Hua, Yining and Wang, Liqin and Nguyen, Vi and Rieu-Werden, Meghan and McDowell, Alex and Bates, David W. and Foer, Dinah and Zhou, Li",
+            "journal": "Journal of Biomedical Informatics",
+            "volume": "147",
+            "pages": "104507",
+            "year": "2023",
+            "doi": "10.1016/j.jbi.2023.104507"
+          }
         },
         {
           "title": "Classifying Urinary Tract Dilation and Vesicoureteral Reflux: De Novo Natural Language Processing Model Versus ChatGPT",
@@ -4146,7 +4623,20 @@
           "description": "We trained models to classify urinary tract dilation and reflux from infant radiology reports, and compared them with ChatGPT.",
           "topics": [
             "Patient Records"
-          ]
+          ],
+          "cite": {
+            "type": "article",
+            "key": "wang2026classifying",
+            "title": "Classifying Urinary Tract Dilation and Vesicoureteral Reflux: De Novo Natural Language Processing Model Versus ChatGPT",
+            "author": "Wang, Hsin-Hsiao Scott and Li, Michael and Zhang, Andrew and Nichol, Simon and Hua, Yining and Estrada, Carlos",
+            "journal": "The Journal of Urology",
+            "volume": "215",
+            "number": "5S",
+            "pages": "e1402",
+            "year": "2026",
+            "doi": "10.1097/01.JU.0001191704.13236.7f.04",
+            "note": "Abstract"
+          }
         },
         {
           "title": "Utilizing Large Language Models to Assist in the Construction of a Rare Disease Literature Network Database",
@@ -4156,7 +4646,15 @@
           "description": "We used LLMs to help build a literature network database for rare diseases.",
           "topics": [
             "Medical LLMs"
-          ]
+          ],
+          "cite": {
+            "type": "misc",
+            "key": "he2024utilizing",
+            "title": "Utilizing Large Language Models to Assist in the Construction of a Rare Disease Literature Network Database",
+            "author": "He, G. and Shi, X. and Cao, Y. and Ding, J. and Wu, J. and Duan, Y. and Du, J. and Liang, Z. and Hua, Y. and Guo, J. and others",
+            "howpublished": "OSF preprint",
+            "year": "2024"
+          }
         },
         {
           "title": "Rule-based Natural Language Processing Approach to Detect Delirium on a Pre-Trained Deep Learning Model Framework",
@@ -4166,7 +4664,18 @@
           "description": "A rule-based NLP approach to detect delirium, built on a pre-trained deep learning framework.",
           "topics": [
             "Patient Records"
-          ]
+          ],
+          "cite": {
+            "type": "article",
+            "key": "munoz2023rule",
+            "title": "Rule-based Natural Language Processing Approach to Detect Delirium on a Pre-Trained Deep Learning Model Framework",
+            "author": "Munoz, R. and Hua, Y. and Seibold, E. L. and Ahrens, E. and Redaelli, S. and Suleiman, A. and others",
+            "journal": "Anesthesia & Analgesia",
+            "volume": "136",
+            "pages": "1028--1030",
+            "year": "2023",
+            "note": "Abstract"
+          }
         },
         {
           "title": "Identifying Transgender and Gender Diverse Individuals in Electronic Health Records: A Context-aware Natural Language Processing Approach",
@@ -4176,7 +4685,15 @@
           "description": "A context-aware NLP approach to identify transgender and gender diverse patients in health records, extended in our 2023 paper.",
           "topics": [
             "Patient Records"
-          ]
+          ],
+          "cite": {
+            "type": "inproceedings",
+            "key": "hua2022identifying",
+            "title": "Identifying Transgender and Gender Diverse Individuals in Electronic Health Records: A Context-aware Natural Language Processing Approach",
+            "author": "Hua, Yining and Nguyen, Vi and Wang, Liqin and Foer, Dinah and Zhou, Li",
+            "booktitle": "AMIA Annual Symposium",
+            "year": "2022"
+          }
         }
       ]
     },
@@ -4184,7 +4701,7 @@
       "area": "Evaluation in health care AI",
       "publications": [
         {
-          "title": "Standardizing and scaffolding healthcare AI-chatbot evaluation",
+          "title": "Standardizing and Scaffolding Health Care AI-Chatbot Evaluation: Systematic Review",
           "url": "https://ai.jmir.org/2025/1/e69006",
           "authors": "<strong>Hua Y</strong>, Xia W, Bates D.W., Hartstein G.L., Kim H.T., Li M., Nelson B.W., Stromeyer C. IV, King D., Suh J., Zhou L., Torous J.",
           "venue": "<em>JMIR AI</em>. 4:e69006 (2025)",
@@ -4195,13 +4712,24 @@
           },
           "topics": [
             "Frameworks"
-          ]
+          ],
+          "cite": {
+            "type": "article",
+            "key": "hua2025standardizing",
+            "title": "Standardizing and Scaffolding Health Care AI-Chatbot Evaluation: Systematic Review",
+            "author": "Hua, Yining and Xia, Winna and Bates, David and Hartstein, George Luke and Kim, Hyungjin Tom and Li, Michael and Nelson, Benjamin W. and Stromeyer IV, Charles and King, Darlene and Suh, Jina and Zhou, Li and Torous, John",
+            "journal": "JMIR AI",
+            "volume": "4",
+            "pages": "e69006",
+            "year": "2025",
+            "doi": "10.2196/69006"
+          }
         },
         {
           "title": "Mindbench.ai: an actionable platform to evaluate the profile and performance of large language models in a mental healthcare context",
           "url": "https://www.nature.com/articles/s44277-025-00049-6",
           "authors": "Dwyer B, Flathers M, Sano A, ... , <strong>Hua Y</strong>, ... , Torous J",
-          "venue": "<em>NPP-Digital Psychiatry and Neuroscience</em> (2025)",
+          "venue": "<em>NPP-Digital Psychiatry and Neuroscience</em> 3:28 (2025)",
           "description": "We introduce MindBench.ai, an open platform for transparent evaluation of language models and LLM-based tools in mental health. Developed with the National Alliance on Mental Illness, experts, and people with lived experience, the platform combines technical profiles, conversational dynamics, benchmark leaderboards, and reasoning analyses so patients, clinicians, researchers, and regulators can examine model safety and clinical performance using traceable evidence.",
           "figure": {
             "src": "files/img/papers/mindbench.png",
@@ -4209,7 +4737,19 @@
           },
           "topics": [
             "Frameworks"
-          ]
+          ],
+          "cite": {
+            "type": "article",
+            "key": "dwyer2025mindbenchai",
+            "title": "Mindbench.ai: an actionable platform to evaluate the profile and performance of large language models in a mental healthcare context",
+            "author": "Dwyer, Bridget and Flathers, Matthew and Sano, Akane and Dempsey, Allison and Cipriani, Andrea and Gazi, Asim H. and Hill, Bryce and Gorban, Carla and Rodriguez, Carolyn I. and Stromeyer, Charles and King, Darlene and Rozenblit, Eden and Strudwick, Gillian and Linardon, Jake and Cheong, Jiaee and Firth, Joseph and Herpertz, Julian and Schwarz, Julian and Truong, Khai and Emerson, Margaret and Paulus, Martin P. and Patriquin, Michelle and Hua, Yining and Choudhary, Soumya and Siddals, Steven and Pinillos, Laura Ospina and Bantjes, Jason and Schueller, Stephen M. and Xu, Xuhai and Duckworth, Ken and Gillison, Daniel H. and Wood, Michael and Torous, John",
+            "journal": "NPP--Digital Psychiatry and Neuroscience",
+            "volume": "3",
+            "number": "1",
+            "pages": "28",
+            "year": "2025",
+            "doi": "10.1038/s44277-025-00049-6"
+          }
         },
         {
           "title": "The evolving field of digital mental health: current evidence and implementation issues for smartphone apps, generative artificial intelligence, and virtual reality",
@@ -4219,7 +4759,19 @@
           "description": "This review covers the evidence and implementation issues for smartphone apps, generative AI and virtual reality in mental health care.",
           "topics": [
             "Reviews"
-          ]
+          ],
+          "cite": {
+            "type": "article",
+            "key": "torous2025evolving",
+            "title": "The evolving field of digital mental health: current evidence and implementation issues for smartphone apps, generative artificial intelligence, and virtual reality",
+            "author": "Torous, John and Linardon, Jake and Goldberg, Simon B. and Sun, Shufang and Bell, Imogen and Nicholas, Jennifer and Hassan, Lamiece and Hua, Yining and Milton, Alyssa and Firth, Joseph",
+            "journal": "World Psychiatry",
+            "volume": "24",
+            "number": "2",
+            "pages": "156--174",
+            "year": "2025",
+            "doi": "10.1002/wps.21299"
+          }
         },
         {
           "title": "Advancing Mental Health Research With AI",
@@ -4237,7 +4789,21 @@
           },
           "topics": [
             "Reviews"
-          ]
+          ],
+          "cite": {
+            "type": "incollection",
+            "key": "hua2026advancing",
+            "title": "Advancing mental health research with artificial intelligence",
+            "author": "Hua, Yining and Torous, John",
+            "booktitle": "Artificial Intelligence in Behavioral and Mental Health Care",
+            "chapter": "10",
+            "edition": "2nd",
+            "editor": "Luxton, David D.",
+            "publisher": "Elsevier",
+            "pages": "359--398",
+            "year": "2026",
+            "doi": "10.1016/B978-0-443-33151-0.00018-6"
+          }
         },
         {
           "title": "Application of large language models in medicine",
@@ -4251,7 +4817,19 @@
           },
           "topics": [
             "Reviews"
-          ]
+          ],
+          "cite": {
+            "type": "article",
+            "key": "liu2025application",
+            "title": "Application of large language models in medicine",
+            "author": "Liu, Fenglin and Zhou, Hongjian and Gu, Boyang and Zou, Xinyu and Huang, Jinfa and Wu, Jinge and Li, Yiru and Chen, Sam S. and Hua, Yining and Zhou, Peilin and Liu, Junling and Mao, Chengfeng and You, Chenyu and Wu, Xian and Zheng, Yefeng and Clifton, Lei and Li, Zheng and Luo, Jiebo and Clifton, David A.",
+            "journal": "Nature Reviews Bioengineering",
+            "volume": "3",
+            "number": "6",
+            "pages": "445--464",
+            "year": "2025",
+            "doi": "10.1038/s44222-025-00279-5"
+          }
         },
         {
           "title": "Large Language Models in Mental Health Care: A Scoping Review",
@@ -4265,7 +4843,19 @@
           },
           "topics": [
             "Reviews"
-          ]
+          ],
+          "cite": {
+            "type": "article",
+            "key": "hua2025large",
+            "title": "Large Language Models in Mental Health Care: A Scoping Review",
+            "author": "Hua, Yining and Liu, Fenglin and Yang, Kailai and Li, Zehan and Na, Hongbin and Sheu, Yi-han and Zhou, Peilin and Moran, Lauren V. and Ananiadou, Sophia and Clifton, David A. and Beam, Andrew and Torous, John",
+            "journal": "Current Treatment Options in Psychiatry",
+            "volume": "12",
+            "number": "1",
+            "pages": "27",
+            "year": "2025",
+            "doi": "10.1007/s40501-025-00363-y"
+          }
         },
         {
           "title": "From statistics to deep learning: Using large language models in psychiatric research",
@@ -4279,7 +4869,19 @@
           },
           "topics": [
             "Reviews"
-          ]
+          ],
+          "cite": {
+            "type": "article",
+            "key": "hua2025statistics",
+            "title": "From statistics to deep learning: Using large language models in psychiatric research",
+            "author": "Hua, Yining and Beam, Andrew and Chibnik, Lori B. and Torous, John",
+            "journal": "International Journal of Methods in Psychiatric Research",
+            "volume": "34",
+            "number": "1",
+            "pages": "e70007",
+            "year": "2025",
+            "doi": "10.1002/mpr.70007"
+          }
         },
         {
           "title": "A Survey of Large Language Models in Psychotherapy: Current Landscape and Future Directions",
@@ -4293,7 +4895,17 @@
           },
           "topics": [
             "Reviews"
-          ]
+          ],
+          "cite": {
+            "type": "inproceedings",
+            "key": "na2025survey",
+            "title": "A Survey of Large Language Models in Psychotherapy: Current Landscape and Future Directions",
+            "author": "Na, Hongbin and Hua, Yining and Wang, Zimu and Shen, Tao and Yu, Beibei and Wang, Lilin and Wang, Wei and Torous, John and Chen, Ling",
+            "booktitle": "Findings of the Association for Computational Linguistics: ACL 2025",
+            "pages": "7362--7376",
+            "year": "2025",
+            "doi": "10.18653/v1/2025.findings-acl.385"
+          }
         },
         {
           "title": "A scoping review of large language models for generative tasks in mental health care",
@@ -4307,10 +4919,22 @@
           },
           "topics": [
             "Reviews"
-          ]
+          ],
+          "cite": {
+            "type": "article",
+            "key": "hua2025scoping",
+            "title": "A scoping review of large language models for generative tasks in mental health care",
+            "author": "Hua, Yining and Na, Hongbin and Li, Zehan and Liu, Fenglin and Fang, Xiao and Clifton, David and Torous, John",
+            "journal": "npj Digital Medicine",
+            "volume": "8",
+            "number": "1",
+            "pages": "230",
+            "year": "2025",
+            "doi": "10.1038/s41746-025-01611-4"
+          }
         },
         {
-          "title": "Charting the evolution of AI mental health chatbots: from rule-based to large language models",
+          "title": "Charting the evolution of artificial intelligence mental health chatbots from rule-based systems to large language models: a systematic review",
           "url": "https://pubmed.ncbi.nlm.nih.gov/40948070/",
           "authors": "<strong>Hua Y*</strong>, Siddals S*, Ma Z, Galatzer-Levy I, Xia W, Hau C, Na H, Flathers M, Linardon J, Ayubcha C, Torous J (*co-first)",
           "venue": "<em>World Psychiatry</em> 24(3):383–394 (2025)",
@@ -4321,13 +4945,25 @@
           },
           "topics": [
             "Reviews"
-          ]
+          ],
+          "cite": {
+            "type": "article",
+            "key": "hua2025charting",
+            "title": "Charting the evolution of artificial intelligence mental health chatbots from rule-based systems to large language models: a systematic review",
+            "author": "Hua, Yining and Siddals, Steve and Ma, Zilin and Galatzer-Levy, Isaac and Xia, Winna and Hau, Christine and Na, Hongbin and Flathers, Matthew and Linardon, Jake and Ayubcha, Cyrus and Torous, John",
+            "journal": "World Psychiatry",
+            "volume": "24",
+            "number": "3",
+            "pages": "383--394",
+            "year": "2025",
+            "doi": "10.1002/wps.21352"
+          }
         },
         {
           "title": "CARE-Bench: Benchmarking Patient-Facing LLM Triage",
           "url": "https://aclanthology.org/2026.aacl-long.63/",
           "authors": "<strong>Hua Y</strong>, Na H, Ayubcha C",
-          "venue": "<em>AACL</em> 2026 (Long Papers)",
+          "venue": "<em>AACL</em> 2026 (Long Papers), pp. 1340–1363",
           "description": "We introduce CARE-Bench, a source-grounded benchmark for sequential patient-facing triage across four current actions: ask for clarification, self-care, nonurgent care, or urgent escalation, with 500 cases and 1,059 labeled disclosure prefixes. Across 11 models on 269 held-out rounds, unprompted macro-F1 ranges from 31.2 to 50.4 and prompted from 46.9 to 63.4; even after prompting, models often recommend care before clarifying, preserving the ask-for-information step in only 33.5% of those cases.",
           "figure": {
             "src": "files/img/papers/care-bench.png",
@@ -4335,7 +4971,17 @@
           },
           "topics": [
             "Evaluation Studies"
-          ]
+          ],
+          "cite": {
+            "type": "inproceedings",
+            "key": "hua2026care",
+            "title": "CARE-Bench: Benchmarking Patient-Facing LLM Triage",
+            "author": "Hua, Yining and Na, Hongbin and Ayubcha, Cyrus",
+            "booktitle": "Proceedings of the 15th International Joint Conference on Natural Language Processing and the 5th Conference of the Asia-Pacific Chapter of the Association for Computational Linguistics (Volume 1: Long Papers)",
+            "pages": "1340--1363",
+            "year": "2026",
+            "doi": "10.18653/2026.aacl-long.63"
+          }
         },
         {
           "title": "LLMs for Medical Consultation Are Evaluated Too Late: The Preformulation Gap",
@@ -4345,7 +4991,17 @@
           "description": "LLMs for medical consultation are usually tested after the clinical problem is already clear, while real consultations often start with a vague concern. Physicians wrote four multi-turn cases, and we looked at what three models do at first contact. Without instruction, models gave self-care advice before any patient answer in 9 of 12 case-model pairs.",
           "topics": [
             "Evaluation Studies"
-          ]
+          ],
+          "cite": {
+            "type": "misc",
+            "key": "hua2026llms",
+            "title": "LLMs for Medical Consultation Are Evaluated Too Late: The Preformulation Gap",
+            "author": "Hua, Yining and Ayubcha, Cyrus and Na, Hongbin and Lian, Levi and Gorenshtein, Alon and Barash, Yiftach and Klang, Eyal",
+            "eprint": "2608.17330",
+            "archivePrefix": "arXiv",
+            "year": "2026",
+            "url": "https://arxiv.org/abs/2608.17330"
+          }
         }
       ]
     },
@@ -4358,7 +5014,20 @@
           "authors": "<strong>Hua Y</strong>, Semenov Y, Guidon A",
           "venue": "<em>Neurology</em> 100(17 Suppl 2) (2023), abstract",
           "description": "A retrospective cohort study of adults with myasthenia gravis in US insurance claims (2017–2020), using a case algorithm validated in Medicare patients.",
-          "topics": []
+          "topics": [],
+          "cite": {
+            "type": "article",
+            "key": "hua2023application",
+            "title": "Application of a Validated Algorithm to Identify and Describe Contemporary Epidemiology of Privately Insured Myasthenia Gravis Patients in the United States",
+            "author": "Hua, Yining and Semenov, Yevgeniy and Guidon, Amanda",
+            "journal": "Neurology",
+            "volume": "100",
+            "number": "17 Supplement 2",
+            "pages": "3840",
+            "year": "2023",
+            "doi": "10.1212/WNL.0000000000203563",
+            "note": "Abstract"
+          }
         },
         {
           "title": "PM2.5 Constituents Associated with Mortality and Kidney Failure in Childhood-Onset Lupus Nephritis: A 19-Year Cohort Study",
@@ -4366,7 +5035,18 @@
           "authors": "He G, Wang Y, Cheng C, Guo J, Lin Z, Liang Z, Jin B, Tao L, Rong L, Chen L, Lin T, <strong>Hua Y</strong>, Park S, Mo Y, Li J, Jiang X",
           "venue": "<em>Science of The Total Environment</em> 949:175333 (2024)",
           "description": "A cohort study in seven provinces in China on long-term air pollution exposure and the risk of death and kidney failure in childhood-onset lupus nephritis.",
-          "topics": []
+          "topics": [],
+          "cite": {
+            "type": "article",
+            "key": "he2024pm25",
+            "title": "PM2.5 Constituents Associated with Mortality and Kidney Failure in Childhood-Onset Lupus Nephritis: A 19-Year Cohort Study",
+            "author": "He, Guohua and Wang, Yaqi and Cheng, Cheng and Guo, Jianhui and Lin, Zhilang and Liang, Ziyun and Jin, Bei and Tao, Liyuan and Rong, Liping and Chen, Lizhi and Lin, Tianxin and Hua, Yining and Park, Seungkyo and Mo, Ying and Li, Jing and Jiang, Xiaoyun",
+            "journal": "Science of The Total Environment",
+            "volume": "949",
+            "pages": "175333",
+            "year": "2024",
+            "doi": "10.1016/j.scitotenv.2024.175333"
+          }
         },
         {
           "title": "Diagnostic Role of [18F]-FDG PET in Amyotrophic Lateral Sclerosis",
@@ -4374,7 +5054,20 @@
           "authors": "Gujral J, Gandhi O, Amanullah A, Singh S, Patil S, Lee W, <strong>Hua Y</strong>, Werner T, Revheim ME, Alavi A",
           "venue": "<em>Journal of Nuclear Medicine</em> 67(Suppl 1):261408 (2026), abstract",
           "description": "A review of FDG PET for diagnosing ALS. It separates ALS from healthy controls well, but not from similar motor neuron diseases.",
-          "topics": []
+          "topics": [],
+          "cite": {
+            "type": "article",
+            "key": "gujral2026diagnostic",
+            "title": "Diagnostic Role of [18F]-FDG PET in Amyotrophic Lateral Sclerosis",
+            "author": "Gujral, J. and Gandhi, O. and Amanullah, A. and Singh, S. and Patil, S. and Lee, W. and Hua, Y. and Werner, T. and Revheim, M. E. and Alavi, A.",
+            "journal": "Journal of Nuclear Medicine",
+            "volume": "67",
+            "number": "Supplement 1",
+            "pages": "261408",
+            "year": "2026",
+            "url": "https://jnm.snmjournals.org/content/67/supplement_1/261408.abstract",
+            "note": "Abstract"
+          }
         },
         {
           "title": "Prediction of early-stage melanoma recurrence using clinical and histopathologic features",
@@ -4382,7 +5075,19 @@
           "authors": "Wan G, Nguyen N, Liu F, DeSimone MS, Leung BW, ... , <strong>Hua Y</strong>, ... , Yu KH, Semenov YR",
           "venue": "<em>npj Precision Oncology</em> 6:79 (2022)",
           "description": "We used 36 clinical and histopathologic features from electronic health records to predict recurrence in 1,720 early-stage melanomas from Mass General Brigham and Dana-Farber.",
-          "topics": []
+          "topics": [],
+          "cite": {
+            "type": "article",
+            "key": "wan2022prediction",
+            "title": "Prediction of early-stage melanoma recurrence using clinical and histopathologic features",
+            "author": "Wan, Guihong and Nguyen, Nga and Liu, Feng and DeSimone, Mia S. and Leung, Bonnie W. and Rajeh, Ahmad and Collier, Michael R. and Choi, Min Seok and Amadife, Munachimso and Tang, Kimberly and Zhang, Shijia and Phillipps, Jordan S. and Jairath, Ruple and Alexander, Nora A. and Hua, Yining and Jiao, Meng and Chen, Wenxin and Ho, Diane and Duey, Stacey and Németh, István Balázs and Marko-Varga, Gyorgy and Valdés, Jeovanis Gil and Liu, David and Boland, Genevieve M. and Gusev, Alexander and Sorger, Peter K. and Yu, Kun-Hsing and Semenov, Yevgeniy R.",
+            "journal": "npj Precision Oncology",
+            "volume": "6",
+            "number": "1",
+            "pages": "79",
+            "year": "2022",
+            "doi": "10.1038/s41698-022-00321-4"
+          }
         }
       ]
     },
@@ -4395,7 +5100,17 @@
           "authors": "<strong>Hua Y</strong>",
           "venue": "<em>arXiv preprint</em> arXiv:2611.23216 (2026)",
           "description": "We used the suspension of a coding model as a natural experiment to check if benchmark gains show up in real GitHub pull requests. We compared 297 developers who used the model with 8,908 developers who kept using another model. Having access to the model changed the 7-day merge rate by 1.4 percentage points (95% CI −1.4 to +4.3), which was not statistically significant.",
-          "topics": []
+          "topics": [],
+          "cite": {
+            "type": "misc",
+            "key": "hua2026higher",
+            "title": "Higher-Scoring Coding Models Did Not Get More Work Done",
+            "author": "Hua, Yining",
+            "eprint": "2611.23216",
+            "archivePrefix": "arXiv",
+            "year": "2026",
+            "url": "https://arxiv.org/abs/2611.23216"
+          }
         },
         {
           "title": "WorkWorlds: Evaluating Agents in a Company Built Before the Task",
@@ -4407,7 +5122,18 @@
             "src": "files/img/papers/workworlds.png",
             "alt": "WorkWorlds experimental design: construction validation of a fixed workplace and a matched comparison of full versus task-curated information"
           },
-          "topics": []
+          "topics": [],
+          "cite": {
+            "type": "misc",
+            "key": "hua2026workworlds",
+            "title": "WorkWorlds: Evaluating Agents in a Company Built Before the Task",
+            "author": "Hua, Yining and Lian, Levi",
+            "eprint": "2609.23806",
+            "archivePrefix": "arXiv",
+            "year": "2026",
+            "url": "https://arxiv.org/abs/2609.23806",
+            "note": "To appear at AGENT 2027, ICSE 2027"
+          }
         },
         {
           "title": "Designing Benchmarks for Knowledge Work",
@@ -4419,7 +5145,17 @@
             "src": "files/img/papers/design-benchmarks.png",
             "alt": "Work-activity atlas of O*NET knowledge work across 18 top-level operations"
           },
-          "topics": []
+          "topics": [],
+          "cite": {
+            "type": "misc",
+            "key": "hua2026designing",
+            "title": "Designing Benchmarks for Knowledge Work",
+            "author": "Hua, Yining and Na, Hongbin and Ayubcha, Cyrus and Lian, Levi",
+            "eprint": "2605.23262",
+            "archivePrefix": "arXiv",
+            "year": "2026",
+            "url": "https://arxiv.org/abs/2605.23262"
+          }
         },
         {
           "title": "StagedWorkspace: A Versioned Workspace for Knowledge-Work Agents",
@@ -4431,7 +5167,17 @@
             "src": "files/img/papers/stagedworkspace.png",
             "alt": "Workspace synchronization across parsed, native, and review views in StagedWorkspace"
           },
-          "topics": []
+          "topics": [],
+          "cite": {
+            "type": "misc",
+            "key": "hua2026stagedworkspace",
+            "title": "StagedWorkspace: A Versioned Workspace for Knowledge-Work Agents",
+            "author": "Hua, Yining and Na, Hongbin and Zhou, Yifan and Kalose, Akshay and Ayubcha, Cyrus and Lian, Levi",
+            "eprint": "2608.18050",
+            "archivePrefix": "arXiv",
+            "year": "2026",
+            "url": "https://arxiv.org/abs/2608.18050"
+          }
         },
         {
           "title": "Instantiating Professional Knowledge Work for AI Agents",
@@ -4439,7 +5185,17 @@
           "authors": "<strong>Hua Y</strong>, Cherep M, Na H, Singh N, Wu E, Maes P",
           "venue": "<em>CHI</em> 2027 Extended Abstracts (workshop proposal), to appear",
           "description": "A CHI workshop on how professional work is turned into tasks and environments for AI agents, and what these choices change.",
-          "topics": []
+          "topics": [],
+          "cite": {
+            "type": "inproceedings",
+            "key": "hua2027instantiating",
+            "title": "Instantiating Professional Knowledge Work for AI Agents",
+            "author": "Hua, Yining and Cherep, Manuel and Na, Hongbin and Singh, N. and Wu, Eugene and Maes, Pattie",
+            "booktitle": "Extended Abstracts of the CHI Conference on Human Factors in Computing Systems (CHI EA '27)",
+            "year": "2027",
+            "url": "https://evalscience.org/chi-2027-workshop/",
+            "note": "To appear"
+          }
         }
       ]
     },
@@ -4454,7 +5210,17 @@
           "description": "We found two training problems in multi-interest recommendation models (easy negative samples and routing collapse), and propose REMI to fix them.",
           "topics": [
             "Recommendation"
-          ]
+          ],
+          "cite": {
+            "type": "inproceedings",
+            "key": "xie2023rethinking",
+            "title": "Rethinking Multi-Interest Learning for Candidate Matching in Recommender Systems",
+            "author": "Xie, Yueqi and Gao, Jingqi and Zhou, Peilin and Ye, Qichen and Hua, Yining and Kim, Jae Boum and Wu, Fangzhao and Kim, Sunghun",
+            "booktitle": "Proceedings of the 17th ACM Conference on Recommender Systems",
+            "pages": "283--293",
+            "year": "2023",
+            "doi": "10.1145/3604915.3608766"
+          }
         },
         {
           "title": "Equivariant Contrastive Learning for Sequential Recommendation",
@@ -4464,7 +5230,17 @@
           "description": "A contrastive learning method for sequential recommendation that separates data augmentations that change user intent from those that do not.",
           "topics": [
             "Recommendation"
-          ]
+          ],
+          "cite": {
+            "type": "inproceedings",
+            "key": "zhou2023equivariant",
+            "title": "Equivariant Contrastive Learning for Sequential Recommendation",
+            "author": "Zhou, Peilin and Gao, Jingqi and Xie, Yueqi and Ye, Qichen and Hua, Yining and Kim, Jaeboum and Wang, Shoujin and Kim, Sunghun",
+            "booktitle": "Proceedings of the 17th ACM Conference on Recommender Systems",
+            "pages": "129--140",
+            "year": "2023",
+            "doi": "10.1145/3604915.3608786"
+          }
         },
         {
           "title": "Exploring Recommendation Capabilities of GPT-4V(ision): A Preliminary Case Study",
@@ -4474,7 +5250,17 @@
           "description": "A case study of how GPT-4V makes recommendations from images in several domains, and where it falls short.",
           "topics": [
             "Recommendation"
-          ]
+          ],
+          "cite": {
+            "type": "misc",
+            "key": "zhou2023exploring",
+            "title": "Exploring Recommendation Capabilities of GPT-4V(ision): A Preliminary Case Study",
+            "author": "Zhou, Peilin and Cao, Meng and Huang, You-Liang and Ye, Qichen and Zhang, Peiyan and Liu, Junling and Xie, Yueqi and Hua, Yining and Kim, Jaeboum",
+            "eprint": "2311.04199",
+            "archivePrefix": "arXiv",
+            "year": "2023",
+            "url": "https://arxiv.org/abs/2311.04199"
+          }
         },
         {
           "title": "A Comprehensive Review in Unimodal and Multimodal Emotion Recognition",
@@ -4484,7 +5270,16 @@
           "description": "A review of emotion recognition from face, speech, and text, covering datasets, models, fusion methods, fairness, and evaluation.",
           "topics": [
             "Emotion Recognition"
-          ]
+          ],
+          "cite": {
+            "type": "misc",
+            "key": "luo2026comprehensive",
+            "title": "A Comprehensive Review in Unimodal and Multimodal Emotion Recognition",
+            "author": "Luo, Jiachen and Yang, Qu and He, Jiajun and Hua, Yining and Lian, Zheng and Li, Yuanchao and Song, Siyang and Wu, Wen and others",
+            "howpublished": "PsyArXiv",
+            "year": "2026",
+            "doi": "10.31234/osf.io/pny2b_v1"
+          }
         },
         {
           "title": "A View of the Restaurant Script Through the Lens of Hierarchical Planning",
@@ -4494,7 +5289,17 @@
           "description": "We build the classic restaurant script as a hierarchical planning problem, so the same knowledge can be used for language understanding and planning.",
           "topics": [
             "Cognitive Systems"
-          ]
+          ],
+          "cite": {
+            "type": "article",
+            "key": "macbeth2025view",
+            "title": "A View of the Restaurant Script Through the Lens of Hierarchical Planning",
+            "author": "Macbeth, J. C. and Roberts, M. and Zhang, B. and Badhan, S. and Neu, M. and Garg, T. and Hua, Y. and Muco, M. and Zhou, M.",
+            "journal": "Advances in Cognitive Systems",
+            "pages": "132--154",
+            "year": "2025",
+            "url": "https://scholarworks.smith.edu/csc_facpubs/425"
+          }
         },
         {
           "title": "Fluorodeoxyglucose PET Scans in the Integrative Medicine Setting",
@@ -4504,7 +5309,19 @@
           "description": "A review of how brain FDG PET scans can be used in clinical care.",
           "topics": [
             "Neuroimaging"
-          ]
+          ],
+          "cite": {
+            "type": "article",
+            "key": "newberg2026fluorodeoxyglucose",
+            "title": "Fluorodeoxyglucose PET Scans in the Integrative Medicine Setting",
+            "author": "Newberg, Andrew B. and Hua, Yining and Ayubcha, Cyrus and Monti, Daniel A.",
+            "journal": "PET Clinics",
+            "volume": "21",
+            "number": "4",
+            "pages": "573--585",
+            "year": "2026",
+            "doi": "10.1016/j.cpet.2026.06.001"
+          }
         },
         {
           "title": "Normal is All You Need: A Symmetry-Informed Inverse Learning Foundation Model for Neuroimaging Diagnostics",
@@ -4514,7 +5331,16 @@
           "description": "An anomaly detection model for brain MRI, trained only on healthy scans.",
           "topics": [
             "Neuroimaging"
-          ]
+          ],
+          "cite": {
+            "type": "misc",
+            "key": "wang2026normal",
+            "title": "Normal is All You Need: A Symmetry-Informed Inverse Learning Foundation Model for Neuroimaging Diagnostics",
+            "author": "Wang, Lola Siqi and Ayubcha, Cyrus and Hua, Yining and Beam, Andrew",
+            "howpublished": "medRxiv",
+            "year": "2026",
+            "doi": "10.64898/2026.04.10.26350553"
+          }
         },
         {
           "title": "Riemannian Geometry for the Classification of Brain States with Intracortical Brain Recordings",
@@ -4524,7 +5350,19 @@
           "description": "A geometry-based classifier of brain states from recordings inside the brain, compared with neural networks.",
           "topics": [
             "Neuroimaging"
-          ]
+          ],
+          "cite": {
+            "type": "article",
+            "key": "marinllobet2026riemannian",
+            "title": "Riemannian Geometry for the Classification of Brain States with Intracortical Brain Recordings",
+            "author": "Marin-Llobet, Arnau and Sánchez-Manso, Sergio and Manasanch, Arnau and Tresserras, Lluc and Zhang, Xinhe and Hua, Yining and Zhao, Hao and Torao-Angosto, Melody and Sanchez-Vives, Maria V. and Dalla Porta, Leonardo",
+            "journal": "Advanced Intelligent Systems",
+            "volume": "8",
+            "number": "2",
+            "pages": "e202500480",
+            "year": "2026",
+            "doi": "10.1002/aisy.202500480"
+          }
         },
         {
           "title": "Machine Learning in Drug Development for Neurological Diseases: A Review of Blood Brain Barrier Permeability Prediction Models",
@@ -4534,7 +5372,19 @@
           "description": "A review of machine learning models that predict if a drug can cross the blood brain barrier.",
           "topics": [
             "Drug Development"
-          ]
+          ],
+          "cite": {
+            "type": "article",
+            "key": "nabi2025machine",
+            "title": "Machine Learning in Drug Development for Neurological Diseases: A Review of Blood Brain Barrier Permeability Prediction Models",
+            "author": "Nabi, Aryon Eckleel and Pouladvand, Pedram and Liu, Litian and Hua, Yining and Ayubcha, Cyrus",
+            "journal": "Molecular Informatics",
+            "volume": "44",
+            "number": "3",
+            "pages": "e202400325",
+            "year": "2025",
+            "doi": "10.1002/minf.202400325"
+          }
         }
       ]
     }
@@ -5338,6 +6188,7 @@
 				<div class="pub-subarea-tabs" role="tablist" aria-label="Publication sections">${tabs}</div>
 				${panels}
 			`;
+			wireCitations(researchContent, research);
 
 			const tabButtons = Array.from(researchContent.querySelectorAll('.pub-subarea-tab'));
 			const panelEls = Array.from(researchContent.querySelectorAll('.pub-subarea-panel'));
@@ -5384,6 +6235,37 @@
 			adjustFigureHeights();
 		}
 
+		function toBibtex(cite) {
+			const fields = Object.entries(cite).filter(([name]) => name !== 'type' && name !== 'key');
+			const escape = (name, value) => name === 'doi' || name === 'url' ? value : value.replace(/&/g, '\\&').replace(/#/g, '\\#');
+			return `@${cite.type}{${cite.key},\n${fields.map(([name, value]) => `  ${name} = {${name === 'title' ? `{${escape(name, value)}}` : escape(name, value)}}`).join(',\n')}\n}`;
+		}
+
+		// The citation is written into the page only when a reader opens it.
+		function wireCitations(root, research) {
+			const cites = new Map(research.flatMap(area => area.publications).map(pub => [pub.title, pub.cite]));
+			root.querySelectorAll('.publication-item').forEach(item => {
+				const box = item.querySelector('.publication-cite');
+				if (!box) return;
+				box.addEventListener('toggle', () => {
+					if (!box.open || box.querySelector('pre')) return;
+					const probe = document.createElement('div');
+					const cite = [...cites].find(([title]) => { probe.innerHTML = title; return probe.textContent === item.querySelector('.publication-title').textContent; })[1];
+					const pre = document.createElement('pre');
+					pre.textContent = toBibtex(cite);
+					const copy = document.createElement('button');
+					copy.type = 'button';
+					copy.textContent = 'Copy BibTeX';
+					copy.addEventListener('click', async () => {
+						try { await navigator.clipboard.writeText(pre.textContent); copy.textContent = 'Copied'; }
+						catch (error) { getSelection().selectAllChildren(pre); copy.textContent = 'Selected, press Ctrl+C or Cmd+C'; }
+						setTimeout(() => { copy.textContent = 'Copy BibTeX'; }, 2000);
+					});
+					box.append(pre, copy);
+				});
+			});
+		}
+
 		function renderPublication(pub) {
 			const topics = (pub.topics || []).join('|');
 			const sections = (pub.sections || []).join('|');
@@ -5396,6 +6278,7 @@
 						<p class="publication-authors">${pub.authors}</p>
 						<p class="publication-venue">${pub.venue}</p>
 						<p class="publication-desc">${pub.description}</p>
+						${pub.cite ? '<details class="publication-cite"><summary>Cite</summary></details>' : ''}
 						${pub.requestCopy && pub.requestCopy.url ? `<p class="publication-request"><a href="${pub.requestCopy.url}">${pub.requestCopy.label || 'Request a copy'}</a></p>` : ''}
 					</div>
 			`;
