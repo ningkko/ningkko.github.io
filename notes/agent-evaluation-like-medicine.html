@@ -98,10 +98,27 @@
   @media (max-width:600px) { .duo { grid-template-columns:1fr; gap:18px; } .duo .pt { min-height:0; }
    .sr { gap:8px; font-size:14px; line-height:1.25; } .dots > * { width:28px; height:38px; } .dots > *::before { width:16px; height:16px; } .ch text { font-size:13px; } .rep li { grid-template-columns:20px 1fr; } .rep span { grid-column:2; } .sc { overflow-x:clip; } .tr > button, .tr > span { font-size:12px; } .cards { padding:14px 16px; } .card .q { font-size:18px; } .card dl { grid-template-columns:1fr; gap:0; } .card dd { margin-bottom:7px; } }
   @media (prefers-reduced-motion:reduce) { .sc *, .eye { animation:none !important; transition:none !important; } }
+
+.toct { display:inline-flex; align-items:center; gap:8px; margin:0; padding:7px 10px; border:0; border-radius:6px; background:none; color:var(--muted); font:inherit; font-size:13px; font-weight:600; line-height:1.3; cursor:pointer; white-space:nowrap; }
+.toct:hover { color:var(--acc); } .toct:focus-visible { outline:2px solid var(--acc); outline-offset:1px; }
+.toct svg { width:15px; height:15px; flex:none; }
+@media (max-width:1059px) {
+  .tocw { max-width:780px; margin:0 auto; padding:20px 24px 0; } .toct { margin-left:-10px; padding:10px; font-size:15px; }
+  body[data-toc=open] .toc { display:block; margin:4px 0 0; font-size:15px; line-height:1.4; }
+  .toc a { display:block; padding:8px 10px 8px 14px; border-left:2px solid var(--line); color:var(--muted); text-decoration:none; } .toc .t3 { padding-left:30px; } .toc a.on { color:var(--acc); border-left-color:var(--acc); }
+}
+@media (min-width:1060px) {
+  .tocw { position:fixed; top:36px; bottom:24px; width:216px; left:max(24px, calc(50vw - 640px)); display:flex; flex-direction:column; align-items:flex-start; pointer-events:none; } .tocw > * { pointer-events:auto; }
+  .toc { position:static; width:100%; min-height:0; }
+  .toct { margin:0 0 8px 4px; }
+  body[data-toc=closed] .toc { display:none; }
+  body[data-toc=closed] .wrap { margin-left:auto; }
+}
+@media print { .tocw { display:none; } }
 </style>
 </head>
 <body>
-<nav class="toc" aria-label="Outline"><a class="t2" href="#how-do-other-scientific-fields-do-evaluation">How do other scientific fields do evaluation?</a><a class="t3" href="#how-did-this-start">How did this start?</a><a class="t3" href="#what-did-medicine-do">What did medicine do?</a><a class="t3" href="#what-about-other-fields">What about other fields?</a><a class="t2" href="#who-makes-sure-people-follow-these-rules">Who makes sure people follow these rules?</a><a class="t2" href="#where-are-we-with-ai-evaluation">Where are we with AI evaluation?</a><a class="t2" href="#whats-different-about-evaluating-agents">What's different about evaluating agents?</a><a class="t2" href="#so-what-can-we-do-as-a-field">So what can we do as a field?</a><a class="t3" href="#incentives-for-researchers">Incentives for researchers</a><a class="t3" href="#guidelines-and-tools">Guidelines and tools</a><a class="t3" href="#training">Training</a><a class="t2" href="#the-evalscience-community">The EvalScience community</a><a class="t2" href="#references">References</a></nav>
+<div class="tocw"><button class="toct" type="button" aria-controls="toc"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h8M2 12h10"/></svg><span>Contents</span></button><nav class="toc" id="toc" aria-label="Outline"><a class="t2" href="#how-do-other-scientific-fields-do-evaluation">How do other scientific fields do evaluation?</a><a class="t3" href="#how-did-this-start">How did this start?</a><a class="t3" href="#what-did-medicine-do">What did medicine do?</a><a class="t3" href="#what-about-other-fields">What about other fields?</a><a class="t2" href="#who-makes-sure-people-follow-these-rules">Who makes sure people follow these rules?</a><a class="t2" href="#where-are-we-with-ai-evaluation">Where are we with AI evaluation?</a><a class="t2" href="#whats-different-about-evaluating-agents">What's different about evaluating agents?</a><a class="t2" href="#so-what-can-we-do-as-a-field">So what can we do as a field?</a><a class="t3" href="#incentives-for-researchers">Incentives for researchers</a><a class="t3" href="#guidelines-and-tools">Guidelines and tools</a><a class="t3" href="#training">Training</a><a class="t2" href="#the-evalscience-community">The EvalScience community</a><a class="t2" href="#references">References</a></nav></div>
 <article class="wrap">
   <a class="back" href="../#Notes">&larr; Yining Hua</a>
   <h1>Toward evidence-based <em>agent evaluation</em></h1>
@@ -262,6 +279,14 @@ const press = (bs, i) => bs.forEach((b, k) => b.setAttribute('aria-pressed', k =
 function f(){q=false;var c=-1,end=innerHeight+scrollY>=document.documentElement.scrollHeight-4;H.forEach(function(h,i){if(h.getBoundingClientRect().top<110)c=i;});if(end)c=H.length-1;
 L.forEach(function(a,i){a.classList.toggle('on',i===c);if(i===c)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});}
 addEventListener('scroll',function(){if(!q){q=true;requestAnimationFrame(f);}},{passive:true});addEventListener('resize',f);f();})();
+
+(function(){var R=document.querySelector("body"),b=document.querySelector('.toct'),t=b.querySelector('span'),m=matchMedia('(min-width:1060px)'),k='toc-closed';
+function saved(){try{return localStorage.getItem(k)==='1';}catch(e){return false;}}
+function set(o){R.setAttribute('data-toc',o?'open':'closed');b.setAttribute('aria-expanded',o);t.textContent=o?'Hide contents':'Contents';}
+function init(){set(m.matches?!saved():false);}
+b.addEventListener('click',function(){var o=R.getAttribute('data-toc')!=='open';set(o);if(m.matches){try{localStorage.setItem(k,o?'0':'1');}catch(e){}}});
+document.querySelector('.toc').addEventListener('click',function(e){if(!m.matches&&e.target.closest('a'))set(false);});
+m.addEventListener('change',init);init();})();
 </script>
 </body>
 </html>
