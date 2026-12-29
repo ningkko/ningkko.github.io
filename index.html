@@ -1260,10 +1260,10 @@
 					<h3 class="section-title centered">Research</h3>
 					<div id="research-overview"><!-- prerendered: edit the site-data JSON, then run scripts/prerender.mjs -->
 				<ol class="research-story">
-					<li><h4>NLP and benchmarks</h4><p>I started in NLP, building benchmarks and datasets for different fields, mostly medicine. A lot of this work used Twitter to study public health, e.g., COVID-19 symptoms and mental health. CMExam, our medical exam benchmark, already went beyond BLEU and ROUGE: medical experts also checked the models' explanations.</p><p class="research-story-more"><button type="button" data-open-area="NLP &amp; Benchmarks" data-open-topic="">See the 24 papers</button></p></li>
-					<li><h4>Models for health care</h4><p>Then I trained language models for health care and worked with patient records, and found problems. When a model is going to be deployed, you need far more evidence than a benchmark score, and you care a lot about data distribution and bias. Models that matched humans on closed-ended medical questions still fell behind on real tasks such as treatment recommendation.</p><p class="research-story-more"><button type="button" data-open-area="Health Care Models" data-open-topic="">See the 12 papers</button></p></li>
-					<li><h4>How health care AI is evaluated</h4><p>So I started to review how health care AI is evaluated. Most LLM chatbots in mental health were only tested at an early stage, and there was no shared standard for what to test. We then built frameworks and tools for it, including HAICEF for health care chatbots and MindBench.ai for mental health.</p><p class="research-story-more"><button type="button" data-open-area="Health Care AI Evaluation" data-open-topic="">See the 12 papers</button></p></li>
-					<li><h4>Back to benchmarks: evaluation for AI and agents</h4><p>Now I put these lessons together with what I learned from clinical studies and epidemiology, and bring them back to benchmarks and evaluation for AI and agents. We build the work environment before the tasks, define what work a benchmark stands for, and use causal inference to check if higher-scoring models get more real work done. My dissertation studies two of the methods, external controls and digital twins, in <a href="projects/real-world-medical-applications/#longitudinal-data">ALS trials</a>.</p><p class="research-story-more"><button type="button" data-open-area="Evaluation for Real Work" data-open-topic="">See the 5 papers</button> <button type="button" data-open-area="Clinical Studies" data-open-topic="">See the 4 clinical studies</button></p></li>
+					<li><h4>NLP</h4><p>My research started in NLP, building benchmarks for different fields, but mostly for medicine, and studying social media such as Twitter.</p><p class="research-story-more"><button type="button" data-open-area="NLP &amp; Benchmarks" data-open-topic="">See the 24 papers</button></p></li>
+					<li><h4>Models for health care</h4><p>Then I trained language models for health care, and found problems. For deployment, implementation, or anything with an application focus, you need way more evidence, and you care a lot about distribution and bias.</p><p class="research-story-more"><button type="button" data-open-area="Health Care Models" data-open-topic="">See the 12 papers</button></p></li>
+					<li><h4>Evaluation of health care AI</h4><p>Then I started to review how health care AI is evaluated, and to build frameworks and tools for it.</p><p class="research-story-more"><button type="button" data-open-area="Health Care AI Evaluation" data-open-topic="">See the 12 papers</button></p></li>
+					<li><h4>Evaluation for AI and agents</h4><p>Now I put the lessons together, along with what I learned from clinical studies and epidemiology, and bring them back to benchmarks and evaluation for AI and agents.</p><p class="research-story-more"><button type="button" data-open-area="Evaluation for Real Work" data-open-topic="">See the 5 papers</button> <button type="button" data-open-area="Clinical Studies" data-open-topic="">See the 4 clinical studies</button></p></li>
 				</ol></div>
 					<h3 class="section-title centered">Publications</h3>
 					<div id="research-content"><!-- prerendered: edit the site-data JSON, then run scripts/prerender.mjs -->
@@ -3824,28 +3824,28 @@
   "researchGuide": {
     "steps": [
       {
-        "title": "NLP and benchmarks",
+        "title": "NLP",
         "tab": "NLP & Benchmarks",
-        "text": "I started in NLP, building benchmarks and datasets for different fields, mostly medicine. A lot of this work used Twitter to study public health, e.g., COVID-19 symptoms and mental health. CMExam, our medical exam benchmark, already went beyond BLEU and ROUGE: medical experts also checked the models' explanations."
+        "text": "My research started in NLP, building benchmarks for different fields, but mostly for medicine, and studying social media such as Twitter."
       },
       {
         "title": "Models for health care",
         "tab": "Health Care Models",
-        "text": "Then I trained language models for health care and worked with patient records, and found problems. When a model is going to be deployed, you need far more evidence than a benchmark score, and you care a lot about data distribution and bias. Models that matched humans on closed-ended medical questions still fell behind on real tasks such as treatment recommendation."
+        "text": "Then I trained language models for health care, and found problems. For deployment, implementation, or anything with an application focus, you need way more evidence, and you care a lot about distribution and bias."
       },
       {
-        "title": "How health care AI is evaluated",
+        "title": "Evaluation of health care AI",
         "tab": "Health Care AI Evaluation",
-        "text": "So I started to review how health care AI is evaluated. Most LLM chatbots in mental health were only tested at an early stage, and there was no shared standard for what to test. We then built frameworks and tools for it, including HAICEF for health care chatbots and MindBench.ai for mental health."
+        "text": "Then I started to review how health care AI is evaluated, and to build frameworks and tools for it."
       },
       {
-        "title": "Back to benchmarks: evaluation for AI and agents",
+        "title": "Evaluation for AI and agents",
         "tab": "Evaluation for Real Work",
         "also": {
           "tab": "Clinical Studies",
           "label": "clinical studies"
         },
-        "text": "Now I put these lessons together with what I learned from clinical studies and epidemiology, and bring them back to benchmarks and evaluation for AI and agents. We build the work environment before the tasks, define what work a benchmark stands for, and use causal inference to check if higher-scoring models get more real work done. My dissertation studies two of the methods, external controls and digital twins, in <a href=\"projects/real-world-medical-applications/#longitudinal-data\">ALS trials</a>."
+        "text": "Now I put the lessons together, along with what I learned from clinical studies and epidemiology, and bring them back to benchmarks and evaluation for AI and agents."
       }
     ]
   },
