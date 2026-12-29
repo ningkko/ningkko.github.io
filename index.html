@@ -1075,30 +1075,42 @@
 
 		/* Projects: compact cards */
 		#Projects .project-stack, #Projects .collab { max-width: none; margin-left: auto; margin-right: auto; }
-		#Projects .project-stack { gap: 18px; }
-		#Projects .project-card { grid-template-columns: 84px minmax(0, 1fr) minmax(264px, 32%); column-gap: 26px; padding: 26px 30px 24px 26px; box-shadow: none; }
-		#Projects .visual-box { width: 84px; height: 84px; border-radius: 12px; }
-		#Projects .hero-icon { width: 54px; height: 54px; }
-		#Projects .hero-logo { width: 60px; height: 60px; }
-		#Projects .project-title { font-size: 21px; }
-		#Projects .project-description { font-size: 16px; }
-		#Projects .metrics { margin-top: 14px; padding-top: 14px; }
+		#Projects .project-stack { gap: 28px; }
+		#Projects .project-card { grid-template-columns: 104px minmax(0, 1fr) minmax(280px, 31%); column-gap: 36px; padding: 38px 40px; box-shadow: none; }
+		#Projects .visual-box { width: 104px; height: 104px; border-radius: 14px; }
+		#Projects .hero-icon { width: 66px; height: 66px; }
+		#Projects .hero-logo { width: 74px; height: 74px; }
+		#Projects .project-title { font-size: 24px; margin-bottom: 12px; }
+		#Projects .project-description { font-size: 17px; line-height: 1.6; }
+		#Projects .metrics { margin-top: 26px; padding-top: 24px; }
 		#Projects .metric { grid-template-columns: minmax(0, 1fr); }
 		#Projects .metric-icon { display: none; }
-		#Projects .metric strong { font-size: 21px; }
-		#Projects .examples { padding-left: 22px; }
+		#Projects .metric strong { font-size: 26px; line-height: 1.2; }
+		#Projects .metric span { font-size: 14.5px; line-height: 1.45; }
+		#Projects .examples { padding-left: 34px; }
 		#Projects .examples h3 { display: none; }
-		#Projects .examples ul { gap: 6px; }
-		#Projects .examples a { font-size: 15.5px; }
+		#Projects .examples ul { gap: 14px; }
+		#Projects .examples a { font-size: 16px; }
+		@container projects (max-width: 980px) {
+			#Projects .project-card { grid-template-columns: 104px minmax(0, 1fr); }
+			#Projects .examples { grid-column: 1 / -1; margin-top: 28px; padding: 26px 0 0; }
+			#Projects .examples ul { column-gap: 40px; }
+		}
 		@container projects (max-width: 720px) {
-			#Projects .project-card { grid-template-columns: 56px minmax(0, 1fr); column-gap: 16px; padding: 18px; }
+			#Projects .project-card { grid-template-columns: 56px minmax(0, 1fr); column-gap: 18px; padding: 24px 22px; }
+			#Projects .project-title { font-size: 20px; margin-bottom: 8px; }
+			#Projects .project-description { font-size: 15.5px; }
+			#Projects .metrics { margin-top: 18px; padding-top: 18px; }
+			#Projects .metric strong { font-size: 21px; }
+			#Projects .metric span { font-size: 13px; }
+			#Projects .examples ul { gap: 10px; }
 			#Projects .visual-box { width: 56px; height: 56px; margin-bottom: 0; }
 			#Projects .hero-icon { width: 36px; height: 36px; }
 			#Projects .hero-logo { width: 40px; height: 40px; }
 			#Projects .metrics, #Projects .green .metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
 			#Projects .metric { padding: 0 8px; }
 			#Projects .metric + .metric { border-left: 1px solid #ccd7e6; border-top: 0; padding-top: 0; }
-			#Projects .examples { grid-column: 1 / -1; margin-top: 14px; padding: 14px 0 0; border-left: 0; border-top: 1px solid; }
+			#Projects .examples { grid-column: 1 / -1; margin-top: 20px; padding: 20px 0 0; border-left: 0; border-top: 1px solid; }
 		}
 		#research-overview { margin-bottom: 2.5rem; }
 		#research-overview p { margin: 0 0 1rem; line-height: 1.7; }

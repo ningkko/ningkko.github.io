@@ -99,26 +99,44 @@
    .sr { gap:8px; font-size:14px; line-height:1.25; } .dots > * { width:28px; height:38px; } .dots > *::before { width:16px; height:16px; } .ch text { font-size:13px; } .rep li { grid-template-columns:20px 1fr; } .rep span { grid-column:2; } .sc { overflow-x:clip; } .tr > button, .tr > span { font-size:12px; } .cards { padding:14px 16px; } .card .q { font-size:18px; } .card dl { grid-template-columns:1fr; gap:0; } .card dd { margin-bottom:7px; } }
   @media (prefers-reduced-motion:reduce) { .sc *, .eye { animation:none !important; transition:none !important; } }
 
-.toct { display:inline-flex; align-items:center; gap:8px; margin:0; padding:7px 10px; border:0; border-radius:6px; background:none; color:var(--muted); font:inherit; font-size:13px; font-weight:600; line-height:1.3; cursor:pointer; white-space:nowrap; }
-.toct:hover { color:var(--acc); } .toct:focus-visible { outline:2px solid var(--acc); outline-offset:1px; }
-.toct svg { width:15px; height:15px; flex:none; }
-@media (max-width:1059px) {
-  .tocw { max-width:780px; margin:0 auto; padding:20px 24px 0; } .toct { margin-left:-10px; padding:10px; font-size:15px; }
-  body[data-toc=open] .toc { display:block; margin:4px 0 0; font-size:15px; line-height:1.4; }
-  .toc a { display:block; padding:8px 10px 8px 14px; border-left:2px solid var(--line); color:var(--muted); text-decoration:none; } .toc .t3 { padding-left:30px; } .toc a.on { color:var(--acc); border-left-color:var(--acc); }
-}
+@media (min-width:1060px) { .wrap { margin-left:auto; transition:margin .25s; } .toc-pinned .wrap { margin-left:max(290px, calc(50vw - 390px)); } }
+.tocw { position:fixed; z-index:30; opacity:0; visibility:hidden; transition:opacity .25s, visibility .25s; }
+.tocw.vis { opacity:1; visibility:visible; }
+.tocw button { font:inherit; color:inherit; background:none; border:0; margin:0; cursor:pointer; }
+.tocw :focus-visible { outline:2px solid var(--acc); outline-offset:2px; }
+.tocx { position:absolute; opacity:0; visibility:hidden; box-sizing:border-box; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:none; padding:10px; border-radius:18px; background:#fffffff2; -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px); box-shadow:0 0 0 1px #0000000f, 0 18px 50px -12px #00000038; transition:opacity .2s, transform .28s cubic-bezier(.2,.9,.3,1), visibility .2s; }
+.tocx::-webkit-scrollbar { display:none; }
+.tocw.open .tocx { opacity:1; visibility:visible; transform:none; }
+.tocx a { display:block; padding:7px 12px; border-radius:10px; color:var(--ink); font-size:13.5px; font-weight:600; line-height:1.35; text-decoration:none; transition:background .15s, color .15s; }
+.tocx a.t3 { padding-left:24px; color:var(--muted); font-weight:450; }
+.tocx a:hover { background:#0000000a; color:var(--ink); }
+.tocx a.on { background:var(--acc); color:#fff; }
+.toch { display:flex; align-items:center; justify-content:space-between; padding:4px 4px 6px 12px; color:var(--muted); font-size:12.5px; }
+.tocp { padding:5px 9px !important; border-radius:8px; color:var(--muted) !important; font-size:12.5px !important; } .tocp:hover { background:#0000000a !important; color:var(--ink) !important; }
 @media (min-width:1060px) {
-  .tocw { position:fixed; top:36px; bottom:24px; width:216px; left:max(24px, calc(50vw - 640px)); display:flex; flex-direction:column; align-items:flex-start; pointer-events:none; } .tocw > * { pointer-events:auto; }
-  .toc { position:static; width:100%; min-height:0; }
-  .toct { margin:0 0 8px 4px; }
-  body[data-toc=closed] .toc { display:none; }
-  body[data-toc=closed] .wrap { margin-left:auto; }
+  .tocw { left:20px; top:50%; transform:translateY(-50%); }
+  .tocb { display:block; padding:10px 14px 10px 6px !important; } .tocn { display:none; }
+  .ticks { display:flex; flex-direction:column; gap:9px; }
+  .ticks i { display:block; width:20px; height:2px; border-radius:2px; background:var(--ink); opacity:.22; transition:width .25s, opacity .25s, background .25s; }
+  .ticks i.t3 { width:11px; } .ticks i.on { width:30px; background:var(--acc); opacity:1; }
+  .tocw:hover .ticks i:not(.on) { opacity:.4; } .tocw.open .ticks { opacity:0; }
+  .tocx { left:-4px; top:50%; width:252px; max-height:min(78vh, 720px); transform:translate(-14px, -50%); }
+  .tocw.open .tocx { transform:translate(0, -50%); }
 }
+@media (max-width:1059px) {
+  .tocw { left:0; right:0; bottom:18px; display:flex; justify-content:center; pointer-events:none; } .tocw.vis > * { pointer-events:auto; }
+  .tocb { display:flex; align-items:center; gap:10px; max-width:min(320px, 78vw); padding:11px 18px !important; border-radius:999px; background:var(--ink) !important; color:#fff !important; font-size:14px !important; font-weight:600 !important; line-height:1.3; box-shadow:0 10px 30px -8px #00000066; }
+  .tocb::before { content:""; flex:none; width:14px; height:10px; background:linear-gradient(currentColor 0 0) 0 0/14px 2px no-repeat, linear-gradient(currentColor 0 0) 0 4px/9px 2px no-repeat, linear-gradient(currentColor 0 0) 0 8px/12px 2px no-repeat; }
+  .ticks, .tocp { display:none; } .tocn { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+  .tocx { bottom:56px; left:50%; width:min(360px, calc(100vw - 32px)); max-height:62vh; transform:translate(-50%, 16px); } .tocw.open .tocx { transform:translate(-50%, 0); }
+  .tocx a { padding:10px 14px; font-size:15px; } .tocx a.t3 { padding-left:28px; }
+}
+@media (prefers-reduced-motion:reduce) { .tocw, .tocw * { transition:none !important; } }
 @media print { .tocw { display:none; } }
 </style>
 </head>
 <body>
-<div class="tocw"><button class="toct" type="button" aria-controls="toc"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h8M2 12h10"/></svg><span>Contents</span></button><nav class="toc" id="toc" aria-label="Outline"><a class="t2" href="#how-do-other-scientific-fields-do-evaluation">How do other scientific fields do evaluation?</a><a class="t3" href="#how-did-this-start">How did this start?</a><a class="t3" href="#what-did-medicine-do">What did medicine do?</a><a class="t3" href="#what-about-other-fields">What about other fields?</a><a class="t2" href="#who-makes-sure-people-follow-these-rules">Who makes sure people follow these rules?</a><a class="t2" href="#where-are-we-with-ai-evaluation">Where are we with AI evaluation?</a><a class="t2" href="#whats-different-about-evaluating-agents">What's different about evaluating agents?</a><a class="t2" href="#so-what-can-we-do-as-a-field">So what can we do as a field?</a><a class="t3" href="#incentives-for-researchers">Incentives for researchers</a><a class="t3" href="#guidelines-and-tools">Guidelines and tools</a><a class="t3" href="#training">Training</a><a class="t2" href="#the-evalscience-community">The EvalScience community</a><a class="t2" href="#references">References</a></nav></div>
+<div class="tocw"><button class="tocb" type="button" aria-expanded="false" aria-controls="contents-list" aria-label="Contents"><span class="ticks" aria-hidden="true"></span><span class="tocn">Contents</span></button><nav class="tocx" id="contents-list" aria-label="Contents"><div class="toch"><span>Contents</span><button class="tocp" type="button">Keep open</button></div><a class="t2" href="#how-do-other-scientific-fields-do-evaluation">How do other scientific fields do evaluation?</a><a class="t3" href="#how-did-this-start">How did this start?</a><a class="t3" href="#what-did-medicine-do">What did medicine do?</a><a class="t3" href="#what-about-other-fields">What about other fields?</a><a class="t2" href="#who-makes-sure-people-follow-these-rules">Who makes sure people follow these rules?</a><a class="t2" href="#where-are-we-with-ai-evaluation">Where are we with AI evaluation?</a><a class="t2" href="#whats-different-about-evaluating-agents">What's different about evaluating agents?</a><a class="t2" href="#so-what-can-we-do-as-a-field">So what can we do as a field?</a><a class="t3" href="#incentives-for-researchers">Incentives for researchers</a><a class="t3" href="#guidelines-and-tools">Guidelines and tools</a><a class="t3" href="#training">Training</a><a class="t2" href="#the-evalscience-community">The EvalScience community</a><a class="t2" href="#references">References</a></nav></div>
 <article class="wrap">
   <a class="back" href="../#Notes">&larr; Yining Hua</a>
   <h1>Toward evidence-based <em>agent evaluation</em></h1>
@@ -275,18 +293,30 @@ const press = (bs, i) => bs.forEach((b, k) => b.setAttribute('aria-pressed', k =
   bs.forEach((b, i) => b.onclick = () => go(i)); pv.onclick = () => go(n - 1); nx.onclick = () => go(n + 1); }
 </script>
 <script>
-(function(){var L=[].slice.call(document.querySelectorAll('.toc a')),H=L.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));}),q=false;
+(function(){var L=[].slice.call(document.querySelectorAll('.tocx a')),H=L.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));}),q=false;
 function f(){q=false;var c=-1,end=innerHeight+scrollY>=document.documentElement.scrollHeight-4;H.forEach(function(h,i){if(h.getBoundingClientRect().top<110)c=i;});if(end)c=H.length-1;
 L.forEach(function(a,i){a.classList.toggle('on',i===c);if(i===c)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});}
 addEventListener('scroll',function(){if(!q){q=true;requestAnimationFrame(f);}},{passive:true});addEventListener('resize',f);f();})();
 
-(function(){var R=document.querySelector("body"),b=document.querySelector('.toct'),t=b.querySelector('span'),m=matchMedia('(min-width:1060px)'),k='toc-closed';
-function saved(){try{return localStorage.getItem(k)==='1';}catch(e){return false;}}
-function set(o){R.setAttribute('data-toc',o?'open':'closed');b.setAttribute('aria-expanded',o);t.textContent=o?'Hide contents':'Contents';}
-function init(){set(m.matches?!saved():false);}
-b.addEventListener('click',function(){var o=R.getAttribute('data-toc')!=='open';set(o);if(m.matches){try{localStorage.setItem(k,o?'0':'1');}catch(e){}}});
-document.querySelector('.toc').addEventListener('click',function(e){if(!m.matches&&e.target.closest('a'))set(false);});
-m.addEventListener('change',init);init();})();
+(function(){var R=document.querySelector("body"),w=document.querySelector('.tocw'),b=w.querySelector('.tocb'),n=w.querySelector('.tocx'),p=w.querySelector('.tocp'),name=w.querySelector('.tocn'),k=w.querySelector('.ticks'),art=document.querySelector('.wrap'),A=[].slice.call(n.querySelectorAll('a')),m=matchMedia('(min-width:1060px)'),pin=false,timer;
+try{pin=localStorage.getItem('contents')==='open';}catch(e){}
+var T=A.map(function(a){var i=document.createElement('i');i.className=a.className;k.appendChild(i);return i;});
+function open(o){clearTimeout(timer);if(o===w.classList.contains('open'))return;w.classList.toggle('open',o);b.setAttribute('aria-expanded',o);if(o){var a=n.querySelector('.on');if(a)n.scrollTop=a.offsetTop-n.clientHeight/2;}}
+function setPin(o){pin=o;p.textContent=o?'Hide':'Keep open';R.classList.toggle('toc-pinned',o);try{localStorage.setItem('contents',o?'open':'closed');}catch(e){}}
+function sync(){var c=null;A.forEach(function(a,i){var o=a.classList.contains('on');T[i].classList.toggle('on',o);if(o)c=a;});name.textContent=c?c.textContent:'Contents';}
+function place(){var r=art.getBoundingClientRect();w.classList.toggle('vis',r.top<(m.matches?innerHeight*.45:-120)&&r.bottom>innerHeight*.6);}
+w.addEventListener('pointerenter',function(e){if(m.matches&&e.pointerType==='mouse')open(true);});
+w.addEventListener('pointerleave',function(e){if(m.matches&&e.pointerType==='mouse'&&!pin)timer=setTimeout(function(){open(false);},220);});
+b.addEventListener('click',function(){open(m.matches||!w.classList.contains('open'));});
+p.addEventListener('click',function(){setPin(!pin);if(!pin){open(false);b.focus({preventScroll:true});}});
+n.addEventListener('click',function(e){if(!m.matches&&e.target.closest('a'))open(false);});
+document.addEventListener('pointerdown',function(e){if(!pin&&!w.contains(e.target))open(false);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&w.classList.contains('open')){if(pin)setPin(false);open(false);}});
+w.addEventListener('focusout',function(e){if(m.matches&&!pin&&e.relatedTarget&&!w.contains(e.relatedTarget))open(false);});
+new MutationObserver(sync).observe(n,{subtree:true,attributes:true,attributeFilter:['class']});
+addEventListener('scroll',place,{passive:true});addEventListener('resize',place);
+function init(){var o=pin&&m.matches;p.textContent=pin?'Hide':'Keep open';R.classList.toggle('toc-pinned',o);open(o);place();}
+m.addEventListener('change',init);sync();init();})();
 </script>
 </body>
 </html>
