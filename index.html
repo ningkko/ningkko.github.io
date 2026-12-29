@@ -1261,10 +1261,10 @@
 					<h3 class="section-title centered">Research</h3>
 					<div id="research-overview"><!-- prerendered: edit the site-data JSON, then run scripts/prerender.mjs -->
 				<ol class="research-story">
-					<li><h4>NLP</h4><p>I started in NLP. We built benchmarks for different fields, e.g., finance questions, weather maps, and web browsing, mostly for medicine, such as 60,000 questions from the Chinese medical licensing exam. We also trained NLP models to analyze messy large-scale data. We used them on hundreds of millions of tweets to track COVID-19 symptoms, opinions on drugs, and mental health, and worked on medical coding, e.g., billing codes and mapping across ontologies.</p><p class="research-story-more"><button type="button" data-open-area="NLP &amp; Benchmarks" data-open-topic="">Read all 24 papers in this line</button></p></li>
-					<li><h4>Models for health care</h4><p>Then we trained language models on medical text, exams, and images, and trained models to find patients in clinical notes, e.g., patients with psychosis or vasculitis. We also tested 22 language models on clinical tasks. The best ones matched humans on closed-ended questions, but did worse on treatment recommendation and summarizing long records. As I did this, I realized that for deployment you need way more evidence, and you care a lot about distribution and bias.</p><p class="research-story-more"><button type="button" data-open-area="Health Care Models" data-open-topic="">Read all 12 papers in this line</button></p></li>
-					<li><h4>Evaluation of health care AI</h4><p>So we reviewed how health care AI is evaluated. In our review of 160 mental health chatbot studies, only 16% of the LLM studies tested if the chatbot worked for patients. Then we built what was missing: a framework of 271 questions to check a health care chatbot, an open platform to compare models for mental health, and a benchmark on whether models ask patients enough before giving advice.</p><p class="research-story-more"><button type="button" data-open-area="Health Care AI Evaluation" data-open-topic="">Read all 12 papers in this line</button></p></li>
-					<li><h4>Evaluation for AI and agents</h4><p>Now we bring these lessons, and what I learned from clinical studies and epidemiology, back to benchmarks for AI and agents. We built a whole simulated company before writing any task, and agents did worse in it than when we picked the files for them. We also used a natural experiment on GitHub to check if a higher-scoring coding model gets more work done. The share of code changes merged moved by only 1.4 percentage points.</p><p class="research-story-more"><button type="button" data-open-area="Evaluation for Real Work" data-open-topic="">Read all 5 papers in this line</button> <button type="button" data-open-area="Clinical Studies" data-open-topic="">Read the 4 clinical studies</button></p></li>
+					<li><h4>NLP</h4><p>My research started in NLP, building benchmarks for different fields, e.g., finance, meteorology, and web browsing, mostly for medicine. Besides, I also worked on messy large-scale data analysis, such as Twitter and medical coding (billing codes and mapping across ontologies), including training NLP models to analyze the data.</p><p class="research-story-more"><button type="button" data-open-area="NLP &amp; Benchmarks" data-open-topic="">Read all 24 papers in this line</button></p></li>
+					<li><h4>Models for health care</h4><p>As I did NLP and trained language models for health care, I realized some problems. For deployment, implementation, or anything with an application focus, you need way more evidence, and you care a lot about distribution and bias.</p><p class="research-story-more"><button type="button" data-open-area="Health Care Models" data-open-topic="">Read all 12 papers in this line</button></p></li>
+					<li><h4>Evaluation of health care AI</h4><p>As I wrote review papers on health care AI, I realized that the evaluations in many papers had problems too. Many of the benchmarks and trained models did not mean much for real use. So I started to build frameworks and tools for evaluation.</p><p class="research-story-more"><button type="button" data-open-area="Health Care AI Evaluation" data-open-topic="">Read all 12 papers in this line</button></p></li>
+					<li><h4>Evaluation for AI and agents</h4><p>Now I put the lessons together, along with what I learned from clinical studies and epidemiology, and bring them back to benchmarks and evaluation for AI and agents.</p><p class="research-story-more"><button type="button" data-open-area="Evaluation for Real Work" data-open-topic="">Read all 5 papers in this line</button> <button type="button" data-open-area="Clinical Studies" data-open-topic="">Read the 4 clinical studies</button></p></li>
 				</ol><p class="research-story-closing">I am writing my thesis, which puts together the papers from these years, their lessons, and how they connect. It is expected to come out around May 2027.</p></div>
 					<h3 class="section-title centered">Publications</h3>
 					<div id="research-content"><!-- prerendered: edit the site-data JSON, then run scripts/prerender.mjs -->
@@ -3827,17 +3827,17 @@
       {
         "title": "NLP",
         "tab": "NLP & Benchmarks",
-        "text": "I started in NLP. We built benchmarks for different fields, e.g., finance questions, weather maps, and web browsing, mostly for medicine, such as 60,000 questions from the Chinese medical licensing exam. We also trained NLP models to analyze messy large-scale data. We used them on hundreds of millions of tweets to track COVID-19 symptoms, opinions on drugs, and mental health, and worked on medical coding, e.g., billing codes and mapping across ontologies."
+        "text": "My research started in NLP, building benchmarks for different fields, e.g., finance, meteorology, and web browsing, mostly for medicine. Besides, I also worked on messy large-scale data analysis, such as Twitter and medical coding (billing codes and mapping across ontologies), including training NLP models to analyze the data."
       },
       {
         "title": "Models for health care",
         "tab": "Health Care Models",
-        "text": "Then we trained language models on medical text, exams, and images, and trained models to find patients in clinical notes, e.g., patients with psychosis or vasculitis. We also tested 22 language models on clinical tasks. The best ones matched humans on closed-ended questions, but did worse on treatment recommendation and summarizing long records. As I did this, I realized that for deployment you need way more evidence, and you care a lot about distribution and bias."
+        "text": "As I did NLP and trained language models for health care, I realized some problems. For deployment, implementation, or anything with an application focus, you need way more evidence, and you care a lot about distribution and bias."
       },
       {
         "title": "Evaluation of health care AI",
         "tab": "Health Care AI Evaluation",
-        "text": "So we reviewed how health care AI is evaluated. In our review of 160 mental health chatbot studies, only 16% of the LLM studies tested if the chatbot worked for patients. Then we built what was missing: a framework of 271 questions to check a health care chatbot, an open platform to compare models for mental health, and a benchmark on whether models ask patients enough before giving advice."
+        "text": "As I wrote review papers on health care AI, I realized that the evaluations in many papers had problems too. Many of the benchmarks and trained models did not mean much for real use. So I started to build frameworks and tools for evaluation."
       },
       {
         "title": "Evaluation for AI and agents",
@@ -3846,7 +3846,7 @@
           "tab": "Clinical Studies",
           "label": "clinical studies"
         },
-        "text": "Now we bring these lessons, and what I learned from clinical studies and epidemiology, back to benchmarks for AI and agents. We built a whole simulated company before writing any task, and agents did worse in it than when we picked the files for them. We also used a natural experiment on GitHub to check if a higher-scoring coding model gets more work done. The share of code changes merged moved by only 1.4 percentage points."
+        "text": "Now I put the lessons together, along with what I learned from clinical studies and epidemiology, and bring them back to benchmarks and evaluation for AI and agents."
       }
     ],
     "closing": "I am writing my thesis, which puts together the papers from these years, their lessons, and how they connect. It is expected to come out around May 2027."
