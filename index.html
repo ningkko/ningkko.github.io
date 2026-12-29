@@ -1020,26 +1020,16 @@
 			text-decoration: none;
 		}
 		.publication-item.no-figure { grid-template-columns: minmax(0, 1fr); }
-		#Projects .project-card.no-metrics .project-body { align-self: center; }
+		#Projects .project-card.no-metrics .project-body, #Projects .project-card.no-metrics .visual-box { align-self: center; }
 
-		/* Notes: each note shows one number from it */
-		.note-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem; }
-		.note-card { border: 1px solid #e3e2f3; border-radius: 0.9rem; overflow: hidden; background: #fff; }
-		.note-card:hover { border-color: #6a5ae0; }
-		.note-visual { display: block; padding: 1.5rem 1.5rem 1.2rem; background: radial-gradient(circle at 90% 0%, #e9e5fd, #f8f8fd 65%); border-bottom: 0 !important; text-decoration: none !important; }
-		.note-visual svg { display: block; width: 100%; max-width: 15rem; height: auto; margin-bottom: 1rem; }
-		.note-number { display: block; color: #0d0b2b; font-size: 1.7rem; line-height: 1.15; letter-spacing: -0.02em; }
-		.note-caption { display: block; color: #5d5b70; font-size: 0.86rem; }
-		.note-text { padding: 1.1rem 1.5rem 1.3rem; }
-		.note-text p { margin: 0.35rem 0 0; color: #5d5b70; font-size: 0.93rem; }
-		.note-date { display: block; color: #8a949e; font-size: 0.82rem; }
-		.note-title { font-size: 1.12rem; border-bottom: 0 !important; }
-		.note-card.is-lead { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
-		.note-card.is-lead .note-text { align-self: center; }
-		.note-card.is-lead .note-title { font-size: 1.5rem; line-height: 1.25; }
-		@media (max-width: 700px) { .note-cards, .note-card.is-lead { grid-template-columns: minmax(0, 1fr); } .note-card.is-lead .note-title { font-size: 1.25rem; } }
+		/* Notes */
+		.note-row { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1.6rem; align-items: center; padding: 1.3rem 0; border-bottom: 1px solid #e6eaee !important; text-decoration: none !important; }
+		.note-pic svg { display: block; width: 100%; height: 4.2rem; }
+		.note-title { display: block; font-size: 1.1rem; }
+		.note-line { display: block; margin-top: 0.15rem; color: #6b7780; font-size: 0.92rem; }
+		.note-row:hover .note-title { color: var(--klein, #0044FF); }
+		@media (max-width: 560px) { .note-row { grid-template-columns: 5rem minmax(0, 1fr); gap: 1rem; } }
 
-		.inline-logo.is-word { height: 0.95em; width: auto; max-width: 5.5rem; object-fit: contain; }
 		/* News: earlier months fold into one line */
 		.news-months { margin-top: 1.2rem; }
 		.news-months .news-list { margin: 0 !important; }
@@ -1220,36 +1210,12 @@
 				</div>
 			<div class="project-stack">
 					
-					<article class="project-card blue">
+					<article class="project-card blue no-metrics">
 						<div class="visual-box" aria-hidden="true"><svg class="hero-icon" viewBox="0 0 96 96" aria-hidden="true"><path d="M34 23h-6a7 7 0 0 0-7 7v45a7 7 0 0 0 7 7h37a7 7 0 0 0 7-7V53"></path><path d="M39 23v-3a8 8 0 0 1 16 0v3h8v10H31V23h8Z"></path><path d="m34 47 4 4 7-8M34 61l4 4 7-8"></path><path d="M50 48h10M50 62h6"></path><circle cx="69" cy="66" r="15"></circle><path d="m80 77 11 11"></path></svg></div>
 						<div class="project-body">
 							<h2 class="project-title"><a href="projects/real-world-agent-safety/">Evaluation for Real-World LLMs and Agents</a></h2>
 							<p class="project-description">Methods, benchmarks, and environments for evaluating agents in real work.</p>
-							<div class="metrics" aria-label="Evaluation for Real-World LLMs and Agents metrics">
-					<div class="metric">
-						<svg class="metric-icon" viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="8" rx="12" ry="5"></ellipse><path d="M8 8v20c0 2.8 5.4 5 12 5s12-2.2 12-5V8"></path><path d="M8 18c0 2.8 5.4 5 12 5s12-2.2 12-5"></path></svg>
-						<div>
-							<strong>10+</strong>
-							<span>Benchmarks &amp;<br>Frameworks</span>
-						</div>
-					</div>
-				
-					<div class="metric">
-						<svg class="metric-icon" viewBox="0 0 40 40" aria-hidden="true"><circle cx="15" cy="13" r="5"></circle><circle cx="28" cy="15" r="4"></circle><path d="M5 31c0-7 4-11 10-11s10 4 10 11"></path><path d="M23 23c1.5-2 3.2-3 5-3 5 0 8 3.5 8 9"></path></svg>
-						<div>
-							<strong>30+</strong>
-							<span>Models<br>Evaluated</span>
-						</div>
-					</div>
-				
-					<div class="metric">
-						<svg class="metric-icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M5 7h12a5 5 0 0 1 5 5v21a6 6 0 0 0-6-6H5Z"></path><path d="M35 7H23a5 5 0 0 0-5 5v21a6 6 0 0 1 6-6h11Z"></path><path d="M9 13h7M9 18h7"></path></svg>
-						<div>
-							<strong>15+</strong>
-							<span>Evaluation<br>Papers</span>
-						</div>
-					</div>
-				</div>
+							
 						</div>
 						
 							<div class="examples">
@@ -1260,36 +1226,12 @@
 					</article>
 				
 					
-					<article class="project-card green">
+					<article class="project-card green no-metrics">
 						<div class="visual-box" aria-hidden="true"><svg class="hero-icon" viewBox="0 0 96 96" aria-hidden="true"><rect x="17" y="17" width="62" height="48" rx="4"></rect><path d="M29 52 40 41l9 7 16-18"></path><path d="M30 35v17M41 38v14M52 34v18M64 26v26"></path><path d="M39 65v11M57 65v11M29 78h38"></path></svg></div>
 						<div class="project-body">
 							<h2 class="project-title"><a href="projects/real-world-medical-applications/">AI for Real-World Health Data</a></h2>
 							<p class="project-description">Rare-disease data, clinical text, and online health data, including training medical language models.</p>
-							<div class="metrics" aria-label="AI for Real-World Health Data metrics">
-					<div class="metric">
-						<svg class="metric-icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 4h17l7 7v25H8Z"></path><path d="M25 4v8h7M13 19h14M13 25h14M13 31h9"></path></svg>
-						<div>
-							<strong>15+</strong>
-							<span>Data Studies</span>
-						</div>
-					</div>
-				
-					<div class="metric">
-						<svg class="metric-icon" viewBox="0 0 40 40" aria-hidden="true"><circle cx="15" cy="13" r="5"></circle><circle cx="28" cy="15" r="4"></circle><path d="M5 31c0-7 4-11 10-11s10 4 10 11"></path><path d="M23 23c1.5-2 3.2-3 5-3 5 0 8 3.5 8 9"></path></svg>
-						<div>
-							<strong>190K+</strong>
-							<span>Individuals<br>Analyzed</span>
-						</div>
-					</div>
-				
-					<div class="metric">
-						<svg class="metric-icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M3 22h7l4-12 7 23 5-17 4 6h7"></path></svg>
-						<div>
-							<strong>8+</strong>
-							<span>Clinical Areas<br>Studied</span>
-						</div>
-					</div>
-				</div>
+							
 						</div>
 						
 							<div class="examples">
@@ -2957,10 +2899,10 @@
 				<section class="section-block main-tab-panel" id="Talks" role="tabpanel" aria-labelledby="main-tab-talks" hidden>
 					<h3 class="section-title centered">Talks &amp; Lectures</h3>
 					<div class="talks-list" id="talks-content"><!-- prerendered: edit the site-data JSON, then run scripts/prerender.mjs -->
-				<ul class="talk-list"><li><span class="talk-when">May 2026</span><span class="talk-what">Document-native orchestration for long-horizon LLM agents<span class="talk-where"><img class="inline-logo" src="files/img/logos/jane-street.png" alt="">North East AI Agents Day, Jane Street, New York</span></span></li><li><span class="talk-when">Nov 2025</span><span class="talk-what">Charting the evolution of AI mental health chatbots from rule-based systems to large language models<span class="talk-where">AMIA Annual Symposium, Atlanta</span></span></li><li><span class="talk-when">Apr 2025</span><span class="talk-what">Large language models: evaluation, reliability, and real-world use<span class="talk-where"><img class="inline-logo" src="files/img/logos/harvard.png" alt="">EPI 288 lecture, Harvard T.H. Chan</span></span></li><li><span class="talk-when">Mar 2024</span><span class="talk-what">One model fits all? Multi-task urinary tract dilation classification from neonatal ultrasound reports<span class="talk-where">AMIA Informatics Summit, Boston</span></span></li><li><span class="talk-when">Mar 2024</span><span class="talk-what">Wise instance selection reduces annotation for multi-task urinary tract dilation prediction<span class="talk-where">AMIA Informatics Summit, Boston</span></span></li><li><span class="talk-when">Mar 2024</span><span class="talk-what">Identifying psychosis in admission notes: rules, machine learning, and pretrained language models<span class="talk-where">AMIA Informatics Summit, Boston</span></span></li></ul>
-				<details class="talk-more"><summary>earlier</summary><ul class="talk-list"><li><span class="talk-when">Dec 2023</span><span class="talk-what">Benchmarking LLMs on CMExam, a Chinese medical exam dataset<span class="talk-where">NeurIPS, New Orleans</span></span></li><li><span class="talk-when">Jun 2023</span><span class="talk-what">Deep learning for social media information retrieval at scale<span class="talk-where"><img class="inline-logo" src="files/img/logos/ieee.svg" alt="">IEEE ICHI, Houston</span></span></li><li><span class="talk-when">Jun 2023</span><span class="talk-what">Deep learning to identify transgender and gender-diverse patients in health records<span class="talk-where"><img class="inline-logo" src="files/img/logos/ieee.svg" alt="">IEEE ICHI, Houston</span></span></li><li><span class="talk-when">May 2023</span><span class="talk-what">Using social media data to study behavior and mental health<span class="talk-where"><img class="inline-logo" src="files/img/logos/harvard.png" alt="">Lecture, Karestan Koenen Lab, Harvard T.H. Chan</span></span></li><li><span class="talk-when">Apr 2023</span><span class="talk-what">Contemporary treatment and outcomes of myasthenia gravis in the US<span class="talk-where">AAN Annual Meeting, Boston</span></span></li><li><span class="talk-when">Nov 2022</span><span class="talk-what">Identifying transgender and gender-diverse individuals in health records<span class="talk-where">AMIA Annual Symposium, Washington, DC</span></span></li><li><span class="talk-when">Nov 2022</span><span class="talk-what">Public perceptions of COVID-19 drugs on Twitter<span class="talk-where">AMIA Annual Symposium, Washington, DC</span></span></li><li><span class="talk-when">Oct 2022</span><span class="talk-what">Using deep learning and NLP models in real-world research<span class="talk-where">Lecture, MTERMS Research Lab, Brigham and Women's Hospital</span></span></li><li><span class="talk-when">Dec 2021</span><span class="talk-what">Quantifying bilingual (dis)advantage in vocabulary acquisition<span class="talk-where">Asia-Pacific Babylab Constellation Conference, Hong Kong</span></span></li></ul></details>
+				<ul class="talk-list"><li><span class="talk-when">May 2026</span><span class="talk-what">Document-native orchestration for long-horizon LLM agents<span class="talk-where">North East AI Agents Day, Jane Street, New York</span></span></li><li><span class="talk-when">Nov 2025</span><span class="talk-what">Charting the evolution of AI mental health chatbots from rule-based systems to large language models<span class="talk-where">AMIA Annual Symposium, Atlanta</span></span></li><li><span class="talk-when">Apr 2025</span><span class="talk-what">Large language models: evaluation, reliability, and real-world use<span class="talk-where">EPI 288 lecture, Harvard T.H. Chan</span></span></li><li><span class="talk-when">Mar 2024</span><span class="talk-what">One model fits all? Multi-task urinary tract dilation classification from neonatal ultrasound reports<span class="talk-where">AMIA Informatics Summit, Boston</span></span></li><li><span class="talk-when">Mar 2024</span><span class="talk-what">Wise instance selection reduces annotation for multi-task urinary tract dilation prediction<span class="talk-where">AMIA Informatics Summit, Boston</span></span></li><li><span class="talk-when">Mar 2024</span><span class="talk-what">Identifying psychosis in admission notes: rules, machine learning, and pretrained language models<span class="talk-where">AMIA Informatics Summit, Boston</span></span></li></ul>
+				<details class="talk-more"><summary>earlier</summary><ul class="talk-list"><li><span class="talk-when">Dec 2023</span><span class="talk-what">Benchmarking LLMs on CMExam, a Chinese medical exam dataset<span class="talk-where">NeurIPS, New Orleans</span></span></li><li><span class="talk-when">Jun 2023</span><span class="talk-what">Deep learning for social media information retrieval at scale<span class="talk-where">IEEE ICHI, Houston</span></span></li><li><span class="talk-when">Jun 2023</span><span class="talk-what">Deep learning to identify transgender and gender-diverse patients in health records<span class="talk-where">IEEE ICHI, Houston</span></span></li><li><span class="talk-when">May 2023</span><span class="talk-what">Using social media data to study behavior and mental health<span class="talk-where">Lecture, Karestan Koenen Lab, Harvard T.H. Chan</span></span></li><li><span class="talk-when">Apr 2023</span><span class="talk-what">Contemporary treatment and outcomes of myasthenia gravis in the US<span class="talk-where">AAN Annual Meeting, Boston</span></span></li><li><span class="talk-when">Nov 2022</span><span class="talk-what">Identifying transgender and gender-diverse individuals in health records<span class="talk-where">AMIA Annual Symposium, Washington, DC</span></span></li><li><span class="talk-when">Nov 2022</span><span class="talk-what">Public perceptions of COVID-19 drugs on Twitter<span class="talk-where">AMIA Annual Symposium, Washington, DC</span></span></li><li><span class="talk-when">Oct 2022</span><span class="talk-what">Using deep learning and NLP models in real-world research<span class="talk-where">Lecture, MTERMS Research Lab, Brigham and Women's Hospital</span></span></li><li><span class="talk-when">Dec 2021</span><span class="talk-what">Quantifying bilingual (dis)advantage in vocabulary acquisition<span class="talk-where">Asia-Pacific Babylab Constellation Conference, Hong Kong</span></span></li></ul></details>
 				<h4 class="talk-group">Events I organize</h4>
-				<ul class="talk-list"><li><span class="talk-when">May 2027</span><span class="talk-what"><a href="https://evalscience.org/chi-2027-workshop/" target="_blank" rel="noopener">Instantiating professional knowledge work for AI agents</a><span class="talk-where"><img class="inline-logo is-wide" src="files/img/logos/chi2027.svg" alt="">CHI 2027 workshop, Pittsburgh</span></span></li><li><span class="talk-when">Feb 2027</span><span class="talk-what"><a href="https://bench-to-evidence.github.io" target="_blank" rel="noopener">From agent benchmarks to deployment evidence</a><span class="talk-where"><img class="inline-logo is-mark" src="files/img/logos/aaai.png" alt="">AAAI-27 Bridge Program, Montréal</span></span></li><li><span class="talk-when">Dec 2026</span><span class="talk-what"><img class="inline-logo" src="files/img/aes-mark.svg" alt="">EvalScience gatherings<span class="talk-where">NeurIPS Atlanta, Dec 2026; <a href="https://evalscience.org/2026fall-sf/summary/" target="_blank" rel="noopener">Palo Alto</a>, Oct 2026</span></span></li><li><span class="talk-when">Nov 2026</span><span class="talk-what"><img class="inline-logo" src="files/img/aes-mark.svg" alt=""><a href="https://evalscience.org/2026fall-nyc/" target="_blank" rel="noopener">EvalScience Fall 2026 Symposium</a><span class="talk-where">New York</span></span></li><li><span class="talk-when">Sep 2026</span><span class="talk-what"><img class="inline-logo" src="files/img/aes-mark.svg" alt=""><a href="https://evalscience.org/2026fall-cambridge/" target="_blank" rel="noopener">EvalScience Boston Working Group</a><span class="talk-where"><img class="inline-logo is-word" src="files/img/logos/mit.svg" alt="">MIT</span></span></li><li><span class="talk-when">Jul 2026</span><span class="talk-what"><a href="https://psydefdetect-shared-task.github.io/" target="_blank" rel="noopener">PsyDefDetect Shared Task</a><span class="talk-where"><img class="inline-logo" src="files/img/logos/acl.svg" alt="">BioNLP at ACL 2026, San Diego</span></span></li></ul>
+				<ul class="talk-list"><li><span class="talk-when">May 2027</span><span class="talk-what"><a href="https://evalscience.org/chi-2027-workshop/" target="_blank" rel="noopener">Instantiating professional knowledge work for AI agents</a><span class="talk-where">CHI 2027 workshop, Pittsburgh</span></span></li><li><span class="talk-when">Feb 2027</span><span class="talk-what"><a href="https://bench-to-evidence.github.io" target="_blank" rel="noopener">From agent benchmarks to deployment evidence</a><span class="talk-where">AAAI-27 Bridge Program, Montréal</span></span></li><li><span class="talk-when">Dec 2026</span><span class="talk-what">EvalScience gatherings<span class="talk-where">NeurIPS Atlanta, Dec 2026; <a href="https://evalscience.org/2026fall-sf/summary/" target="_blank" rel="noopener">Palo Alto</a>, Oct 2026</span></span></li><li><span class="talk-when">Nov 2026</span><span class="talk-what"><a href="https://evalscience.org/2026fall-nyc/" target="_blank" rel="noopener">EvalScience Fall 2026 Symposium</a><span class="talk-where">New York</span></span></li><li><span class="talk-when">Sep 2026</span><span class="talk-what"><a href="https://evalscience.org/2026fall-cambridge/" target="_blank" rel="noopener">EvalScience Boston Working Group</a><span class="talk-where">MIT</span></span></li><li><span class="talk-when">Jul 2026</span><span class="talk-what"><a href="https://psydefdetect-shared-task.github.io/" target="_blank" rel="noopener">PsyDefDetect Shared Task</a><span class="talk-where">BioNLP at ACL 2026, San Diego</span></span></li></ul>
 			</div>
 				</section>
 
@@ -3151,19 +3093,10 @@
 
 				<section class="section-block main-tab-panel" id="Notes" role="tabpanel" aria-labelledby="main-tab-notes" hidden>
 					<h3 class="section-title centered">Notes</h3>
-					<div class="note-cards">
-						<article class="note-card is-lead">
-							<a class="note-visual" href="notes/agent-evaluation-like-medicine.html" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 192 144" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="#6a5ae0"/><circle cx="12" cy="36" r="8" fill="#6a5ae0"/><circle cx="12" cy="60" r="8" fill="#6a5ae0"/><circle cx="12" cy="84" r="8" fill="#6a5ae0"/><circle cx="12" cy="108" r="8" fill="#b9aef3"/><circle cx="12" cy="132" r="8" fill="none" stroke="#d9dce6" stroke-width="1.5"/><circle cx="36" cy="12" r="8" fill="#6a5ae0"/><circle cx="36" cy="36" r="8" fill="#6a5ae0"/><circle cx="36" cy="60" r="8" fill="#6a5ae0"/><circle cx="36" cy="84" r="8" fill="#b9aef3"/><circle cx="36" cy="108" r="8" fill="none" stroke="#d9dce6" stroke-width="1.5"/><circle cx="36" cy="132" r="8" fill="none" stroke="#d9dce6" stroke-width="1.5"/><circle cx="60" cy="12" r="8" fill="#6a5ae0"/><circle cx="60" cy="36" r="8" fill="#b9aef3"/><circle cx="60" cy="60" r="8" fill="#b9aef3"/><circle cx="60" cy="84" r="8" fill="#b9aef3"/><circle cx="60" cy="108" r="8" fill="none" stroke="#d9dce6" stroke-width="1.5"/><circle cx="60" cy="132" r="8" fill="none" stroke="#d9dce6" stroke-width="1.5"/><circle cx="84" cy="12" r="8" fill="#6a5ae0"/><circle cx="84" cy="36" r="8" fill="#b9aef3"/><circle cx="84" cy="60" r="8" fill="#b9aef3"/><circle cx="84" cy="84" r="8" fill="none" stroke="#d9dce6" stroke-width="1.5"/><circle cx="84" cy="108" r="8" fill="none" stroke="#d9dce6" stroke-width="1.5"/><circle cx="84" cy="132" r="8" fill="none" stroke="#d9dce6" stroke-width="1.5"/><circle cx="108" cy="12" r="8" fill="#6a5ae0"/><circle cx="108" cy="36" r="8" fill="#b9aef3"/><circle cx="108" cy="60" r="8" fill="none" stroke="#d9dce6" stroke-width="1.5"/><circle cx="108" cy="84" r="8" fill="none" stroke="#d9dce6" stroke-width="1.5"/><circle cx="108" cy="108" r="8" fill="none" stroke="#d9dce6" stroke-width="1.5"/><circle cx="108" cy="132" r="8" fill="none" stroke="#d9dce6" stroke-width="1.5"/><circle cx="132" cy="12" r="8" fill="#6a5ae0"/><circle cx="132" cy="36" r="8" fill="#b9aef3"/><circle cx="132" cy="60" r="8" fill="none" stroke="#d9dce6" stroke-width="1.5"/><circle cx="132" cy="84" r="8" fill="none" stroke="#d9dce6" stroke-width="1.5"/><circle cx="132" cy="108" r="8" fill="none" stroke="#d9dce6" stroke-width="1.5"/><circle cx="132" cy="132" r="8" fill="none" stroke="#d9dce6" stroke-width="1.5"/><circle cx="156" cy="12" r="8" fill="#b9aef3"/><circle cx="156" cy="36" r="8" fill="none" stroke="#d9dce6" stroke-width="1.5"/><circle cx="156" cy="60" r="8" fill="none" stroke="#d9dce6" stroke-width="1.5"/><circle cx="156" cy="84" r="8" fill="none" stroke="#d9dce6" stroke-width="1.5"/><circle cx="156" cy="108" r="8" fill="none" stroke="#d9dce6" stroke-width="1.5"/><circle cx="156" cy="132" r="8" fill="none" stroke="#d9dce6" stroke-width="1.5"/><circle cx="180" cy="12" r="8" fill="#6a5ae0"/><circle cx="180" cy="36" r="8" fill="none" stroke="#d9dce6" stroke-width="1.5"/><circle cx="180" cy="60" r="8" fill="none" stroke="#d9dce6" stroke-width="1.5"/><circle cx="180" cy="84" r="8" fill="none" stroke="#d9dce6" stroke-width="1.5"/><circle cx="180" cy="108" r="8" fill="none" stroke="#d9dce6" stroke-width="1.5"/><circle cx="180" cy="132" r="8" fill="none" stroke="#d9dce6" stroke-width="1.5"/></svg><span class="note-number">22 of 48</span><span class="note-caption">questions checked in Humanity’s Last Exam had serious problems</span></a>
-							<div class="note-text"><span class="note-date">Dec 2026</span><a class="note-title" href="notes/agent-evaluation-like-medicine.html">Toward evidence-based agent evaluation</a><p>What AI can learn from how medicine does evaluation.</p></div>
-						</article>
-						<article class="note-card">
-							<a class="note-visual" href="notes/leaderboard-trainability.html" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 193 67" aria-hidden="true"><rect x="0" y="0" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="0" y="14" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="0" y="28" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="0" y="42" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="0" y="56" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="14" y="0" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="14" y="14" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="14" y="28" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="14" y="42" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="14" y="56" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="28" y="0" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="28" y="14" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="28" y="28" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="28" y="42" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="28" y="56" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="42" y="0" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="42" y="14" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="42" y="28" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="42" y="42" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="42" y="56" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="56" y="0" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="56" y="14" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="56" y="28" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="56" y="42" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="56" y="56" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="70" y="0" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="70" y="14" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="70" y="28" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="70" y="42" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="70" y="56" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="84" y="0" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="84" y="14" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="84" y="28" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="84" y="42" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="84" y="56" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="98" y="0" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="98" y="14" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="98" y="28" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="98" y="42" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="98" y="56" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="112" y="0" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="112" y="14" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="112" y="28" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="112" y="42" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="112" y="56" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="126" y="0" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="126" y="14" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="126" y="28" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="126" y="42" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="126" y="56" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="140" y="0" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="140" y="14" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="140" y="28" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="140" y="42" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="140" y="56" width="11" height="11" rx="2" fill="#d9dce6"/><rect x="154" y="0" width="11" height="11" rx="2" fill="#d9dce6"/><rect x="154" y="14" width="11" height="11" rx="2" fill="#d9dce6"/><rect x="154" y="28" width="11" height="11" rx="2" fill="#d9dce6"/><rect x="154" y="42" width="11" height="11" rx="2" fill="#d9dce6"/><rect x="154" y="56" width="11" height="11" rx="2" fill="#d9dce6"/><rect x="168" y="0" width="11" height="11" rx="2" fill="#d9dce6"/><rect x="168" y="14" width="11" height="11" rx="2" fill="#d9dce6"/><rect x="168" y="28" width="11" height="11" rx="2" fill="#d9dce6"/><rect x="168" y="42" width="11" height="11" rx="2" fill="#d9dce6"/><rect x="168" y="56" width="11" height="11" rx="2" fill="#d9dce6"/><rect x="182" y="0" width="11" height="11" rx="2" fill="#d9dce6"/><rect x="182" y="14" width="11" height="11" rx="2" fill="#d9dce6"/><rect x="182" y="28" width="11" height="11" rx="2" fill="#d9dce6"/><rect x="182" y="42" width="11" height="11" rx="2" fill="#d9dce6"/></svg><span class="note-number">54 of 69</span><span class="note-caption">leaderboard benchmarks can be trained on</span></a>
-							<div class="note-text"><span class="note-date">Dec 2026</span><a class="note-title" href="notes/leaderboard-trainability.html">What the big AI leaderboards measure</a><p>How the benchmarks behind three leaderboards are scored.</p></div>
-						</article>
-						<article class="note-card">
-							<a class="note-visual" href="https://evalscience.org/2026fall-nyc/report/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 189 67" aria-hidden="true"><rect x="0" y="16.4" width="21" height="50.6" rx="2" fill="#6a5ae0"/><rect x="28" y="21.0" width="21" height="46.0" rx="2" fill="#6a5ae0"/><rect x="56" y="39.4" width="21" height="27.6" rx="2" fill="#6a5ae0"/><rect x="84" y="2.6" width="21" height="64.4" rx="2" fill="#b9aef3"/><rect x="112" y="16.4" width="21" height="50.6" rx="2" fill="#b9aef3"/><rect x="140" y="21.0" width="21" height="46.0" rx="2" fill="#b9aef3"/><rect x="168" y="11.8" width="21" height="55.2" rx="2" fill="#b9aef3"/></svg><span class="note-number">27 of 74</span><span class="note-caption">accepted papers study evaluation itself</span></a>
-							<div class="note-text"><span class="note-date">Dec 2026</span><a class="note-title" href="https://evalscience.org/2026fall-nyc/report/" target="_blank" rel="noopener"><img class="inline-logo" src="files/img/aes-mark.svg" alt="">Fall 2026 Symposium report</a><p>What we heard in the talks, the panel, and the papers.</p><p class="note-files"><a href="https://evalscience.org/reports/evalscience-symposium-fall-2026-report.pdf" target="_blank" rel="noopener">PDF</a> · <a href="https://doi.org/10.5281/zenodo.25725419" target="_blank" rel="noopener">DOI</a></p></div>
-						</article>
+					<div class="note-rows">
+						<a class="note-row" href="notes/agent-evaluation-like-medicine.html"><span class="note-pic"><svg viewBox="0 0 192 144" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="#6a5ae0"/><circle cx="12" cy="36" r="8" fill="#6a5ae0"/><circle cx="12" cy="60" r="8" fill="#6a5ae0"/><circle cx="12" cy="84" r="8" fill="#6a5ae0"/><circle cx="12" cy="108" r="8" fill="#b9aef3"/><circle cx="12" cy="132" r="8" fill="none" stroke="#d9dce6" stroke-width="1.5"/><circle cx="36" cy="12" r="8" fill="#6a5ae0"/><circle cx="36" cy="36" r="8" fill="#6a5ae0"/><circle cx="36" cy="60" r="8" fill="#6a5ae0"/><circle cx="36" cy="84" r="8" fill="#b9aef3"/><circle cx="36" cy="108" r="8" fill="none" stroke="#d9dce6" stroke-width="1.5"/><circle cx="36" cy="132" r="8" fill="none" stroke="#d9dce6" stroke-width="1.5"/><circle cx="60" cy="12" r="8" fill="#6a5ae0"/><circle cx="60" cy="36" r="8" fill="#b9aef3"/><circle cx="60" cy="60" r="8" fill="#b9aef3"/><circle cx="60" cy="84" r="8" fill="#b9aef3"/><circle cx="60" cy="108" r="8" fill="none" stroke="#d9dce6" stroke-width="1.5"/><circle cx="60" cy="132" r="8" fill="none" stroke="#d9dce6" stroke-width="1.5"/><circle cx="84" cy="12" r="8" fill="#6a5ae0"/><circle cx="84" cy="36" r="8" fill="#b9aef3"/><circle cx="84" cy="60" r="8" fill="#b9aef3"/><circle cx="84" cy="84" r="8" fill="none" stroke="#d9dce6" stroke-width="1.5"/><circle cx="84" cy="108" r="8" fill="none" stroke="#d9dce6" stroke-width="1.5"/><circle cx="84" cy="132" r="8" fill="none" stroke="#d9dce6" stroke-width="1.5"/><circle cx="108" cy="12" r="8" fill="#6a5ae0"/><circle cx="108" cy="36" r="8" fill="#b9aef3"/><circle cx="108" cy="60" r="8" fill="none" stroke="#d9dce6" stroke-width="1.5"/><circle cx="108" cy="84" r="8" fill="none" stroke="#d9dce6" stroke-width="1.5"/><circle cx="108" cy="108" r="8" fill="none" stroke="#d9dce6" stroke-width="1.5"/><circle cx="108" cy="132" r="8" fill="none" stroke="#d9dce6" stroke-width="1.5"/><circle cx="132" cy="12" r="8" fill="#6a5ae0"/><circle cx="132" cy="36" r="8" fill="#b9aef3"/><circle cx="132" cy="60" r="8" fill="none" stroke="#d9dce6" stroke-width="1.5"/><circle cx="132" cy="84" r="8" fill="none" stroke="#d9dce6" stroke-width="1.5"/><circle cx="132" cy="108" r="8" fill="none" stroke="#d9dce6" stroke-width="1.5"/><circle cx="132" cy="132" r="8" fill="none" stroke="#d9dce6" stroke-width="1.5"/><circle cx="156" cy="12" r="8" fill="#b9aef3"/><circle cx="156" cy="36" r="8" fill="none" stroke="#d9dce6" stroke-width="1.5"/><circle cx="156" cy="60" r="8" fill="none" stroke="#d9dce6" stroke-width="1.5"/><circle cx="156" cy="84" r="8" fill="none" stroke="#d9dce6" stroke-width="1.5"/><circle cx="156" cy="108" r="8" fill="none" stroke="#d9dce6" stroke-width="1.5"/><circle cx="156" cy="132" r="8" fill="none" stroke="#d9dce6" stroke-width="1.5"/><circle cx="180" cy="12" r="8" fill="#6a5ae0"/><circle cx="180" cy="36" r="8" fill="none" stroke="#d9dce6" stroke-width="1.5"/><circle cx="180" cy="60" r="8" fill="none" stroke="#d9dce6" stroke-width="1.5"/><circle cx="180" cy="84" r="8" fill="none" stroke="#d9dce6" stroke-width="1.5"/><circle cx="180" cy="108" r="8" fill="none" stroke="#d9dce6" stroke-width="1.5"/><circle cx="180" cy="132" r="8" fill="none" stroke="#d9dce6" stroke-width="1.5"/></svg></span><span class="note-text"><span class="note-title">Toward evidence-based agent evaluation</span><span class="note-line">What AI can learn from how medicine does evaluation.</span></span></a>
+						<a class="note-row" href="notes/leaderboard-trainability.html"><span class="note-pic"><svg viewBox="0 0 193 67" aria-hidden="true"><rect x="0" y="0" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="0" y="14" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="0" y="28" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="0" y="42" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="0" y="56" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="14" y="0" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="14" y="14" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="14" y="28" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="14" y="42" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="14" y="56" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="28" y="0" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="28" y="14" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="28" y="28" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="28" y="42" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="28" y="56" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="42" y="0" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="42" y="14" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="42" y="28" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="42" y="42" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="42" y="56" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="56" y="0" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="56" y="14" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="56" y="28" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="56" y="42" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="56" y="56" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="70" y="0" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="70" y="14" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="70" y="28" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="70" y="42" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="70" y="56" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="84" y="0" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="84" y="14" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="84" y="28" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="84" y="42" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="84" y="56" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="98" y="0" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="98" y="14" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="98" y="28" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="98" y="42" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="98" y="56" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="112" y="0" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="112" y="14" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="112" y="28" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="112" y="42" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="112" y="56" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="126" y="0" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="126" y="14" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="126" y="28" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="126" y="42" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="126" y="56" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="140" y="0" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="140" y="14" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="140" y="28" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="140" y="42" width="11" height="11" rx="2" fill="#6a5ae0"/><rect x="140" y="56" width="11" height="11" rx="2" fill="#d9dce6"/><rect x="154" y="0" width="11" height="11" rx="2" fill="#d9dce6"/><rect x="154" y="14" width="11" height="11" rx="2" fill="#d9dce6"/><rect x="154" y="28" width="11" height="11" rx="2" fill="#d9dce6"/><rect x="154" y="42" width="11" height="11" rx="2" fill="#d9dce6"/><rect x="154" y="56" width="11" height="11" rx="2" fill="#d9dce6"/><rect x="168" y="0" width="11" height="11" rx="2" fill="#d9dce6"/><rect x="168" y="14" width="11" height="11" rx="2" fill="#d9dce6"/><rect x="168" y="28" width="11" height="11" rx="2" fill="#d9dce6"/><rect x="168" y="42" width="11" height="11" rx="2" fill="#d9dce6"/><rect x="168" y="56" width="11" height="11" rx="2" fill="#d9dce6"/><rect x="182" y="0" width="11" height="11" rx="2" fill="#d9dce6"/><rect x="182" y="14" width="11" height="11" rx="2" fill="#d9dce6"/><rect x="182" y="28" width="11" height="11" rx="2" fill="#d9dce6"/><rect x="182" y="42" width="11" height="11" rx="2" fill="#d9dce6"/></svg></span><span class="note-text"><span class="note-title">What the big AI leaderboards measure</span><span class="note-line">How the benchmarks behind three leaderboards are scored.</span></span></a>
+						<a class="note-row" href="https://evalscience.org/2026fall-nyc/report/" target="_blank" rel="noopener"><span class="note-pic"><svg viewBox="0 0 189 67" aria-hidden="true"><rect x="0" y="16.4" width="21" height="50.6" rx="2" fill="#6a5ae0"/><rect x="28" y="21.0" width="21" height="46.0" rx="2" fill="#6a5ae0"/><rect x="56" y="39.4" width="21" height="27.6" rx="2" fill="#6a5ae0"/><rect x="84" y="2.6" width="21" height="64.4" rx="2" fill="#b9aef3"/><rect x="112" y="16.4" width="21" height="50.6" rx="2" fill="#b9aef3"/><rect x="140" y="21.0" width="21" height="46.0" rx="2" fill="#b9aef3"/><rect x="168" y="11.8" width="21" height="55.2" rx="2" fill="#b9aef3"/></svg></span><span class="note-text"><span class="note-title">Fall 2026 Symposium report</span><span class="note-line">What we heard in the talks, the panel, and the papers.</span></span></a>
 					</div>
 				</section>
 
@@ -4595,51 +4528,48 @@
       "date": "05/2027",
       "type": "Event",
       "title": "Instantiating professional knowledge work for AI agents",
-      "venue": "<img class=\"inline-logo is-wide\" src=\"files/img/logos/chi2027.svg\" alt=\"\">CHI 2027 workshop, Pittsburgh",
+      "venue": "CHI 2027 workshop, Pittsburgh",
       "url": "https://evalscience.org/chi-2027-workshop/"
     },
     {
       "date": "02/2027",
       "type": "Event",
       "title": "From agent benchmarks to deployment evidence",
-      "venue": "<img class=\"inline-logo is-mark\" src=\"files/img/logos/aaai.png\" alt=\"\">AAAI-27 Bridge Program, Montréal",
+      "venue": "AAAI-27 Bridge Program, Montréal",
       "url": "https://bench-to-evidence.github.io"
     },
     {
       "date": "12/2026",
       "type": "Event",
       "title": "EvalScience gatherings",
-      "venue": "NeurIPS Atlanta, Dec 2026; <a href=\"https://evalscience.org/2026fall-sf/summary/\" target=\"_blank\" rel=\"noopener\">Palo Alto</a>, Oct 2026",
-      "logo": "<img class=\"inline-logo\" src=\"files/img/aes-mark.svg\" alt=\"\">"
+      "venue": "NeurIPS Atlanta, Dec 2026; <a href=\"https://evalscience.org/2026fall-sf/summary/\" target=\"_blank\" rel=\"noopener\">Palo Alto</a>, Oct 2026"
     },
     {
       "date": "11/2026",
       "type": "Event",
       "title": "EvalScience Fall 2026 Symposium",
       "venue": "New York",
-      "url": "https://evalscience.org/2026fall-nyc/",
-      "logo": "<img class=\"inline-logo\" src=\"files/img/aes-mark.svg\" alt=\"\">"
+      "url": "https://evalscience.org/2026fall-nyc/"
     },
     {
       "date": "09/2026",
       "type": "Event",
       "title": "EvalScience Boston Working Group",
-      "venue": "<img class=\"inline-logo is-word\" src=\"files/img/logos/mit.svg\" alt=\"\">MIT",
-      "url": "https://evalscience.org/2026fall-cambridge/",
-      "logo": "<img class=\"inline-logo\" src=\"files/img/aes-mark.svg\" alt=\"\">"
+      "venue": "MIT",
+      "url": "https://evalscience.org/2026fall-cambridge/"
     },
     {
       "date": "07/2026",
       "type": "Event",
       "title": "PsyDefDetect Shared Task",
-      "venue": "<img class=\"inline-logo\" src=\"files/img/logos/acl.svg\" alt=\"\">BioNLP at ACL 2026, San Diego",
+      "venue": "BioNLP at ACL 2026, San Diego",
       "url": "https://psydefdetect-shared-task.github.io/"
     },
     {
       "date": "05/2026",
       "type": "Talk",
       "title": "Document-native orchestration for long-horizon LLM agents",
-      "venue": "<img class=\"inline-logo\" src=\"files/img/logos/jane-street.png\" alt=\"\">North East AI Agents Day, Jane Street, New York"
+      "venue": "North East AI Agents Day, Jane Street, New York"
     },
     {
       "date": "11/2025",
@@ -4651,7 +4581,7 @@
       "date": "04/2025",
       "type": "Lecture",
       "title": "Large language models: evaluation, reliability, and real-world use",
-      "venue": "<img class=\"inline-logo\" src=\"files/img/logos/harvard.png\" alt=\"\">EPI 288 lecture, Harvard T.H. Chan"
+      "venue": "EPI 288 lecture, Harvard T.H. Chan"
     },
     {
       "date": "03/2024",
@@ -4681,19 +4611,19 @@
       "date": "06/2023",
       "type": "Talk",
       "title": "Deep learning for social media information retrieval at scale",
-      "venue": "<img class=\"inline-logo\" src=\"files/img/logos/ieee.svg\" alt=\"\">IEEE ICHI, Houston"
+      "venue": "IEEE ICHI, Houston"
     },
     {
       "date": "06/2023",
       "type": "Talk",
       "title": "Deep learning to identify transgender and gender-diverse patients in health records",
-      "venue": "<img class=\"inline-logo\" src=\"files/img/logos/ieee.svg\" alt=\"\">IEEE ICHI, Houston"
+      "venue": "IEEE ICHI, Houston"
     },
     {
       "date": "05/2023",
       "type": "Lecture",
       "title": "Using social media data to study behavior and mental health",
-      "venue": "<img class=\"inline-logo\" src=\"files/img/logos/harvard.png\" alt=\"\">Lecture, Karestan Koenen Lab, Harvard T.H. Chan"
+      "venue": "Lecture, Karestan Koenen Lab, Harvard T.H. Chan"
     },
     {
       "date": "04/2023",
@@ -4816,23 +4746,6 @@
       "summary": "Methods, benchmarks, and environments for evaluating agents in real work.",
       "theme": "blue",
       "icon": "clipboard",
-      "metrics": [
-        {
-          "value": "10+",
-          "label": "Benchmarks &amp;<br>Frameworks",
-          "icon": "database"
-        },
-        {
-          "value": "30+",
-          "label": "Models<br>Evaluated",
-          "icon": "users"
-        },
-        {
-          "value": "15+",
-          "label": "Evaluation<br>Papers",
-          "icon": "book"
-        }
-      ],
       "examples": [
         {
           "label": "Biopharma Bench v0.2",
@@ -4872,23 +4785,6 @@
       "summary": "Rare-disease data, clinical text, and online health data, including training medical language models.",
       "theme": "green",
       "icon": "monitor",
-      "metrics": [
-        {
-          "value": "15+",
-          "label": "Data Studies",
-          "icon": "document"
-        },
-        {
-          "value": "190K+",
-          "label": "Individuals<br>Analyzed",
-          "icon": "users"
-        },
-        {
-          "value": "8+",
-          "label": "Clinical Areas<br>Studied",
-          "icon": "pulse"
-        }
-      ],
       "examples": [
         {
           "label": "Psychosis EHR phenotyping",
@@ -5512,7 +5408,7 @@
 			const row = talk => {
 				const [month, year] = talk.date.split('/');
 				const title = talk.url ? `<a href="${talk.url}" target="_blank" rel="noopener">${talk.title}</a>` : talk.title;
-				return `<li><span class="talk-when">${months[Number(month) - 1]} ${year}</span><span class="talk-what">${talk.logo || ''}${title}<span class="talk-where">${talk.venue}</span></span></li>`;
+				return `<li><span class="talk-when">${months[Number(month) - 1]} ${year}</span><span class="talk-what">${title}<span class="talk-where">${talk.venue}</span></span></li>`;
 			};
 			const list = items => `<ul class="talk-list">${items.map(row).join('')}</ul>`;
 			const events = talks.filter(talk => talk.type === 'Event');
