@@ -1037,12 +1037,17 @@
 		.news-month > summary::-webkit-details-marker { display: none; }
 		.news-month > summary .news-date { font-size: 0.85rem; font-weight: 400; color: #8a949e; }
 		.news-month > summary .news-text::after { content: ' +'; color: #8a949e; }
-		.news-month[open] > summary .news-text { visibility: hidden; }
-		.news-month[open] > summary .news-text::after { content: '\2212'; visibility: visible; float: left; }
+		.news-month { position: relative; }
+		.news-month[open] > summary .news-text { font-size: 0; }
+		.news-month[open] > summary .news-text::after { content: '\2212'; font-size: 0.85rem; line-height: 1; }
+		@media (min-width: 561px) {
+			.news-month[open]:not(.is-year) > summary { position: absolute; top: -1px; left: 0; z-index: 1; display: block; width: 6.4rem; border-bottom: 0; }
+			.news-month[open]:not(.is-year) > summary .news-text { margin-left: 0.4rem; }
+		}
 		.news-month > summary:hover .news-text { color: var(--klein, #0044FF); }
 		.news-month:not(.is-year) .news-list .news-date { visibility: hidden; }
 		#Introduction .news-months .news-list li, .news-month > summary { padding: 0.6rem 0; margin: 0; }
-		@media (max-width: 560px) { .news-month > summary { grid-template-columns: minmax(0, 1fr); gap: 0.1rem; } .news-month:not(.is-year) .news-list .news-date { display: none; } .news-month[open] > summary .news-text { height: 0; overflow: hidden; } }
+		@media (max-width: 560px) { .news-month > summary { grid-template-columns: minmax(0, 1fr); gap: 0.1rem; } .news-month:not(.is-year) .news-list .news-date { display: none; } .news-month[open] > summary { grid-template-columns: auto 1fr; } }
 
 		/* Talks: one quiet list, same rhythm as news */
 		.talk-list { list-style: none !important; margin: 0 !important; padding: 0 !important; }
@@ -1183,7 +1188,10 @@
 					</ul>
 					<details class="news-spotlight-more"><summary>more</summary><ul class="news-spotlight-list"><li><img class="inline-logo" src="files/img/aes-mark.svg" alt="">HEED for healthcare agentic systems, 40+ contributors. <a href="https://evalscience.org/resources/tools/#heed" target="_blank" rel="noopener">Join</a></li></ul></details>
 				</div>
-			<div class="news-months"><ul class="news-list"><li><span class="news-date">Dec 2026</span><span class="news-text"><img class="inline-logo" src="files/img/aes-mark.svg" alt=""><a href="https://evalscience.org/2026fall-nyc/report/" target="_blank" rel="noopener">Fall 2026 Symposium report</a> is out: what we learned from the talks, the industry panel, and 74 papers</span></li><li><span class="news-date">Dec 2026</span><span class="news-text">Jacob Eisenstein, Kathryn Hume, Csaba Szepesvári, Hanna Wallach, Eugene Wu, and Orson Xu joined the <img class="inline-logo" src="files/img/aes-mark.svg" alt=""><a href="https://evalscience.org/people/" target="_blank" rel="noopener">advisory board</a></span></li><li><span class="news-date">Dec 2026</span><span class="news-text"><img class="inline-logo" src="files/img/logos/acm.svg" alt=""><a href="https://arxiv.org/abs/2609.23806" target="_blank" rel="noopener">WorkWorlds</a> accepted to AGENT 2027 at ICSE: we built a simulated pharma company first, then tested agents in it</span></li><li><span class="news-date">Dec 2026</span><span class="news-text">Note: <a href="notes/agent-evaluation-like-medicine.html">Toward evidence-based agent evaluation</a>, on what AI can learn from how medicine does evaluation</span></li><li><span class="news-date">Dec 2026</span><span class="news-text">Note: <a href="notes/leaderboard-trainability.html">What the big AI leaderboards measure</a></span></li></ul>
+			<div class="news-months">
+				<details class="news-month" open=""><summary><span class="news-date">Dec 2026</span><span class="news-text">Symposium report, Advisory board, WorkWorlds, Evidence-based evaluation, AI leaderboards</span></summary>
+					<ul class="news-list"><li><span class="news-date">Dec 2026</span><span class="news-text"><img class="inline-logo" src="files/img/aes-mark.svg" alt=""><a href="https://evalscience.org/2026fall-nyc/report/" target="_blank" rel="noopener">Fall 2026 Symposium report</a> is out: what we learned from the talks, the industry panel, and 74 papers</span></li><li><span class="news-date">Dec 2026</span><span class="news-text">Jacob Eisenstein, Kathryn Hume, Csaba Szepesvári, Hanna Wallach, Eugene Wu, and Orson Xu joined the <img class="inline-logo" src="files/img/aes-mark.svg" alt=""><a href="https://evalscience.org/people/" target="_blank" rel="noopener">advisory board</a></span></li><li><span class="news-date">Dec 2026</span><span class="news-text"><img class="inline-logo" src="files/img/logos/acm.svg" alt=""><a href="https://arxiv.org/abs/2609.23806" target="_blank" rel="noopener">WorkWorlds</a> accepted to AGENT 2027 at ICSE: we built a simulated pharma company first, then tested agents in it</span></li><li><span class="news-date">Dec 2026</span><span class="news-text">Note: <a href="notes/agent-evaluation-like-medicine.html">Toward evidence-based agent evaluation</a>, on what AI can learn from how medicine does evaluation</span></li><li><span class="news-date">Dec 2026</span><span class="news-text">Note: <a href="notes/leaderboard-trainability.html">What the big AI leaderboards measure</a></span></li></ul>
+				</details>
 				<details class="news-month"><summary><span class="news-date">Nov 2026</span><span class="news-text">NYC Symposium, Biopharma Bench v0.2, CARE-Bench, Coding models study</span></summary>
 					<ul class="news-list"><li><span class="news-date">Nov 2026</span><span class="news-text"><img class="inline-logo" src="files/img/aes-mark.svg" alt=""><a href="https://evalscience.org/2026fall-nyc/" target="_blank" rel="noopener">First NYC Symposium</a> held: 1,250+ registrations and 215 submissions for 150 seats</span></li><li><span class="news-date">Nov 2026</span><span class="news-text"><img class="inline-logo" src="files/img/logos/raycaster.png" alt=""><a href="https://www.raycaster.ai/blog/biopharma-bench-v02" target="_blank" rel="noopener">Biopharma Bench v0.2</a> released: 81 assignments, 24 company environments</span></li><li><span class="news-date">Nov 2026</span><span class="news-text"><img class="inline-logo" src="files/img/logos/acl.svg" alt=""><a href="https://aclanthology.org/2026.aacl-long.63/" target="_blank" rel="noopener">CARE-Bench</a> published at AACL 2026: models often give patients advice before asking enough</span></li><li><span class="news-date">Nov 2026</span><span class="news-text"><img class="inline-logo" src="files/img/logos/arxiv.svg" alt=""><a href="https://arxiv.org/abs/2611.23216" target="_blank" rel="noopener">Higher-scoring coding models did not get more work done</a>: our new study of GitHub pull requests, on arXiv</span></li></ul>
 				</details>
@@ -1195,7 +1203,10 @@
 				</details>
 				<details class="news-month"><summary><span class="news-date">Jul 2026</span><span class="news-text">Book chapter, Anthropic AI for Science, PsyDefDetect</span></summary>
 					<ul class="news-list"><li><span class="news-date">Jul 2026</span><span class="news-text"><img class="inline-logo" src="files/img/logos/elsevier.svg" alt=""><a href="https://shop.elsevier.com/books/artificial-intelligence-in-behavioral-and-mental-health-care/luxton/978-0-443-33151-0" target="_blank" rel="noopener">Book chapter</a> published, on AI for mental health research. <a href="mailto:yininghua@g.harvard.edu?subject=Request%20for%20Copy%3A%20Advancing%20Mental%20Health%20Research%20With%20AI&amp;body=Hello%2C%0A%0AI%20would%20like%20to%20request%20a%20copy%20of%20your%20chapter%20%27Advancing%20Mental%20Health%20Research%20With%20AI%27%20from%20%27Artificial%20Intelligence%20in%20Behavioral%20and%20Mental%20Health%20Care%20(2nd%20ed.)%27.%0A%0AThank%20you.">Request a copy</a></span></li><li><span class="news-date">Jul 2026</span><span class="news-text"><img class="inline-logo" src="files/img/logos/anthropic.svg" alt=""><a href="https://www.anthropic.com/news/claude-science-ai-workbench" target="_blank" rel="noopener">Anthropic AI for Science Program</a></span></li><li><span class="news-date">Jul 2026</span><span class="news-text"><img class="inline-logo" src="files/img/logos/acl.svg" alt=""><a href="https://psydefdetect-shared-task.github.io/" target="_blank" rel="noopener">PsyDefDetect Shared Task</a> at BioNLP, ACL 2026</span></li></ul>
-				</details><ul class="news-list"><li><span class="news-date">Spring 2026</span><span class="news-text">Taught <em>EPI 288: Intro to ML &amp; Risk Prediction</em>, <img class="inline-logo" src="files/img/logos/harvard.png" alt="">Harvard T.H. Chan.</span></li></ul>
+				</details>
+				<details class="news-month"><summary><span class="news-date">Spring 2026</span><span class="news-text">Taught EPI 288</span></summary>
+					<ul class="news-list"><li><span class="news-date">Spring 2026</span><span class="news-text">Taught <em>EPI 288: Intro to ML &amp; Risk Prediction</em>, <img class="inline-logo" src="files/img/logos/harvard.png" alt="">Harvard T.H. Chan.</span></li></ul>
+				</details>
 				<details class="news-month is-year"><summary><span class="news-date">2025</span><span class="news-text">World Psychiatry review, Five journal papers, COLING Best Short Paper</span></summary>
 					<ul class="news-list"><li><span class="news-date">Oct 2025</span><span class="news-text">Systematic review of AI mental health chatbots in <a href="https://pubmed.ncbi.nlm.nih.gov/40948070/" target="_blank" rel="noopener"><em><img class="inline-logo" src="files/img/logos/wiley.svg" alt="">World Psychiatry</em></a>.</span></li><li><span class="news-date">Jul–Aug 2025</span><span class="news-text">Papers accepted at <em>World Psychiatry</em>, <em>npj Digital Medicine</em>, <em>JMIR AI</em>, <em>Translational Psychiatry</em>, and <em>NPP-Digital Psychiatry &amp; Neuroscience</em>.</span></li><li><span class="news-date">Jun 2025</span><span class="news-text">Passed PhD Qualification Exam 1.</span></li><li><span class="news-date">May 2025</span><span class="news-text">Joined Dandelion Health for a summer internship.</span></li><li><span class="news-date">Apr 2025</span><span class="news-text">Scoping review of LLMs for mental-health tasks in <a href="https://www.nature.com/articles/s41746-025-01611-4" target="_blank" rel="noopener"><em>npj Digital Medicine</em></a>.</span></li><li><span class="news-date">Jan 2025</span><span class="news-text">Best Short Paper at <a href="https://aclanthology.org/2025.coling-main.616/" target="_blank" rel="noopener">COLING 2025</a>.</span></li></ul>
 				</details></div></div>
@@ -3281,27 +3292,32 @@
         {
           "date": "Dec 2026",
           "text": "<img class=\"inline-logo\" src=\"files/img/aes-mark.svg\" alt=\"\"><a href=\"https://evalscience.org/2026fall-nyc/report/\" target=\"_blank\" rel=\"noopener\">Fall 2026 Symposium report</a> is out: what we learned from the talks, the industry panel, and 74 papers",
-          "tag": "community"
+          "tag": "community",
+          "short": "Symposium report"
         },
         {
           "date": "Dec 2026",
           "text": "Jacob Eisenstein, Kathryn Hume, Csaba Szepesvári, Hanna Wallach, Eugene Wu, and Orson Xu joined the <img class=\"inline-logo\" src=\"files/img/aes-mark.svg\" alt=\"\"><a href=\"https://evalscience.org/people/\" target=\"_blank\" rel=\"noopener\">advisory board</a>",
-          "tag": "community"
+          "tag": "community",
+          "short": "Advisory board"
         },
         {
           "date": "Dec 2026",
           "text": "<img class=\"inline-logo\" src=\"files/img/logos/acm.svg\" alt=\"\"><a href=\"https://arxiv.org/abs/2609.23806\" target=\"_blank\" rel=\"noopener\">WorkWorlds</a> accepted to AGENT 2027 at ICSE: we built a simulated pharma company first, then tested agents in it",
-          "tag": "paper"
+          "tag": "paper",
+          "short": "WorkWorlds"
         },
         {
           "date": "Dec 2026",
           "text": "Note: <a href=\"notes/agent-evaluation-like-medicine.html\">Toward evidence-based agent evaluation</a>, on what AI can learn from how medicine does evaluation",
-          "tag": "paper"
+          "tag": "paper",
+          "short": "Evidence-based evaluation"
         },
         {
           "date": "Dec 2026",
           "text": "Note: <a href=\"notes/leaderboard-trainability.html\">What the big AI leaderboards measure</a>",
-          "tag": "paper"
+          "tag": "paper",
+          "short": "AI leaderboards"
         },
         {
           "date": "Nov 2026",
@@ -3372,7 +3388,8 @@
         {
           "date": "Spring 2026",
           "text": "Taught <em>EPI 288: Intro to ML & Risk Prediction</em>, <img class=\"inline-logo\" src=\"files/img/logos/harvard.png\" alt=\"\">Harvard T.H. Chan.",
-          "tag": "teaching"
+          "tag": "teaching",
+          "short": "Taught EPI 288"
         }
       ]
     },
@@ -5090,10 +5107,10 @@
 				</div>
 			` : '';
 
-			// The latest month is open; earlier months with several items, and earlier years, fold into one line.
+			// Every month, and every earlier year, folds into one line; the latest month starts open.
 			const row = item => `<li><span class="news-date">${item.date}</span><span class="news-text">${item.text}</span></li>`;
-			const fold = (label, items, year) => `
-				<details class="news-month${year ? ' is-year' : ''}"><summary><span class="news-date">${label}</span><span class="news-text">${items.map(item => item.short).filter(Boolean).join(', ')}</span></summary>
+			const fold = (label, items, year, open) => `
+				<details class="news-month${year ? ' is-year' : ''}"${open ? ' open' : ''}><summary><span class="news-date">${label}</span><span class="news-text">${items.map(item => item.short).filter(Boolean).join(', ')}</span></summary>
 					<ul class="news-list">${items.map(row).join('')}</ul>
 				</details>`;
 			const yearHtml = (yearGroup, index) => {
@@ -5103,9 +5120,7 @@
 					const last = months[months.length - 1];
 					if (last && last[0].date === item.date) last.push(item); else months.push([item]);
 				});
-				return months.map((items, i) => i === 0 || items.length === 1
-					? `<ul class="news-list">${items.map(row).join('')}</ul>`
-					: fold(items[0].date, items)).join('');
+				return months.map((items, i) => fold(items[0].date, items, false, i === 0)).join('');
 			};
 			newsContent.innerHTML = spotlightHtml + `<div class="news-months">${news.map(yearHtml).join('')}</div>`;
 		}
