@@ -1022,6 +1022,17 @@
 		.publication-item.no-figure { grid-template-columns: minmax(0, 1fr); }
 		#Projects .project-card.no-metrics .project-body { align-self: center; }
 
+		/* Talks: one quiet list, same rhythm as news */
+		.talk-list { list-style: none !important; margin: 0 !important; padding: 0 !important; }
+		.talk-list li { display: grid; grid-template-columns: 6.2rem minmax(0, 1fr); column-gap: 1rem; margin: 0 !important; padding: 0.6rem 0 !important; border-bottom: 1px solid #e6eaee; }
+		.talk-list li::before { content: none !important; display: none !important; }
+		.talk-when { color: #87919a; }
+		.talk-where { display: block; color: #6b7780; font-size: 0.92em; }
+		.talk-group { margin: 2.2rem 0 0.4rem; font-size: 1.05rem; }
+		.talk-more { margin-top: 0.8rem; }
+		.talk-more > summary { cursor: pointer; color: #87919a; font-size: 0.92em; }
+		@media (max-width: 560px) { .talk-list li { grid-template-columns: minmax(0, 1fr); } }
+
 		/* Projects: compact cards */
 		#Projects .project-stack, #Projects .collab { max-width: 840px; margin-left: auto; margin-right: auto; }
 		#Projects .project-stack { gap: 18px; }
@@ -2915,188 +2926,12 @@
 				</section>
 
 				<section class="section-block main-tab-panel" id="Talks" role="tabpanel" aria-labelledby="main-tab-talks" hidden>
-					<h3 class="section-title centered">Talks &amp; Events</h3>
+					<h3 class="section-title centered">Talks &amp; Lectures</h3>
 					<div class="talks-list" id="talks-content"><!-- prerendered: edit the site-data JSON, then run scripts/prerender.mjs -->
-				<div class="talk-legend" role="group" aria-label="Filter talks and events by type">
-					<button class="talk-type talk-type-all" type="button" data-filter-value="all" aria-pressed="true">All</button>
-					<button class="talk-type talk-type-talk" type="button" data-filter-value="Talk" aria-pressed="false">Talk</button><button class="talk-type talk-type-lecture" type="button" data-filter-value="Lecture" aria-pressed="false">Lecture</button><button class="talk-type talk-type-event" type="button" data-filter-value="Event" aria-pressed="false">Event</button>
-				</div>
-			
-				<div class="talk-item" data-talk-type="Event">
-					<span class="talk-date">05/2027</span>
-					<div class="talk-content">
-						<div class="talk-title"><span class="talk-type talk-type-event">Event</span>Instantiating Professional Knowledge Work for AI Agents</div>
-						<div class="talk-venue">CHI 2027 Workshop, Pittsburgh, PA</div>
-					</div>
-				</div>
-			
-				<div class="talk-item" data-talk-type="Event">
-					<span class="talk-date">02/2027</span>
-					<div class="talk-content">
-						<div class="talk-title"><span class="talk-type talk-type-event">Event</span>AAAI-27 Bridge Program: From Agent Benchmarks to Deployment Evidence</div>
-						<div class="talk-venue">AAAI-27, Montréal, Canada</div>
-					</div>
-				</div>
-			
-				<div class="talk-item" data-talk-type="Event">
-					<span class="talk-date">12/2026</span>
-					<div class="talk-content">
-						<div class="talk-title"><span class="talk-type talk-type-event">Event</span>EvalScience Community Gathering at NeurIPS 2026</div>
-						<div class="talk-venue">Atlanta, GA</div>
-					</div>
-				</div>
-			
-				<div class="talk-item" data-talk-type="Event">
-					<span class="talk-date">11/2026</span>
-					<div class="talk-content">
-						<div class="talk-title"><span class="talk-type talk-type-event">Event</span>EvalScience Fall Symposium</div>
-						<div class="talk-venue">Downtown Manhattan, New York, NY</div>
-					</div>
-				</div>
-			
-				<div class="talk-item" data-talk-type="Event">
-					<span class="talk-date">10/2026</span>
-					<div class="talk-content">
-						<div class="talk-title"><span class="talk-type talk-type-event">Event</span>EvalScience Bay Area Research Gathering</div>
-						<div class="talk-venue">Palo Alto, CA</div>
-					</div>
-				</div>
-			
-				<div class="talk-item" data-talk-type="Event">
-					<span class="talk-date">09/2026</span>
-					<div class="talk-content">
-						<div class="talk-title"><span class="talk-type talk-type-event">Event</span>EvalScience Boston Working Group</div>
-						<div class="talk-venue">MIT</div>
-					</div>
-				</div>
-			
-				<div class="talk-item" data-talk-type="Event">
-					<span class="talk-date">07/2026</span>
-					<div class="talk-content">
-						<div class="talk-title"><span class="talk-type talk-type-event">Event</span>The PsyDefDetect Shared Task</div>
-						<div class="talk-venue">BioNLP Workshop @ ACL 2026, San Diego, CA, USA</div>
-					</div>
-				</div>
-			
-				<div class="talk-item" data-talk-type="Talk">
-					<span class="talk-date">05/2026</span>
-					<div class="talk-content">
-						<div class="talk-title"><span class="talk-type talk-type-talk">Talk</span>Document-Native Orchestration for Long-Horizon LLM Agents</div>
-						<div class="talk-venue">North East AI Agents Day, Jane Street, New York, NY</div>
-					</div>
-				</div>
-			
-				<div class="talk-item" data-talk-type="Talk">
-					<span class="talk-date">11/2025</span>
-					<div class="talk-content">
-						<div class="talk-title"><span class="talk-type talk-type-talk">Talk</span>Charting the Evolution of AI Mental Health Chatbots from Rule-Based Systems to Large Language Models</div>
-						<div class="talk-venue">AMIA Annual Symposium, Atlanta, GA</div>
-					</div>
-				</div>
-			
-				<div class="talk-item" data-talk-type="Lecture">
-					<span class="talk-date">04/2025</span>
-					<div class="talk-content">
-						<div class="talk-title"><span class="talk-type talk-type-lecture">Lecture</span>Large Language Models: Evaluation, Reliability, and Real-World Use</div>
-						<div class="talk-venue">EPI 288 lecture, Harvard T.H. Chan School of Public Health</div>
-					</div>
-				</div>
-			
-				<div class="talk-item" data-talk-type="Talk">
-					<span class="talk-date">03/2024</span>
-					<div class="talk-content">
-						<div class="talk-title"><span class="talk-type talk-type-talk">Talk</span>One Model Fits All? Multi-task UTD classification from neonatal US reports (NLP)</div>
-						<div class="talk-venue">AMIA Informatics Summit, Boston, MA</div>
-					</div>
-				</div>
-			
-				<div class="talk-item" data-talk-type="Talk">
-					<span class="talk-date">03/2024</span>
-					<div class="talk-content">
-						<div class="talk-title"><span class="talk-type talk-type-talk">Talk</span>Wise instance selection reduces annotation for multi-task UTD prediction</div>
-						<div class="talk-venue">AMIA Informatics Summit, Boston, MA</div>
-					</div>
-				</div>
-			
-				<div class="talk-item" data-talk-type="Talk">
-					<span class="talk-date">03/2024</span>
-					<div class="talk-content">
-						<div class="talk-title"><span class="talk-type talk-type-talk">Talk</span>Identifying psychosis in admission notes: rules vs. ML vs. PLMs</div>
-						<div class="talk-venue">AMIA Informatics Summit, Boston, MA</div>
-					</div>
-				</div>
-			
-				<div class="talk-item" data-talk-type="Talk">
-					<span class="talk-date">12/2023</span>
-					<div class="talk-content">
-						<div class="talk-title"><span class="talk-type talk-type-talk">Talk</span>Benchmarking LLMs on CMExam (Chinese medical exams)</div>
-						<div class="talk-venue">NeurIPS, New Orleans, LA</div>
-					</div>
-				</div>
-			
-				<div class="talk-item" data-talk-type="Talk">
-					<span class="talk-date">06/2023</span>
-					<div class="talk-content">
-						<div class="talk-title"><span class="talk-type talk-type-talk">Talk</span>Deep learning for social-media information retrieval at scale</div>
-						<div class="talk-venue">IEEE ICHI, Houston, TX</div>
-					</div>
-				</div>
-			
-				<div class="talk-item" data-talk-type="Talk">
-					<span class="talk-date">06/2023</span>
-					<div class="talk-content">
-						<div class="talk-title"><span class="talk-type talk-type-talk">Talk</span>Deep learning approach to identify transgender/gender-diverse patients in EHRs</div>
-						<div class="talk-venue">IEEE ICHI, Houston, TX</div>
-					</div>
-				</div>
-			
-				<div class="talk-item" data-talk-type="Lecture">
-					<span class="talk-date">05/2023</span>
-					<div class="talk-content">
-						<div class="talk-title"><span class="talk-type talk-type-lecture">Lecture</span>Using social media data to study behavior and mental health</div>
-						<div class="talk-venue">Karestan Koenen Lab, Harvard T.H. Chan School of Public Health</div>
-					</div>
-				</div>
-			
-				<div class="talk-item" data-talk-type="Talk">
-					<span class="talk-date">04/2023</span>
-					<div class="talk-content">
-						<div class="talk-title"><span class="talk-type talk-type-talk">Talk</span>Contemporary treatment and outcomes of myasthenia gravis (U.S.)</div>
-						<div class="talk-venue">AAN Annual Meeting, Boston, MA</div>
-					</div>
-				</div>
-			
-				<div class="talk-item" data-talk-type="Talk">
-					<span class="talk-date">11/2022</span>
-					<div class="talk-content">
-						<div class="talk-title"><span class="talk-type talk-type-talk">Talk</span>Identifying transgender/gender-diverse individuals in EHRs</div>
-						<div class="talk-venue">AMIA Annual Symposium, Washington, DC</div>
-					</div>
-				</div>
-			
-				<div class="talk-item" data-talk-type="Talk">
-					<span class="talk-date">11/2022</span>
-					<div class="talk-content">
-						<div class="talk-title"><span class="talk-type talk-type-talk">Talk</span>Public perceptions of COVID-19 drugs on Twitter</div>
-						<div class="talk-venue">AMIA Annual Symposium, Washington, DC</div>
-					</div>
-				</div>
-			
-				<div class="talk-item" data-talk-type="Lecture">
-					<span class="talk-date">10/2022</span>
-					<div class="talk-content">
-						<div class="talk-title"><span class="talk-type talk-type-lecture">Lecture</span>Using deep learning and NLP models in real-world research</div>
-						<div class="talk-venue">MTERMS Research Lab, Brigham and Women's Hospital</div>
-					</div>
-				</div>
-			
-				<div class="talk-item" data-talk-type="Talk">
-					<span class="talk-date">12/2021</span>
-					<div class="talk-content">
-						<div class="talk-title"><span class="talk-type talk-type-talk">Talk</span>Quantifying bilingual (dis)advantage in vocabulary acquisition</div>
-						<div class="talk-venue">Asia-Pacific Babylab Constellation Conference, Hong Kong</div>
-					</div>
-				</div>
+				<ul class="talk-list"><li><span class="talk-when">May 2026</span><span class="talk-what">Document-native orchestration for long-horizon LLM agents<span class="talk-where">North East AI Agents Day, Jane Street, New York</span></span></li><li><span class="talk-when">Nov 2025</span><span class="talk-what">Charting the evolution of AI mental health chatbots from rule-based systems to large language models<span class="talk-where">AMIA Annual Symposium, Atlanta</span></span></li><li><span class="talk-when">Apr 2025</span><span class="talk-what">Large language models: evaluation, reliability, and real-world use<span class="talk-where">EPI 288 lecture, Harvard T.H. Chan</span></span></li><li><span class="talk-when">Mar 2024</span><span class="talk-what">One model fits all? Multi-task urinary tract dilation classification from neonatal ultrasound reports<span class="talk-where">AMIA Informatics Summit, Boston</span></span></li><li><span class="talk-when">Mar 2024</span><span class="talk-what">Wise instance selection reduces annotation for multi-task urinary tract dilation prediction<span class="talk-where">AMIA Informatics Summit, Boston</span></span></li><li><span class="talk-when">Mar 2024</span><span class="talk-what">Identifying psychosis in admission notes: rules, machine learning, and pretrained language models<span class="talk-where">AMIA Informatics Summit, Boston</span></span></li></ul>
+				<details class="talk-more"><summary>earlier</summary><ul class="talk-list"><li><span class="talk-when">Dec 2023</span><span class="talk-what">Benchmarking LLMs on CMExam, a Chinese medical exam dataset<span class="talk-where">NeurIPS, New Orleans</span></span></li><li><span class="talk-when">Jun 2023</span><span class="talk-what">Deep learning for social media information retrieval at scale<span class="talk-where">IEEE ICHI, Houston</span></span></li><li><span class="talk-when">Jun 2023</span><span class="talk-what">Deep learning to identify transgender and gender-diverse patients in health records<span class="talk-where">IEEE ICHI, Houston</span></span></li><li><span class="talk-when">May 2023</span><span class="talk-what">Using social media data to study behavior and mental health<span class="talk-where">Lecture, Karestan Koenen Lab, Harvard T.H. Chan</span></span></li><li><span class="talk-when">Apr 2023</span><span class="talk-what">Contemporary treatment and outcomes of myasthenia gravis in the US<span class="talk-where">AAN Annual Meeting, Boston</span></span></li><li><span class="talk-when">Nov 2022</span><span class="talk-what">Identifying transgender and gender-diverse individuals in health records<span class="talk-where">AMIA Annual Symposium, Washington, DC</span></span></li><li><span class="talk-when">Nov 2022</span><span class="talk-what">Public perceptions of COVID-19 drugs on Twitter<span class="talk-where">AMIA Annual Symposium, Washington, DC</span></span></li><li><span class="talk-when">Oct 2022</span><span class="talk-what">Using deep learning and NLP models in real-world research<span class="talk-where">Lecture, MTERMS Research Lab, Brigham and Women's Hospital</span></span></li><li><span class="talk-when">Dec 2021</span><span class="talk-what">Quantifying bilingual (dis)advantage in vocabulary acquisition<span class="talk-where">Asia-Pacific Babylab Constellation Conference, Hong Kong</span></span></li></ul></details>
+				<h4 class="talk-group">Events I organize</h4>
+				<ul class="talk-list"><li><span class="talk-when">May 2027</span><span class="talk-what"><a href="https://evalscience.org/chi-2027-workshop/" target="_blank" rel="noopener">Instantiating professional knowledge work for AI agents</a><span class="talk-where">CHI 2027 workshop, Pittsburgh</span></span></li><li><span class="talk-when">Feb 2027</span><span class="talk-what"><a href="https://bench-to-evidence.github.io" target="_blank" rel="noopener">From agent benchmarks to deployment evidence</a><span class="talk-where">AAAI-27 Bridge Program, Montréal</span></span></li><li><span class="talk-when">Dec 2026</span><span class="talk-what">EvalScience gathering at NeurIPS 2026<span class="talk-where">Atlanta</span></span></li><li><span class="talk-when">Nov 2026</span><span class="talk-what"><a href="https://evalscience.org/2026fall-nyc/" target="_blank" rel="noopener">EvalScience Fall 2026 Symposium</a><span class="talk-where">New York</span></span></li><li><span class="talk-when">Oct 2026</span><span class="talk-what"><a href="https://evalscience.org/2026fall-sf/summary/" target="_blank" rel="noopener">EvalScience Bay Area gathering</a><span class="talk-where">Palo Alto</span></span></li><li><span class="talk-when">Sep 2026</span><span class="talk-what"><a href="https://evalscience.org/2026fall-cambridge/" target="_blank" rel="noopener">EvalScience Boston Working Group</a><span class="talk-where">MIT</span></span></li><li><span class="talk-when">Jul 2026</span><span class="talk-what"><a href="https://psydefdetect-shared-task.github.io/" target="_blank" rel="noopener">PsyDefDetect Shared Task</a><span class="talk-where">BioNLP at ACL 2026, San Diego</span></span></li></ul>
 			</div>
 				</section>
 
@@ -4732,115 +4567,121 @@
     {
       "date": "05/2027",
       "type": "Event",
-      "title": "Instantiating Professional Knowledge Work for AI Agents",
-      "venue": "CHI 2027 Workshop, Pittsburgh, PA"
+      "title": "Instantiating professional knowledge work for AI agents",
+      "venue": "CHI 2027 workshop, Pittsburgh",
+      "url": "https://evalscience.org/chi-2027-workshop/"
     },
     {
       "date": "02/2027",
       "type": "Event",
-      "title": "AAAI-27 Bridge Program: From Agent Benchmarks to Deployment Evidence",
-      "venue": "AAAI-27, Montréal, Canada"
+      "title": "From agent benchmarks to deployment evidence",
+      "venue": "AAAI-27 Bridge Program, Montréal",
+      "url": "https://bench-to-evidence.github.io"
     },
     {
       "date": "12/2026",
       "type": "Event",
-      "title": "EvalScience Community Gathering at NeurIPS 2026",
-      "venue": "Atlanta, GA"
+      "title": "EvalScience gathering at NeurIPS 2026",
+      "venue": "Atlanta"
     },
     {
       "date": "11/2026",
       "type": "Event",
-      "title": "EvalScience Fall Symposium",
-      "venue": "Downtown Manhattan, New York, NY"
+      "title": "EvalScience Fall 2026 Symposium",
+      "venue": "New York",
+      "url": "https://evalscience.org/2026fall-nyc/"
     },
     {
       "date": "10/2026",
       "type": "Event",
-      "title": "EvalScience Bay Area Research Gathering",
-      "venue": "Palo Alto, CA"
+      "title": "EvalScience Bay Area gathering",
+      "venue": "Palo Alto",
+      "url": "https://evalscience.org/2026fall-sf/summary/"
     },
     {
       "date": "09/2026",
       "type": "Event",
       "title": "EvalScience Boston Working Group",
-      "venue": "MIT"
+      "venue": "MIT",
+      "url": "https://evalscience.org/2026fall-cambridge/"
     },
     {
       "date": "07/2026",
       "type": "Event",
-      "title": "The PsyDefDetect Shared Task",
-      "venue": "BioNLP Workshop @ ACL 2026, San Diego, CA, USA"
+      "title": "PsyDefDetect Shared Task",
+      "venue": "BioNLP at ACL 2026, San Diego",
+      "url": "https://psydefdetect-shared-task.github.io/"
     },
     {
       "date": "05/2026",
       "type": "Talk",
-      "title": "Document-Native Orchestration for Long-Horizon LLM Agents",
-      "venue": "North East AI Agents Day, Jane Street, New York, NY"
+      "title": "Document-native orchestration for long-horizon LLM agents",
+      "venue": "North East AI Agents Day, Jane Street, New York"
     },
     {
       "date": "11/2025",
       "type": "Talk",
-      "title": "Charting the Evolution of AI Mental Health Chatbots from Rule-Based Systems to Large Language Models",
-      "venue": "AMIA Annual Symposium, Atlanta, GA"
+      "title": "Charting the evolution of AI mental health chatbots from rule-based systems to large language models",
+      "venue": "AMIA Annual Symposium, Atlanta"
     },
     {
       "date": "04/2025",
       "type": "Lecture",
-      "title": "Large Language Models: Evaluation, Reliability, and Real-World Use",
-      "venue": "EPI 288 lecture, Harvard T.H. Chan School of Public Health"
+      "title": "Large language models: evaluation, reliability, and real-world use",
+      "venue": "EPI 288 lecture, Harvard T.H. Chan"
     },
     {
       "date": "03/2024",
       "type": "Talk",
-      "title": "One Model Fits All? Multi-task UTD classification from neonatal US reports (NLP)",
-      "venue": "AMIA Informatics Summit, Boston, MA"
+      "title": "One model fits all? Multi-task urinary tract dilation classification from neonatal ultrasound reports",
+      "venue": "AMIA Informatics Summit, Boston"
     },
     {
       "date": "03/2024",
       "type": "Talk",
-      "title": "Wise instance selection reduces annotation for multi-task UTD prediction",
-      "venue": "AMIA Informatics Summit, Boston, MA"
+      "title": "Wise instance selection reduces annotation for multi-task urinary tract dilation prediction",
+      "venue": "AMIA Informatics Summit, Boston"
     },
     {
       "date": "03/2024",
       "type": "Talk",
-      "title": "Identifying psychosis in admission notes: rules vs. ML vs. PLMs",
-      "venue": "AMIA Informatics Summit, Boston, MA"
+      "title": "Identifying psychosis in admission notes: rules, machine learning, and pretrained language models",
+      "venue": "AMIA Informatics Summit, Boston"
     },
     {
       "date": "12/2023",
       "type": "Talk",
-      "title": "Benchmarking LLMs on CMExam (Chinese medical exams)",
-      "venue": "NeurIPS, New Orleans, LA"
+      "title": "Benchmarking LLMs on CMExam, a Chinese medical exam dataset",
+      "venue": "NeurIPS, New Orleans"
     },
     {
       "date": "06/2023",
       "type": "Talk",
-      "title": "Deep learning for social-media information retrieval at scale",
-      "venue": "IEEE ICHI, Houston, TX"
+      "title": "Deep learning for social media information retrieval at scale",
+      "venue": "IEEE ICHI, Houston"
     },
     {
       "date": "06/2023",
       "type": "Talk",
-      "title": "Deep learning approach to identify transgender/gender-diverse patients in EHRs",
-      "venue": "IEEE ICHI, Houston, TX"
+      "title": "Deep learning to identify transgender and gender-diverse patients in health records",
+      "venue": "IEEE ICHI, Houston"
     },
     {
       "date": "05/2023",
       "type": "Lecture",
       "title": "Using social media data to study behavior and mental health",
-      "venue": "Karestan Koenen Lab, Harvard T.H. Chan School of Public Health"
+      "venue": "Lecture, Karestan Koenen Lab, Harvard T.H. Chan"
     },
     {
       "date": "04/2023",
       "type": "Talk",
-      "title": "Contemporary treatment and outcomes of myasthenia gravis (U.S.)",
-      "venue": "AAN Annual Meeting, Boston, MA"
+      "title": "Contemporary treatment and outcomes of myasthenia gravis in the US",
+      "venue": "AAN Annual Meeting, Boston"
     },
     {
       "date": "11/2022",
       "type": "Talk",
-      "title": "Identifying transgender/gender-diverse individuals in EHRs",
+      "title": "Identifying transgender and gender-diverse individuals in health records",
       "venue": "AMIA Annual Symposium, Washington, DC"
     },
     {
@@ -4853,7 +4694,7 @@
       "date": "10/2022",
       "type": "Lecture",
       "title": "Using deep learning and NLP models in real-world research",
-      "venue": "MTERMS Research Lab, Brigham and Women's Hospital"
+      "venue": "Lecture, MTERMS Research Lab, Brigham and Women's Hospital"
     },
     {
       "date": "12/2021",
@@ -5699,35 +5540,23 @@
 			const talkKey = t => { const [m, y] = t.date.split('/'); return Number(y) * 100 + Number(m); };
 			talks = talks.map((t, i) => [t, i]).sort((a, b) => talkKey(b[0]) - talkKey(a[0]) || a[1] - b[1]).map(x => x[0]);
 			const talksContent = document.getElementById('talks-content');
-			const typeOrder = ['Talk', 'Lecture', 'Event'];
-			const presentTypes = typeOrder.filter(type => talks.some(talk => talk.type === type));
-
-			const legend = `
-				<div class="talk-legend" role="group" aria-label="Filter talks and events by type">
-					<button class="talk-type talk-type-all" type="button" data-filter-value="all" aria-pressed="true">All</button>
-					${presentTypes.map(type =>
-						`<button class="talk-type talk-type-${type.toLowerCase()}" type="button" data-filter-value="${type}" aria-pressed="false">${type}</button>`
-					).join('')}
-				</div>
+			const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+			const row = talk => {
+				const [month, year] = talk.date.split('/');
+				const title = talk.url ? `<a href="${talk.url}" target="_blank" rel="noopener">${talk.title}</a>` : talk.title;
+				return `<li><span class="talk-when">${months[Number(month) - 1]} ${year}</span><span class="talk-what">${title}<span class="talk-where">${talk.venue}</span></span></li>`;
+			};
+			const list = items => `<ul class="talk-list">${items.map(row).join('')}</ul>`;
+			const events = talks.filter(talk => talk.type === 'Event');
+			const given = talks.filter(talk => talk.type !== 'Event');
+			const recent = given.filter(talk => Number(talk.date.split('/')[1]) >= 2024);
+			const earlier = given.filter(talk => Number(talk.date.split('/')[1]) < 2024);
+			talksContent.innerHTML = `
+				${list(recent)}
+				${earlier.length ? `<details class="talk-more"><summary>earlier</summary>${list(earlier)}</details>` : ''}
+				<h4 class="talk-group">Events I organize</h4>
+				${list(events)}
 			`;
-
-			const html = talks.map(talk => `
-				<div class="talk-item" data-talk-type="${talk.type}">
-					<span class="talk-date">${talk.date}</span>
-					<div class="talk-content">
-						<div class="talk-title"><span class="talk-type talk-type-${talk.type.toLowerCase()}">${talk.type}</span>${talk.title}</div>
-						<div class="talk-venue">${talk.venue}</div>
-					</div>
-				</div>
-			`).join('');
-
-			talksContent.innerHTML = legend + html;
-			wireLegendFilter({
-				root: talksContent,
-				buttonSelector: '.talk-legend [data-filter-value]',
-				itemSelector: '.talk-item',
-				getItemKey: (item) => item.dataset.talkType
-			});
 		}
 
 		function renderOrgInlineLink(org) {
