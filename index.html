@@ -1032,6 +1032,9 @@
 		#research-overview .research-story p { margin: 0; }
 		.research-story button { padding: 0; border: 0; border-bottom: 1px solid #c4c8ce; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 		#research-overview .research-story-more { margin-top: 0.2rem; font-size: 0.88rem; }
+		#research-overview .research-story-toggle { margin: 0.9rem 0 0; }
+		#research-overview .research-story-toggle button { border: 0; background: none; padding: 0; color: #6b7780; font: inherit; font-size: 0.88rem; cursor: pointer; }
+		#research-overview .research-story-toggle button:hover { color: var(--klein, #0044FF); }
 		#research-overview .research-story-closing { margin: 1.2rem 0 0; }
 		#research-overview .research-story-more button { margin-right: 0.8rem; }
 		.research-story button:hover { color: var(--klein, #0044FF); }
@@ -1262,10 +1265,10 @@
 					<div id="research-overview"><!-- prerendered: edit the site-data JSON, then run scripts/prerender.mjs -->
 				<ol class="research-story">
 					<li><h4>NLP</h4><p>My research journey started in NLP. I built benchmarks for different fields, e.g., finance, meteorology, and web browsing, mostly for medicine. I also did messy large-scale data analysis, e.g., on Twitter data, billing codes, and cross-ontology mapping.</p><p class="research-story-more"><button type="button" data-open-area="NLP &amp; Benchmarks" data-open-topic="">Read all 24 papers in this line</button></p></li>
-					<li><h4>Models for health care</h4><p>Another track of my work is training models for clinical use, e.g., identifying diseases and finding patients from clinical notes and radiology reports. I also worked on foundation LLMs, e.g., Qilin-Med and Qilin-Med-VL. In the process, I found that anything for deployment, implementation, or application needs way more evidence, and you need to care a lot about distribution and bias. Most AI application papers at conferences now have problems in evaluation and measurement.</p><p class="research-story-more"><button type="button" data-open-area="Health Care Models" data-open-topic="">Read all 12 papers in this line</button></p></li>
-					<li><h4>Evaluation in health care AI</h4><p>So I did a series of review papers, mainly to analyze outcomes, evaluation methods, and metrics. We found that evaluation has problems across the whole field. So aside from training models, my research includes many frameworks and tools, e.g., HAICEF, MindBench.ai, HEED, and a three-stage framework for mental health AI models.</p><p class="research-story-more"><button type="button" data-open-area="Health Care AI Evaluation" data-open-topic="">Read all 12 papers in this line</button></p></li>
-					<li><h4>Evaluation for AI and agents</h4><p>Unfortunately, even now we have pretty bad evaluation practice for AI models and agents. My current goal is to bring these lessons, along with what I learned from clinical studies and epidemiology (which is why some of my papers are clinical studies), into benchmarks and evaluation for AI and agents. This includes my recent research and <a href="https://evalscience.org/" target="_blank" rel="noopener">EvalScience</a>, a nonprofit I founded.</p><p class="research-story-more"><button type="button" data-open-area="Evaluation for Real Work" data-open-topic="">Read all 5 papers in this line</button> <button type="button" data-open-area="Clinical Studies" data-open-topic="">Read the 4 clinical studies</button></p></li>
-				</ol><p class="research-story-closing">I am writing my thesis, expected to come out around May 2027. It will be one continuous piece on this research line.</p></div>
+					<li><h4>Models for health care</h4><p>Another track of my work is training models for clinical use, e.g., identifying diseases and finding patients from clinical notes and radiology reports.<span class="research-story-rest" hidden=""> I also worked on foundation LLMs, e.g., Qilin-Med and Qilin-Med-VL. In the process, I found that anything for deployment, implementation, or application needs way more evidence, and you need to care a lot about distribution and bias. Most AI application papers at conferences now have problems in evaluation and measurement.</span></p><p class="research-story-more"><button type="button" data-open-area="Health Care Models" data-open-topic="">Read all 12 papers in this line</button></p></li>
+					<li><h4>Evaluation in health care AI</h4><p>So I did a series of review papers, mainly to analyze outcomes, evaluation methods, and metrics. We found that evaluation has problems across the whole field.<span class="research-story-rest" hidden=""> So aside from training models, my research includes many frameworks and tools, e.g., HAICEF, MindBench.ai, HEED, and a three-stage framework for mental health AI models.</span></p><p class="research-story-more"><button type="button" data-open-area="Health Care AI Evaluation" data-open-topic="">Read all 12 papers in this line</button></p></li>
+					<li><h4>Evaluation for AI and agents</h4><p>Unfortunately, even now we have pretty bad evaluation practice for AI models and agents.<span class="research-story-rest" hidden=""> My current goal is to bring these lessons, along with what I learned from clinical studies and epidemiology (which is why some of my papers are clinical studies), into benchmarks and evaluation for AI and agents. This includes my recent research and <a href="https://evalscience.org/" target="_blank" rel="noopener">EvalScience</a>, a nonprofit I founded.</span></p><p class="research-story-more"><button type="button" data-open-area="Evaluation for Real Work" data-open-topic="">Read all 5 papers in this line</button> <button type="button" data-open-area="Clinical Studies" data-open-topic="">Read the 4 clinical studies</button></p></li>
+				</ol><p class="research-story-toggle"><button type="button" aria-expanded="false">read the full statement</button></p><p class="research-story-closing">I am writing my thesis, expected to come out around May 2027. It will be one continuous piece on this research line.</p></div>
 					<h3 class="section-title centered">Publications</h3>
 					<div id="research-content"><!-- prerendered: edit the site-data JSON, then run scripts/prerender.mjs -->
 				<div class="pub-subarea-tabs" role="tablist" aria-label="Publication sections">
@@ -3832,12 +3835,14 @@
       {
         "title": "Models for health care",
         "tab": "Health Care Models",
-        "text": "Another track of my work is training models for clinical use, e.g., identifying diseases and finding patients from clinical notes and radiology reports. I also worked on foundation LLMs, e.g., Qilin-Med and Qilin-Med-VL. In the process, I found that anything for deployment, implementation, or application needs way more evidence, and you need to care a lot about distribution and bias. Most AI application papers at conferences now have problems in evaluation and measurement."
+        "text": "Another track of my work is training models for clinical use, e.g., identifying diseases and finding patients from clinical notes and radiology reports.",
+        "more": "I also worked on foundation LLMs, e.g., Qilin-Med and Qilin-Med-VL. In the process, I found that anything for deployment, implementation, or application needs way more evidence, and you need to care a lot about distribution and bias. Most AI application papers at conferences now have problems in evaluation and measurement."
       },
       {
         "title": "Evaluation in health care AI",
         "tab": "Health Care AI Evaluation",
-        "text": "So I did a series of review papers, mainly to analyze outcomes, evaluation methods, and metrics. We found that evaluation has problems across the whole field. So aside from training models, my research includes many frameworks and tools, e.g., HAICEF, MindBench.ai, HEED, and a three-stage framework for mental health AI models."
+        "text": "So I did a series of review papers, mainly to analyze outcomes, evaluation methods, and metrics. We found that evaluation has problems across the whole field.",
+        "more": "So aside from training models, my research includes many frameworks and tools, e.g., HAICEF, MindBench.ai, HEED, and a three-stage framework for mental health AI models."
       },
       {
         "title": "Evaluation for AI and agents",
@@ -3846,7 +3851,8 @@
           "tab": "Clinical Studies",
           "label": "clinical studies"
         },
-        "text": "Unfortunately, even now we have pretty bad evaluation practice for AI models and agents. My current goal is to bring these lessons, along with what I learned from clinical studies and epidemiology (which is why some of my papers are clinical studies), into benchmarks and evaluation for AI and agents. This includes my recent research and <a href=\"https://evalscience.org/\" target=\"_blank\" rel=\"noopener\">EvalScience</a>, a nonprofit I founded."
+        "text": "Unfortunately, even now we have pretty bad evaluation practice for AI models and agents.",
+        "more": "My current goal is to bring these lessons, along with what I learned from clinical studies and epidemiology (which is why some of my papers are clinical studies), into benchmarks and evaluation for AI and agents. This includes my recent research and <a href=\"https://evalscience.org/\" target=\"_blank\" rel=\"noopener\">EvalScience</a>, a nonprofit I founded."
       }
     ],
     "closing": "I am writing my thesis, expected to come out around May 2027. It will be one continuous piece on this research line."
@@ -5555,8 +5561,15 @@
 			const paperCount = s => research.find(area => area.area === s.tab).publications.filter(pub => !s.topic || (pub.topics || []).includes(s.topic)).length;
 			document.getElementById('research-overview').innerHTML = `
 				<ol class="research-story">${guide.steps.map(s => `
-					<li><h4>${s.title}</h4><p>${s.text}</p><p class="research-story-more"><button type="button" data-open-area="${escapeHtml(s.tab)}" data-open-topic="${escapeHtml(s.topic || '')}">Read all ${paperCount(s)} papers in this line</button>${s.also ? ` <button type="button" data-open-area="${escapeHtml(s.also.tab)}" data-open-topic="">Read the ${paperCount(s.also)} ${s.also.label}</button>` : ''}</p></li>`).join('')}
-				</ol>${guide.closing ? `<p class="research-story-closing">${guide.closing}</p>` : ''}`;
+					<li><h4>${s.title}</h4><p>${s.text}${s.more ? `<span class="research-story-rest" hidden> ${s.more}</span>` : ''}</p><p class="research-story-more"><button type="button" data-open-area="${escapeHtml(s.tab)}" data-open-topic="${escapeHtml(s.topic || '')}">Read all ${paperCount(s)} papers in this line</button>${s.also ? ` <button type="button" data-open-area="${escapeHtml(s.also.tab)}" data-open-topic="">Read the ${paperCount(s.also)} ${s.also.label}</button>` : ''}</p></li>`).join('')}
+				</ol><p class="research-story-toggle"><button type="button" aria-expanded="false">read the full statement</button></p>${guide.closing ? `<p class="research-story-closing">${guide.closing}</p>` : ''}`;
+			const storyToggle = document.querySelector('.research-story-toggle button');
+			storyToggle.addEventListener('click', () => {
+				const open = storyToggle.getAttribute('aria-expanded') !== 'true';
+				document.querySelectorAll('.research-story-rest').forEach(rest => { rest.hidden = !open; });
+				storyToggle.setAttribute('aria-expanded', String(open));
+				storyToggle.textContent = open ? 'show less' : 'read the full statement';
+			});
 			document.querySelectorAll('[data-open-area]').forEach(button => button.addEventListener('click', () => {
 				const tab = [...document.querySelectorAll('.pub-subarea-tab')].find(t => t.textContent.trim() === button.dataset.openArea);
 				if (!tab) return;
