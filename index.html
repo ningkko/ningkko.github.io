@@ -1020,7 +1020,35 @@
 			text-decoration: none;
 		}
 		.publication-item.no-figure { grid-template-columns: minmax(0, 1fr); }
-		#Projects .project-card.no-metrics .project-body { align-self: start; }
+		#Projects .project-card.no-metrics .project-body { align-self: center; }
+
+		/* Projects: compact cards */
+		#Projects .project-stack, #Projects .collab { max-width: 840px; margin-left: auto; margin-right: auto; }
+		#Projects .project-stack { gap: 18px; }
+		#Projects .project-card { grid-template-columns: 72px minmax(0, 1fr) 264px; column-gap: 22px; padding: 22px 26px 20px 22px; box-shadow: none; }
+		#Projects .visual-box { width: 72px; height: 72px; border-radius: 12px; }
+		#Projects .hero-icon { width: 46px; height: 46px; }
+		#Projects .hero-logo { width: 52px; height: 52px; }
+		#Projects .project-title { font-size: 18px; }
+		#Projects .project-description { font-size: 14px; }
+		#Projects .metrics { margin-top: 14px; padding-top: 14px; }
+		#Projects .metric { grid-template-columns: minmax(0, 1fr); }
+		#Projects .metric-icon { display: none; }
+		#Projects .metric strong { font-size: 18px; }
+		#Projects .examples { padding-left: 22px; }
+		#Projects .examples h3 { display: none; }
+		#Projects .examples ul { gap: 6px; }
+		#Projects .examples a { font-size: 14px; }
+		@container projects (max-width: 720px) {
+			#Projects .project-card { grid-template-columns: 56px minmax(0, 1fr); column-gap: 16px; padding: 18px; }
+			#Projects .visual-box { width: 56px; height: 56px; margin-bottom: 0; }
+			#Projects .hero-icon { width: 36px; height: 36px; }
+			#Projects .hero-logo { width: 40px; height: 40px; }
+			#Projects .metrics, #Projects .green .metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+			#Projects .metric { padding: 0 8px; }
+			#Projects .metric + .metric { border-left: 1px solid #ccd7e6; border-top: 0; padding-top: 0; }
+			#Projects .examples { grid-column: 1 / -1; margin-top: 14px; padding: 14px 0 0; border-left: 0; border-top: 1px solid; }
+		}
 		#research-overview { margin-bottom: 2.5rem; }
 		#research-overview p { margin: 0 0 1rem; line-height: 1.7; }
 		#research-overview small { color: var(--muted); font-size: 0.85rem; }
@@ -1148,7 +1176,7 @@
 					<div id="projects-content"><!-- prerendered: edit the site-data JSON, then run scripts/prerender.mjs -->
 				<div class="intro">
 					<h1 class="section-title centered" id="projects-heading">Projects</h1>
-					<p>Two connected research programs in AI evaluation and real-world health data, and EvalScience, an independent nonprofit for the science of AI agent evaluation.</p>
+					
 				</div>
 			<div class="project-stack">
 					
@@ -1156,7 +1184,7 @@
 						<div class="visual-box" aria-hidden="true"><svg class="hero-icon" viewBox="0 0 96 96" aria-hidden="true"><path d="M34 23h-6a7 7 0 0 0-7 7v45a7 7 0 0 0 7 7h37a7 7 0 0 0 7-7V53"></path><path d="M39 23v-3a8 8 0 0 1 16 0v3h8v10H31V23h8Z"></path><path d="m34 47 4 4 7-8M34 61l4 4 7-8"></path><path d="M50 48h10M50 62h6"></path><circle cx="69" cy="66" r="15"></circle><path d="m80 77 11 11"></path></svg></div>
 						<div class="project-body">
 							<h2 class="project-title"><a href="projects/real-world-agent-safety/">Evaluation for Real-World LLMs and Agents</a></h2>
-							<p class="project-description">Methods, benchmarks, and infrastructure for evaluating agents in consequential workflows.</p>
+							<p class="project-description">Methods, benchmarks, and environments for evaluating agents in real work.</p>
 							<div class="metrics" aria-label="Evaluation for Real-World LLMs and Agents metrics">
 					<div class="metric">
 						<svg class="metric-icon" viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="8" rx="12" ry="5"></ellipse><path d="M8 8v20c0 2.8 5.4 5 12 5s12-2.2 12-5V8"></path><path d="M8 18c0 2.8 5.4 5 12 5s12-2.2 12-5"></path></svg>
@@ -1186,7 +1214,7 @@
 						
 							<div class="examples">
 								<h3>Examples</h3>
-								<ul><li><a href="https://www.raycaster.ai/blog/biopharma-bench-v02" target="_blank" rel="noopener"><span>Biopharma Bench v0.2</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://arxiv.org/abs/2609.23806" target="_blank" rel="noopener"><span>WorkWorlds</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://arxiv.org/abs/2611.23216" target="_blank" rel="noopener"><span>Coding models and pull requests</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://aclanthology.org/2026.aacl-long.63/" target="_blank" rel="noopener"><span>CARE-Bench</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://arxiv.org/abs/2608.18050" target="_blank" rel="noopener"><span>StagedWorkspace</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://arxiv.org/abs/2605.23262" target="_blank" rel="noopener"><span>Designing Benchmarks for Knowledge Work</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://arxiv.org/abs/2608.17330" target="_blank" rel="noopener"><span>The Preformulation Gap</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://ai.jmir.org/2025/1/e69006" target="_blank" rel="noopener"><span>HAICEF</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/williamliujl/CMExam" target="_blank" rel="noopener"><span>CMExam</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://arxiv.org/abs/2504.19314" target="_blank" rel="noopener"><span>BrowseComp-ZH</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://aclanthology.org/2024.acl-long.328/" target="_blank" rel="noopener"><span>FinTextQA</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://aclanthology.org/2024.emnlp-main.759/" target="_blank" rel="noopener"><span>ClinicBench</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://aclanthology.org/2026.findings-acl.708/" target="_blank" rel="noopener"><span>PsyDefConv</span><span class="arrow" aria-hidden="true">↗</span></a></li></ul>
+								<ul><li><a href="https://www.raycaster.ai/blog/biopharma-bench-v02" target="_blank" rel="noopener"><span>Biopharma Bench v0.2</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://arxiv.org/abs/2609.23806" target="_blank" rel="noopener"><span>WorkWorlds</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://aclanthology.org/2026.aacl-long.63/" target="_blank" rel="noopener"><span>CARE-Bench</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://ai.jmir.org/2025/1/e69006" target="_blank" rel="noopener"><span>HAICEF</span><span class="arrow" aria-hidden="true">↗</span></a></li></ul>
 							</div>
 						
 					</article>
@@ -1196,7 +1224,7 @@
 						<div class="visual-box" aria-hidden="true"><svg class="hero-icon" viewBox="0 0 96 96" aria-hidden="true"><rect x="17" y="17" width="62" height="48" rx="4"></rect><path d="M29 52 40 41l9 7 16-18"></path><path d="M30 35v17M41 38v14M52 34v18M64 26v26"></path><path d="M39 65v11M57 65v11M29 78h38"></path></svg></div>
 						<div class="project-body">
 							<h2 class="project-title"><a href="projects/real-world-medical-applications/">AI for Real-World Health Data</a></h2>
-							<p class="project-description">Strategies for sparse rare-disease data, large clinical text, and high-volume online health data, including training and fine-tuning medical language models.</p>
+							<p class="project-description">Rare-disease data, clinical text, and online health data, including training medical language models.</p>
 							<div class="metrics" aria-label="AI for Real-World Health Data metrics">
 					<div class="metric">
 						<svg class="metric-icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 4h17l7 7v25H8Z"></path><path d="M25 4v8h7M13 19h14M13 25h14M13 31h9"></path></svg>
@@ -1226,28 +1254,23 @@
 						
 							<div class="examples">
 								<h3>Examples</h3>
-								<ul><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10984080/" target="_blank" rel="noopener"><span>Psychosis EHR phenotyping</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/39864108/" target="_blank" rel="noopener"><span>ANCA vasculitis EHR</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://www.medrxiv.org/content/10.1101/2024.01.23.24301680v1" target="_blank" rel="noopener"><span>UTD ultrasound extraction</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="projects/real-world-medical-applications/#longitudinal-data"><span>ALS progression &amp; digital twins</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11187427/" target="_blank" rel="noopener"><span>COVID symptom surveillance</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://arxiv.org/abs/2310.09089" target="_blank" rel="noopener"><span>Qilin-Med</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://arxiv.org/abs/2310.17956" target="_blank" rel="noopener"><span>Qilin-Med-VL</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://arxiv.org/abs/2311.00204" target="_blank" rel="noopener"><span>Medical QA fine-tuning</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://arxiv.org/abs/2209.13773" target="_blank" rel="noopener"><span>METS-CoV</span><span class="arrow" aria-hidden="true">↗</span></a></li></ul>
+								<ul><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10984080/" target="_blank" rel="noopener"><span>Psychosis EHR phenotyping</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="projects/real-world-medical-applications/#longitudinal-data"><span>ALS progression &amp; digital twins</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11187427/" target="_blank" rel="noopener"><span>COVID symptom surveillance</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://arxiv.org/abs/2310.09089" target="_blank" rel="noopener"><span>Qilin-Med</span><span class="arrow" aria-hidden="true">↗</span></a></li></ul>
 							</div>
 						
 					</article>
 				
 					
-					<div class="project-group-heading">
-						<h2>EvalScience</h2>
-						<p>An independent nonprofit research initiative and network.</p>
-					</div>
-				
 					<article class="project-card blue no-metrics">
 						<div class="visual-box" aria-hidden="true"><img class="hero-logo" src="files/img/aes-mark.svg" alt=""></div>
 						<div class="project-body">
-							<h3 class="project-title"><a href="https://evalscience.org/" target="_blank" rel="noopener">EvalScience</a></h3>
-							<p class="project-description">An independent nonprofit advancing the methods, infrastructure, evidence, and scientific practice of AI agent evaluation. EvalScience runs the Agent Evaluation Science (AES) working groups and symposia.</p>
+							<h2 class="project-title"><a href="https://evalscience.org/" target="_blank" rel="noopener">EvalScience</a></h2>
+							<p class="project-description">An independent nonprofit for the science of AI agent evaluation.</p>
 							
 						</div>
 						
 							<div class="examples">
 								
-								<ul><li><a href="https://evalscience.org/" target="_blank" rel="noopener"><span>Visit EvalScience</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://evalscience.org/2026fall-sf/summary/" target="_blank" rel="noopener"><span>Bay Area summary</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://evalscience.org/2026fall-nyc/" target="_blank" rel="noopener"><span>Fall 2026 symposium</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://evalscience.org/working-groups/boston/" target="_blank" rel="noopener"><span>Boston working group</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://evalscience.org/events/" target="_blank" rel="noopener"><span>All events</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://evalscience.org/news/" target="_blank" rel="noopener"><span>Briefs &amp; updates</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://evalscience.org/resources/" target="_blank" rel="noopener"><span>Research &amp; Commons</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://evalscience.org/community/" target="_blank" rel="noopener"><span>Work with EvalScience</span><span class="arrow" aria-hidden="true">↗</span></a></li></ul>
+								<ul><li><a href="https://evalscience.org/2026fall-nyc/" target="_blank" rel="noopener"><span>Fall 2026 symposium</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://evalscience.org/working-groups/boston/" target="_blank" rel="noopener"><span>Boston working group</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://evalscience.org/events/" target="_blank" rel="noopener"><span>All events</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://evalscience.org/community/" target="_blank" rel="noopener"><span>Work with EvalScience</span><span class="arrow" aria-hidden="true">↗</span></a></li></ul>
 							</div>
 						
 					</article>
@@ -3391,7 +3414,7 @@
       }
     ]
   },
-  "projectsIntro": "Two connected research programs in AI evaluation and real-world health data, and EvalScience, an independent nonprofit for the science of AI agent evaluation.",
+  "projectsIntro": "",
   "projectsCta": {
     "title": "Interested in collaborating?",
     "text": "Contact me about research collaboration. I am generally able to give feedback on study designs, and would be happy to advise/teach people how to think critically about study design. Anything that needs more detailed effort (e.g., scoring examples, or co-writing) I can't do at this time, but would be happy to connect you with people I know/in our network.",
@@ -4926,7 +4949,7 @@
   "projects": [
     {
       "title": "Evaluation for Real-World LLMs and Agents",
-      "summary": "Methods, benchmarks, and infrastructure for evaluating agents in consequential workflows.",
+      "summary": "Methods, benchmarks, and environments for evaluating agents in real work.",
       "theme": "blue",
       "icon": "clipboard",
       "metrics": [
@@ -4958,58 +4981,13 @@
           "external": true
         },
         {
-          "label": "Coding models and pull requests",
-          "url": "https://arxiv.org/abs/2611.23216",
-          "external": true
-        },
-        {
           "label": "CARE-Bench",
           "url": "https://aclanthology.org/2026.aacl-long.63/",
           "external": true
         },
         {
-          "label": "StagedWorkspace",
-          "url": "https://arxiv.org/abs/2608.18050",
-          "external": true
-        },
-        {
-          "label": "Designing Benchmarks for Knowledge Work",
-          "url": "https://arxiv.org/abs/2605.23262",
-          "external": true
-        },
-        {
-          "label": "The Preformulation Gap",
-          "url": "https://arxiv.org/abs/2608.17330",
-          "external": true
-        },
-        {
           "label": "HAICEF",
           "url": "https://ai.jmir.org/2025/1/e69006",
-          "external": true
-        },
-        {
-          "label": "CMExam",
-          "url": "https://github.com/williamliujl/CMExam",
-          "external": true
-        },
-        {
-          "label": "BrowseComp-ZH",
-          "url": "https://arxiv.org/abs/2504.19314",
-          "external": true
-        },
-        {
-          "label": "FinTextQA",
-          "url": "https://aclanthology.org/2024.acl-long.328/",
-          "external": true
-        },
-        {
-          "label": "ClinicBench",
-          "url": "https://aclanthology.org/2024.emnlp-main.759/",
-          "external": true
-        },
-        {
-          "label": "PsyDefConv",
-          "url": "https://aclanthology.org/2026.findings-acl.708/",
           "external": true
         }
       ],
@@ -5017,7 +4995,7 @@
     },
     {
       "title": "AI for Real-World Health Data",
-      "summary": "Strategies for sparse rare-disease data, large clinical text, and high-volume online health data, including training and fine-tuning medical language models.",
+      "summary": "Rare-disease data, clinical text, and online health data, including training medical language models.",
       "theme": "green",
       "icon": "monitor",
       "metrics": [
@@ -5044,16 +5022,6 @@
           "external": true
         },
         {
-          "label": "ANCA vasculitis EHR",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/39864108/",
-          "external": true
-        },
-        {
-          "label": "UTD ultrasound extraction",
-          "url": "https://www.medrxiv.org/content/10.1101/2024.01.23.24301680v1",
-          "external": true
-        },
-        {
           "label": "ALS progression & digital twins",
           "url": "projects/real-world-medical-applications/#longitudinal-data",
           "external": false
@@ -5067,45 +5035,18 @@
           "label": "Qilin-Med",
           "url": "https://arxiv.org/abs/2310.09089",
           "external": true
-        },
-        {
-          "label": "Qilin-Med-VL",
-          "url": "https://arxiv.org/abs/2310.17956",
-          "external": true
-        },
-        {
-          "label": "Medical QA fine-tuning",
-          "url": "https://arxiv.org/abs/2311.00204",
-          "external": true
-        },
-        {
-          "label": "METS-CoV",
-          "url": "https://arxiv.org/abs/2209.13773",
-          "external": true
         }
       ],
       "overviewUrl": "projects/real-world-medical-applications/"
     },
     {
-      "section": "EvalScience",
-      "sectionSummary": "An independent nonprofit research initiative and network.",
       "title": "EvalScience",
-      "summary": "An independent nonprofit advancing the methods, infrastructure, evidence, and scientific practice of AI agent evaluation. EvalScience runs the Agent Evaluation Science (AES) working groups and symposia.",
+      "summary": "An independent nonprofit for the science of AI agent evaluation.",
       "theme": "blue",
       "icon": "people",
       "logo": "files/img/aes-mark.svg",
       "examplesHeading": "",
       "examples": [
-        {
-          "label": "Visit EvalScience",
-          "url": "https://evalscience.org/",
-          "external": true
-        },
-        {
-          "label": "Bay Area summary",
-          "url": "https://evalscience.org/2026fall-sf/summary/",
-          "external": true
-        },
         {
           "label": "Fall 2026 symposium",
           "url": "https://evalscience.org/2026fall-nyc/",
@@ -5119,16 +5060,6 @@
         {
           "label": "All events",
           "url": "https://evalscience.org/events/",
-          "external": true
-        },
-        {
-          "label": "Briefs & updates",
-          "url": "https://evalscience.org/news/",
-          "external": true
-        },
-        {
-          "label": "Research & Commons",
-          "url": "https://evalscience.org/resources/",
           "external": true
         },
         {
