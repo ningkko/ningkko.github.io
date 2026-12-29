@@ -1101,8 +1101,7 @@
 		.research-statement > summary { display: block; cursor: pointer; list-style: none; }
 		.research-statement > summary::-webkit-details-marker { display: none; }
 		.research-statement[open] > summary { margin-bottom: 1.6rem; }
-		.statement-title { display: block; color: #1a1a1a; font-size: 1.4rem; line-height: 1.3; }
-		.statement-line { display: block; margin-top: 0.3rem; color: #6b7780; }
+		.statement-line { display: block; color: #1a1a1a; }
 		.statement-open { display: inline-block; margin-top: 0.6rem; color: var(--klein, #0044FF); border-bottom: 1px solid currentColor; line-height: 1.3; }
 		.research-statement[open] .statement-open { font-size: 0; border: 0; }
 		.research-statement[open] .statement-open::after { content: 'Close'; font-size: 0.85rem; border-bottom: 1px solid currentColor; }
@@ -1281,7 +1280,7 @@
 
 				<section class="section-block main-tab-panel" id="Research" role="tabpanel" aria-labelledby="main-tab-research" hidden>
 					<div id="research-overview"><!-- prerendered: edit the site-data JSON, then run scripts/prerender.mjs -->
-				<details class="research-statement"><summary><span class="statement-title">Research statement</span><span class="statement-line">NLP → models for health care → evaluation in health care AI → evaluation for AI and agents</span><span class="statement-open">Read</span></summary>
+				<details class="research-statement"><summary><span class="statement-line">NLP → models for health care → evaluation in health care AI → evaluation for AI and agents</span><span class="statement-open">Read my research statement</span></summary>
 				<ol class="research-story">
 					<li><h4>NLP</h4><p>My research journey started in NLP. I built benchmarks for different fields, e.g., finance, meteorology, and web browsing, mostly for medicine. I also did messy large-scale data analysis, e.g., on Twitter data, billing codes, and cross-ontology mapping. Along the way, I trained and fine-tuned models for these applications.</p><p class="research-story-more"><button type="button" data-open-area="NLP" data-open-topic="">Read all 24 papers in this line</button></p></li>
 					<li><h4>Models for health care</h4><p>Since my first Harvard Medical School appointment in 2021, I have also trained models for clinical use, e.g., identifying diseases and finding patients from clinical notes and radiology reports, and worked on foundation LLMs, e.g., Qilin-Med and Qilin-Med-VL. I found that anything for deployment or application needs way more evidence and a lot of care about distribution and bias. Most AI application papers at conferences now have problems in evaluation and measurement.</p><p class="research-story-more"><button type="button" data-open-area="Models for health care" data-open-topic="">Read all 12 papers in this line</button></p></li>
@@ -5213,7 +5212,7 @@
 		function renderResearchGuide(guide, research) {
 			const paperCount = s => research.find(area => area.area === s.tab).publications.filter(pub => !s.topic || (pub.topics || []).includes(s.topic)).length;
 			document.getElementById('research-overview').innerHTML = `
-				<details class="research-statement"><summary><span class="statement-title">Research statement</span><span class="statement-line">NLP → models for health care → evaluation in health care AI → evaluation for AI and agents</span><span class="statement-open">Read</span></summary>
+				<details class="research-statement"><summary><span class="statement-line">NLP → models for health care → evaluation in health care AI → evaluation for AI and agents</span><span class="statement-open">Read my research statement</span></summary>
 				<ol class="research-story">${guide.steps.map(s => `
 					<li><h4>${s.title}</h4><p>${s.text}</p><p class="research-story-more"><button type="button" data-open-area="${escapeHtml(s.tab)}" data-open-topic="${escapeHtml(s.topic || '')}">Read all ${paperCount(s)} papers in this line</button>${s.also ? ` <button type="button" data-open-area="${escapeHtml(s.also.tab)}" data-open-topic="">Read the ${paperCount(s.also)} ${s.also.label}</button>` : ''}</p></li>`).join('')}
 				</ol>${guide.closing ? `<p class="research-story-closing">${guide.closing}</p>` : ''}</details>`;
